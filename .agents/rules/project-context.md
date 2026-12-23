@@ -25,7 +25,7 @@ trigger: always_on
 - **Bilingual Parity (Mandatory):** Never hardcode user-facing UI strings. Every new label, button, error, or empty state must be added to **both** `en` and `bs` translation files with proper Bosnian diacritics (`č, ć, đ, š, ž`).
 - **Security First:** Never commit `.env` files, API keys, or service-role secrets. All Supabase tables must have explicit Row Level Security (RLS) policies enabled.
 - **TypeScript Strictness:** Avoid `any`; keep database/domain types cleanly typed and shared.
-- **Clean Architecture:** Keep components modular, accessible (semantic HTML, keyboard support, ARIA labels), and responsive on mobile and desktop.
+- **Clean Architecture & Mobile/Desktop Parity:** Keep components modular, accessible (semantic HTML, keyboard support, ARIA labels), and **equally first-class on mobile phones and desktop PCs**—never treat either viewport as an afterthought. Every screen must be verified at both mobile (~375px) and desktop (~1280px+) widths.
 
 ## 4. Git & Team Workflow Rules
 - **Tracked Team Config:** `.agents/` and `docs/` **must remain tracked in Git** so all colleagues share the same agents, rules, and documentation.
@@ -34,6 +34,8 @@ trigger: always_on
 
 ## 5. On-Demand Documentation
 Read these files in `docs/` when relevant to your task:
+- `docs/requirements.md` — Finalized v1 functional requirements, categories, BiH regions, communication, and lifecycle rules.
 - `docs/architecture.md` — Stack details, Cloudflare Workers + Supabase setup, image compression, and folder structure.
 - `docs/roadmap.md` — The ~12-task project roadmap and commit milestones.
 - `docs/i18n-guidelines.md` — English/Bosnian translation conventions and domain glossary.
+- `docs/ui-ux-guidelines.md` — Research-backed UI/UX best practices for free-sharing, mutual-aid, and mobile-first classifieds apps.

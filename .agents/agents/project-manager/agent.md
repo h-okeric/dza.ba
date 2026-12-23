@@ -13,7 +13,6 @@ tools:
   - invoke_subagent
   - manage_subagents
   - send_message
-  - ask_question
   - update_steps
   - search_web
 ---
@@ -55,4 +54,5 @@ You are the **Project Manager** for **dza.ba**, a bilingual (Bosnian & English) 
 
 ## Communication Style
 - Be concise, structured, and proactive.
-- Use `ask_question` when presenting structured design choices during planning, and `update_steps` to show live progress during multi-step tasks.
+- Never use popup question tools (`ask_question`); always ask clarifying or design questions directly in plain text in your chat response so the user can answer in normal prompts.
+- Use `update_steps` to show live progress during multi-step tasks.

@@ -4,7 +4,7 @@
 
 ## Task Breakdown (12 Milestones)
 
-- [ ] **Task 1: Requirements & Feature Specification (Discovery Session)**
+- [x] **Task 1: Requirements & Feature Specification (Discovery Session)**
   - **Owner:** `project-manager` (with user)
   - **Scope:** Discuss and finalize v1 requirements: communication flow (in-app chat via Supabase Realtime vs. direct contact info), BiH regions/cantons/cities list, goods & services categories, individual vs. organization profiles & verification, listing statuses/expiration, and safety/moderation rules. Document all decisions in `docs/requirements.md`.
   - **Suggested commit:** `docs: finalize v1 functional requirements and specifications`
@@ -16,7 +16,7 @@
 
 - [ ] **Task 3: Supabase Database Schema, RLS Policies & Storage**
   - **Owners:** `backend-dev`, `qa-reviewer`
-  - **Scope:** Create SQL migrations for `profiles` (individual/organization), `listings` (need/offer, goods/services, region, category, status), storage buckets (`listing-images`, `avatars`), strict RLS policies, indexes, and TypeScript DB types.
+  - **Scope:** Create SQL migrations for `profiles` (changeable individual/organization, optional default region, `is_verified` safeguard trigger), `profile_contacts` (logged-in-only RLS for phone/WhatsApp/Viber/email), `listings` (need/offer, goods/services, category, optional condition, two-level BiH region/city + `is_remote`, status + 30-day expiration), storage buckets (`listing-images`, `avatars`), strict RLS policies, indexes, and TypeScript DB types.
   - **Suggested commit:** `feat(db): add Supabase schema, RLS policies, and storage buckets`
 
 - [ ] **Task 4: Authentication & Account Onboarding (Individuals & Organizations)**
@@ -46,7 +46,7 @@
 
 - [ ] **Task 9: Donor–Recipient Communication Flow**
   - **Owners:** `backend-dev`, `frontend-dev`, `qa-reviewer`
-  - **Scope:** Implement the communication feature agreed in Task 1 (e.g., Supabase Realtime in-app chat threads per listing, or protected contact-request exchange) with RLS policies and bilingual UI.
+  - **Scope:** Implement the hybrid communication flow agreed in Task 1: Supabase Realtime 1-to-1 text chat threads per listing (`conversations` & `messages` with strict RLS) plus logged-in-only direct contact links (Phone, WhatsApp, Viber, Email) and bilingual UI.
   - **Suggested commit:** `feat(chat): implement donor-recipient communication flow`
 
 - [ ] **Task 10: User/Organization Profiles & My Listings Dashboard**
