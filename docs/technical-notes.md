@@ -64,4 +64,28 @@
 
 ---
 
-*(Tasks 3–12 will be appended here automatically as each milestone is completed.)*
+### Task 3: Supabase Database Schema, RLS Policies & Storage
+- **Functionalities Built:**
+  - Complete relational schema in PostgreSQL (`public.profiles`, `public.profile_contacts`, `public.listings`) with domain `CHECK` constraints matching every BiH region, Goods/Services category, condition, org type, status, remote-service rule, and 0–4 photo limit.
+  - Automatic profile provisioning on signup (`public.handle_new_user()` trigger on `auth.users`).
+  - Anti-tampering organization verification trigger (`public.guard_profile_verification()`) that blocks non-admin `is_verified` edits and automatically revokes verification if an org switches to `individual` or changes its `registration_number`.
+  - One-click 30-day listing renewal RPC (`public.renew_listing(target_listing_id uuid)`).
+  - Public-read, owner-write Supabase Storage buckets (`listing-images` at 1 MiB max, `avatars` at 512 KiB max; WebP/JPEG/PNG only).
+  - Typed Supabase JS client (`src/lib/supabase.ts`) with safe degradation when `.env` is not yet configured, backed by strict TypeScript database types (`src/types/database.ts`).
+- **Technologies & Engineering Methods:**
+  - **Row Level Security (RLS) Everywhere:** Enabled on all 3 tables and `storage.objects`. `profile_contacts` grants `SELECT` strictly `TO authenticated`, ensuring unauthenticated guests cannot scrape phone numbers or emails even by calling the REST API directly.
+  - **Database-Enforced Invariants (`CHECK` + Triggers):** Validation lives in PostgreSQL—not just React forms—so malformed categories, >4 photos, remote physical-goods listings, or unauthorized `is_verified = true` writes are rejected at the data layer.
+  - **Least-Privilege Functions (`SECURITY DEFINER` vs `SECURITY INVOKER`):** `handle_new_user` uses `SECURITY DEFINER SET search_path = public` (required to insert into `public.profiles` from `auth.users`), while `renew_listing` uses `SECURITY INVOKER` with `REVOKE ALL ... FROM public, anon` so it executes with the caller's RLS permissions and cannot be called by unauthenticated users.
+  - **Prefix-Scoped Storage Policies:** Storage `INSERT`/`UPDATE`/`DELETE` policies check `(storage.foldername(name))[1] = auth.uid()::text`, guaranteeing users can only manage files inside their own `{user_id}/` folder.
+  - **Targeted Composite Indexes:** Created 5 indexes on `listings` (`(status, expires_at desc, created_at desc)`, `(type, kind, category)`, `(region, city)`, partial index on `is_remote`, and `(user_id, created_at desc)`) to keep feed filtering and dashboards fast without full table scans.
+- **Likely Technical Questions & Answers:**
+  - *Q: Why use `SECURITY INVOKER` on `renew_listing` instead of `SECURITY DEFINER`?*
+    - **A:** `SECURITY INVOKER` runs with the calling user's permissions and respects RLS automatically, minimizing privilege-escalation risk. Combined with `REVOKE ALL ... FROM public, anon` and `WHERE user_id = auth.uid()`, only the listing's authenticated owner can renew it.
+  - *Q: How do you prevent one user from overwriting or deleting another user's uploaded photos?*
+    - **A:** Files are stored under `{user_id}/{listing_id}/{uuid}.webp`, and Supabase `storage.objects` RLS policies enforce `(storage.foldername(name))[1] = auth.uid()::text` on `INSERT`, `UPDATE`, and `DELETE`.
+  - *Q: Why enforce MIME types and file size limits on Storage buckets if you already compress images on the client?*
+    - **A:** Client-side compression is for UX and bandwidth, never security—a malicious user could bypass the browser and upload directly to the Storage API. Bucket-level `file_size_limit` (1 MiB / 512 KiB) and `allowed_mime_types` (`image/webp`, `image/jpeg`, `image/png`) enforce defense-in-depth on the server.
+
+---
+
+*(Tasks 4–12 will be appended here automatically as each milestone is completed.)*

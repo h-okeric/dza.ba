@@ -62,5 +62,23 @@
 
 ---
 
+### 2026-12-23 — Task 3: Supabase Database Schema, RLS Policies & Storage
+- **Status:** Complete (`[x]` in `docs/roadmap.md`, ready to commit)
+- **Summary:** Created PostgreSQL migrations for `profiles`, `profile_contacts`, `listings`, triggers, indexes, strict RLS policies, `renew_listing` RPC, and `listing-images`/`avatars` storage buckets; added `supabase/README.md`, `@supabase/supabase-js` client (`src/lib/supabase.ts`), and strict TypeScript DB types (`src/types/database.ts`). Passed `qa-reviewer` security & build audit (including explicit `REVOKE ... FROM public, anon` hardening on `renew_listing`).
+- **Key Decisions:**
+  - **Verification Integrity:** `guard_profile_verification()` blocks `authenticated`/`anon` from mutating `is_verified` and automatically resets `is_verified = false` if a verified org switches to `individual` or changes `registration_number`.
+  - **Contact Privacy:** `profile_contacts` is separated from `profiles` with `FOR SELECT TO authenticated` RLS so `anon` (guests) have zero database-level read access.
+  - **Listing Visibility:** `listings` RLS allows public `SELECT` on `active`, `reserved`, and `fulfilled` (so direct links & chat headers stay legible when a listing is fulfilled) while feed queries filter `status in ('active', 'reserved')` and `expires_at > now()`; `expired` listings are private to owners.
+  - **Storage Security:** `listing-images` (1 MiB cap) and `avatars` (512 KiB cap) restrict uploads/updates/deletes strictly to `{user_id}/...` via `(storage.foldername(name))[1] = auth.uid()::text`.
+  - **Frontend DX Notes for Tasks 4 & 10 (from QA):** Always omit `is_verified` from client `profiles` `UPDATE` payloads (so the DB trigger handles auto-reset cleanly), and normalize empty contact form inputs to `null` before saving to `profile_contacts`.
+- **Key Files:**
+  - `supabase/migrations/202612230001_initial_schema.sql`
+  - `supabase/migrations/202612230002_storage_buckets.sql`
+  - `supabase/README.md`
+  - `src/types/database.ts`, `src/lib/supabase.ts`, `src/vite-env.d.ts`
+  - `package.json`, `package-lock.json` (`@supabase/supabase-js`)
+
+---
+
 ## Upcoming
-- **Next Task:** Task 3 — Supabase Database Schema, RLS Policies & Storage (`docs/roadmap.md`)
+- **Next Task:** Task 4 — Authentication & Account Onboarding (Individuals & Organizations) (`docs/roadmap.md`)

@@ -14,7 +14,7 @@
   - **Scope:** Initialize Vite + React + TypeScript, Tailwind CSS, `shadcn/ui`, `react-router-dom`, `react-i18next` (EN/BS skeleton), `.env.example`, and `wrangler.jsonc` for Cloudflare Workers Static Assets.
   - **Suggested commit:** `chore: scaffold React Vite TypeScript app with Tailwind, shadcn/ui, i18n, and Wrangler`
 
-- [ ] **Task 3: Supabase Database Schema, RLS Policies & Storage**
+- [x] **Task 3: Supabase Database Schema, RLS Policies & Storage**
   - **Owners:** `backend-dev`, `qa-reviewer`
   - **Scope:** Create SQL migrations for `profiles` (changeable individual/organization, optional default region, `is_verified` safeguard trigger), `profile_contacts` (logged-in-only RLS for phone/WhatsApp/Viber/email), `listings` (need/offer, goods/services, category, optional condition, two-level BiH region/city + `is_remote`, status + 30-day expiration), storage buckets (`listing-images`, `avatars`), strict RLS policies, indexes, and TypeScript DB types.
   - **Suggested commit:** `feat(db): add Supabase schema, RLS policies, and storage buckets`
