@@ -1,0 +1,25 @@
+import { Moon, Sun } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { Button } from '@/components/ui/button';
+import { useTheme } from '@/hooks/useTheme';
+
+export function ThemeToggle() {
+  const { resolvedTheme, toggleTheme } = useTheme();
+  const { t } = useTranslation();
+
+  const isDark = resolvedTheme === 'dark';
+  const label = isDark ? t('theme.switchToLight') : t('theme.switchToDark');
+
+  return (
+    <Button
+      type="button"
+      variant="outline"
+      size="icon"
+      onClick={toggleTheme}
+      aria-label={label}
+      title={label}
+    >
+      {isDark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+    </Button>
+  );
+}

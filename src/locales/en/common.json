@@ -1,0 +1,72 @@
+{
+  "app": {
+    "name": "dza.ba",
+    "tagline": "Give what you can. Ask when you need. Always 100% free.",
+    "ethosBadge": "100% Free Community Mutual Aid"
+  },
+  "nav": {
+    "home": "Home",
+    "browse": "Browse listings",
+    "languageLabel": "Change language",
+    "themeLabel": "Toggle color theme"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode"
+  },
+  "language": {
+    "en": "EN",
+    "bs": "BS",
+    "enFull": "English",
+    "bsFull": "Bosanski"
+  },
+  "listings": {
+    "types": {
+      "offer": "Offer",
+      "need": "Need"
+    },
+    "kinds": {
+      "goods": "Goods",
+      "service": "Service"
+    },
+    "statuses": {
+      "active": "Active",
+      "reserved": "Reserved",
+      "fulfilled": "Fulfilled"
+    },
+    "accountTypes": {
+      "individual": "Individual",
+      "organization": "Organization"
+    }
+  },
+  "home": {
+    "title": "Share freely across Bosnia and Herzegovina",
+    "subtitle": "dza.ba connects neighbors and community organizations to exchange goods and services at zero cost — built on dignity, trust, and solidarity.",
+    "browseCta": "Explore listings",
+    "previewHeading": "How listings look at a glance",
+    "previewDescription": "Every listing clearly pairs color, icon, and bilingual text so Offers and Needs are easy to distinguish on any screen.",
+    "samples": {
+      "offerTitle": "Warm winter jacket (size M)",
+      "offerDescription": "Clean, gently worn winter jacket ready for pickup in the city center. Free to anyone who needs it.",
+      "offerLocation": "Sarajevo, Sarajevo Canton",
+      "needTitle": "Math tutoring for 8th grade",
+      "needDescription": "Looking for a volunteer who can help with algebra preparation twice a week, either in person or online.",
+      "needLocation": "Tuzla, Tuzla Canton"
+    }
+  },
+  "browse": {
+    "title": "Browse community listings",
+    "description": "Search and filter Offers and Needs across all regions of Bosnia and Herzegovina.",
+    "comingSoon": "The full searchable feed, region filters, and listing cards will be connected in upcoming milestones.",
+    "backHome": "Back to Home"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or may have been moved.",
+    "backHome": "Return to Home"
+  }
+}

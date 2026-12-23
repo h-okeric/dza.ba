@@ -1,0 +1,66 @@
+# dza.ba — Project History & Decision Log
+
+> **Purpose:** Running log of completed milestones, architectural/product decisions, and key files created or modified. Every agent and teammate should check this file alongside `docs/roadmap.md` before starting a new task so we never repeat work or re-litigate settled decisions.
+>
+> **Maintenance Rule:** Updated by `project-manager` at the end of every completed task (and whenever significant project-wide conventions or decisions are added).
+
+---
+
+## Completed Milestones
+
+### 2026-12-23 — Project Setup & Agent Configuration
+- **Commit:** `80a2d9a` (*Initial project structure.*)
+- **Summary:** Bootstrapped repository structure, `.gitignore`, team agent definitions, and baseline engineering docs.
+- **Key Decisions:**
+  - Tech stack locked in: React + Vite + TypeScript (strict), Tailwind CSS + `shadcn/ui`, `react-i18next` (EN/BS), Supabase (PostgreSQL, Auth, RLS, Storage, Realtime in EU Central / Frankfurt), Cloudflare Workers Static Assets (`wrangler.jsonc`).
+  - `.agents/` and `docs/` stay tracked in Git so all teammates share identical agents, rules, and documentation.
+  - Agents never run `git commit` or `git push` automatically; each roadmap task maps to a user-reviewed commit.
+- **Key Files:**
+  - `.agents/rules/project-context.md`
+  - `.agents/agents/{project-manager,frontend-dev,backend-dev,qa-reviewer}/agent.md`
+  - `docs/architecture.md`, `docs/i18n-guidelines.md`, `docs/roadmap.md`, `.gitignore`
+
+---
+
+### 2026-12-23 — Task 1: Requirements & Feature Specification (Discovery Session)
+- **Commit:** `ce5dfae` (*Task 1 finished, finalizing requirements, and setting UI/UX guidelines.*)
+- **Status:** Complete (`[x]` in `docs/roadmap.md`)
+- **Summary:** Finalized all v1 functional requirements and documented research-backed UI/UX guidelines for mobile/desktop parity.
+- **Key Decisions:**
+  - **100% Free Ethos:** Every listing is strictly free (*besplatno / džaba*), classified by `type` (`need` | `offer`) and `kind` (`goods` | `service`).
+  - **Hybrid Communication + Privacy:** Listing-scoped 1-to-1 text chat via Supabase Realtime (max 1,500 chars, no chat attachments in v1) **plus** optional direct contact links (Phone, WhatsApp, Viber, Contact Email) strictly gated to authenticated users via RLS (`profile_contacts`).
+  - **BiH Geography:** Two-level hierarchy — 12 top-level BiH regions (10 FBiH Cantons + Republika Srpska + Brčko District) and dynamically filtered cities/municipalities, plus `is_remote` for online/remote services.
+  - **Categories & Condition:** 9 Goods categories (+ optional `condition`: `new`, `like_new`, `used`, `needs_minor_repair`) and 9 Services categories, stored as canonical keys and translated via `react-i18next`.
+  - **Accounts & Org Verification:** Changeable `individual` / `organization` account type; optional default region/city; organizations can post immediately with an *"Unverified organization"* notice until admin-verified (`is_verified` read-only via RLS, auto-reset via trigger if switching to `individual` or editing `registration_number`).
+  - **Listing Lifecycle & Media:** Statuses `active`, `reserved`, `fulfilled`, `expired`; 30-day expiration with one-click renewal; 0–4 photos per listing compressed client-side to WebP (`≤ 1280px`) with Storage cleanup on delete/remove.
+  - **Safety & Reporting:** One report per user per listing in `listing_reports` with 5 predefined reasons + optional 500-char details.
+  - **UI/UX Standard:** Equal first-class support for mobile (~375px) and desktop (~1280px+) documented in `docs/ui-ux-guidelines.md`.
+- **Key Files:**
+  - `docs/requirements.md`
+  - `docs/ui-ux-guidelines.md`
+  - `docs/roadmap.md` (marked Task 1 complete; refined Task 3 & Task 9 scopes)
+  - `.agents/rules/project-context.md` & `.agents/agents/project-manager/agent.md`
+
+---
+
+### 2026-12-23 — Task 2: Frontend Scaffolding, UI Kit & Hosting Config
+- **Status:** Complete (`[x]` in `docs/roadmap.md`, ready to commit)
+- **Summary:** Scaffolded the React + Vite + TypeScript (strict) application with Tailwind CSS v4, `shadcn/ui`, `react-router-dom`, bilingual `react-i18next` (EN/BS), Light/Dark theme support, `.env.example`, and Cloudflare Workers Static Assets (`wrangler.jsonc`). Verified by `qa-reviewer` (`typecheck`, `lint`, `build` all passed with 0 errors/warnings).
+- **Key Decisions:**
+  - **Package Manager:** Standardized on `npm` (`package-lock.json` tracked) for zero-friction team onboarding.
+  - **Default Language:** English (`en`) default & fallback, Bosnian (`bs`) supported with full Latin diacritics (`č, ć, đ, š, ž`), persisted in `localStorage` (`dza-lang`) and synced to `<html lang>`.
+  - **Theme:** Light & Dark mode supported (`light` / `dark` / `system`, persisted in `localStorage` as `dza-theme`) with an inline anti-FOUC script in `index.html`, warm WCAG AA OKLCH tokens, emerald/teal primary, and semantic Offer/Need tokens.
+  - **Hosting:** `wrangler.jsonc` configured for Cloudflare Workers Static Assets (`./dist` + `single-page-application` fallback) with `wrangler` installed as a `devDependency` and `npm run deploy` script.
+  - **Minor Follow-ups for Task 5/7 (from QA):** Ensure heading hierarchy (`h1` → `h2` → `h3`) on `BrowsePage` and bump `LanguageSwitcher` mobile button height to `min-h-11 sm:min-h-9` (44px touch target).
+- **Key Files:**
+  - `package.json`, `package-lock.json`, `vite.config.ts`, `tsconfig*.json`, `eslint.config.js`, `components.json`
+  - `index.html`, `public/favicon.svg`, `src/index.css`, `src/lib/utils.ts`, `src/lib/i18n.ts`
+  - `src/locales/en/common.json`, `src/locales/bs/common.json`
+  - `src/components/ui/{button,card,badge}.tsx`, `src/components/{theme-provider,theme-toggle,language-switcher,scaffold-header}.tsx`, `src/hooks/useTheme.ts`
+  - `src/pages/{HomePage,BrowsePage,NotFoundPage}.tsx`, `src/App.tsx`, `src/main.tsx`
+  - `.env.example`, `wrangler.jsonc`
+
+---
+
+## Upcoming
+- **Next Task:** Task 3 — Supabase Database Schema, RLS Policies & Storage (`docs/roadmap.md`)

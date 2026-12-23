@@ -1,0 +1,72 @@
+{
+  "app": {
+    "name": "dza.ba",
+    "tagline": "Pokloni kad možeš. Zatraži kad zatreba. Uvijek 100% džaba.",
+    "ethosBadge": "100% besplatna uzajamna pomoć"
+  },
+  "nav": {
+    "home": "Početna",
+    "browse": "Pregled oglasa",
+    "languageLabel": "Promijeni jezik",
+    "themeLabel": "Promijeni temu prikaza"
+  },
+  "theme": {
+    "light": "Svijetla",
+    "dark": "Tamna",
+    "system": "Sistem",
+    "switchToLight": "Prebaci na svijetlu temu",
+    "switchToDark": "Prebaci na tamnu temu"
+  },
+  "language": {
+    "en": "EN",
+    "bs": "BS",
+    "enFull": "English",
+    "bsFull": "Bosanski"
+  },
+  "listings": {
+    "types": {
+      "offer": "Ponuda",
+      "need": "Potražnja"
+    },
+    "kinds": {
+      "goods": "Roba",
+      "service": "Usluga"
+    },
+    "statuses": {
+      "active": "Aktivno",
+      "reserved": "Rezervisano",
+      "fulfilled": "Ispunjeno"
+    },
+    "accountTypes": {
+      "individual": "Pojedinac",
+      "organization": "Organizacija"
+    }
+  },
+  "home": {
+    "title": "Dijelimo džaba širom Bosne i Hercegovine",
+    "subtitle": "dza.ba povezuje komšije i lokalne organizacije za besplatnu razmjenu stvari i usluga — zasnovano na dostojanstvu, povjerenju i solidarnosti.",
+    "browseCta": "Pregledaj oglase",
+    "previewHeading": "Kako oglasi izgledaju na prvi pogled",
+    "previewDescription": "Svaki oglas spaja boju, ikonu i jasan tekst kako bi se Ponude i Potražnje lako razlikovale na svakom ekranu.",
+    "samples": {
+      "offerTitle": "Topla zimska jakna (veličina M)",
+      "offerDescription": "Čista, očuvana zimska jakna spremna za preuzimanje u centru grada. Poklanjam svakome kome je potrebna.",
+      "offerLocation": "Sarajevo, Kanton Sarajevo",
+      "needTitle": "Instrukcije iz matematike za 8. razred",
+      "needDescription": "Tražimo volontera za pomoć oko pripreme zadataka iz algebre dva puta sedmično, uživo ili online.",
+      "needLocation": "Tuzla, Tuzlanski kanton"
+    }
+  },
+  "browse": {
+    "title": "Pregled oglasa zajednice",
+    "description": "Pretražujte i filtrirajte Ponude i Potražnje širom svih regija Bosne i Hercegovine.",
+    "comingSoon": "Kompletan prikaz oglasa, filteri po regijama i kategorijama bit će povezani u narednim fazama razvoja.",
+    "backHome": "Nazad na početnu"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Stranica nije pronađena",
+    "description": "Stranica koju tražite ne postoji ili je premještena.",
+    "backHome": "Vrati se na početnu"
+  }
+}

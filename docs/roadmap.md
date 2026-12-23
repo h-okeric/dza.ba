@@ -9,7 +9,7 @@
   - **Scope:** Discuss and finalize v1 requirements: communication flow (in-app chat via Supabase Realtime vs. direct contact info), BiH regions/cantons/cities list, goods & services categories, individual vs. organization profiles & verification, listing statuses/expiration, and safety/moderation rules. Document all decisions in `docs/requirements.md`.
   - **Suggested commit:** `docs: finalize v1 functional requirements and specifications`
 
-- [ ] **Task 2: Frontend Scaffolding, UI Kit & Hosting Config**
+- [x] **Task 2: Frontend Scaffolding, UI Kit & Hosting Config**
   - **Owners:** `frontend-dev`, `backend-dev`, `qa-reviewer`
   - **Scope:** Initialize Vite + React + TypeScript, Tailwind CSS, `shadcn/ui`, `react-router-dom`, `react-i18next` (EN/BS skeleton), `.env.example`, and `wrangler.jsonc` for Cloudflare Workers Static Assets.
   - **Suggested commit:** `chore: scaffold React Vite TypeScript app with Tailwind, shadcn/ui, i18n, and Wrangler`
