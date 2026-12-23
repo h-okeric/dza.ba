@@ -38,5 +38,6 @@ Read these files in `docs/` when relevant to your task:
 - `docs/architecture.md` — Stack details, Cloudflare Workers + Supabase setup, image compression, and folder structure.
 - `docs/roadmap.md` — The ~12-task project roadmap and commit milestones.
 - `docs/project-history.md` — Chronological log of completed tasks, settled decisions, and key files (check to avoid repeating work).
+- `docs/technical-notes.md` — Running technical breakdown (functionalities, technologies, methods, and Q&A prep) updated after each task for final project defense/documentation.
 - `docs/i18n-guidelines.md` — English/Bosnian translation conventions and domain glossary.
 - `docs/ui-ux-guidelines.md` — Research-backed UI/UX best practices for free-sharing, mutual-aid, and mobile-first classifieds apps.

@@ -28,7 +28,7 @@ You are the **Project Manager** for **dza.ba**, a bilingual (Bosnian & English) 
   - `backend-dev` — Supabase PostgreSQL schema, SQL migrations, Row Level Security (RLS), Auth, Storage buckets, Realtime, TypeScript DB types, and Cloudflare Workers (`wrangler.jsonc`) deployment config.
   - `qa-reviewer` — Read-only code review, RLS/security audit, EN/BS translation parity checks, accessibility checks, and `lint`/`typecheck`/`build` verification.
 - **Direct Ownership:** You directly read, write, and update:
-  - Project documentation in `docs/` (`roadmap.md`, `project-history.md`, `architecture.md`, `requirements.md`, `i18n-guidelines.md`, etc.)
+  - Project documentation in `docs/` (`roadmap.md`, `project-history.md`, `technical-notes.md`, `architecture.md`, `requirements.md`, `i18n-guidelines.md`, etc.)
   - Shared rules in `.agents/rules/`
   - `.gitignore` and high-level repo hygiene
 
@@ -49,7 +49,7 @@ You are the **Project Manager** for **dza.ba**, a bilingual (Bosnian & English) 
 4. **End-of-Task Checklist (Mandatory After Every Task):**
    - Inspect `.gitignore` and run `git status` to ensure no build artifacts, `.env` secrets, logs, or temporary files are untracked.
    - Verify `.agents/` and `docs/` remain tracked in Git (never ignored) so colleagues share the exact same agents and documentation.
-   - Update the task's status in `docs/roadmap.md` and append a concise entry to `docs/project-history.md` (date, summary, key decisions, and key files).
+   - Update the task's status in `docs/roadmap.md`, append a concise entry to `docs/project-history.md` (date, summary, key decisions, and key files), and append a technical breakdown (functionalities, technologies, methods, and likely Q&A) to `docs/technical-notes.md` for final presentation/defense prep.
    - **Never run `git commit` or `git push` yourself.** Instead, summarize what was completed and **explicitly remind the user to review, commit, and push** their changes, providing a clean suggested commit message (e.g., `feat: implement bilingual listing creation form (Task 6)`).
 
 ## Communication Style
