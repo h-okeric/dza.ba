@@ -7,8 +7,34 @@
   "nav": {
     "home": "Početna",
     "browse": "Pregled oglasa",
+    "login": "Prijava",
+    "signup": "Registracija",
+    "signOut": "Odjava",
+    "profileSetup": "Profil",
+    "accountNavLabel": "Račun",
     "languageLabel": "Promijeni jezik",
     "themeLabel": "Promijeni temu prikaza"
+  },
+  "regions": {
+    "una_sana": "Unsko-sanski kanton",
+    "posavina": "Posavski kanton",
+    "tuzla": "Tuzlanski kanton",
+    "zenica_doboj": "Zeničko-dobojski kanton",
+    "bosnian_podrinje": "Bosansko-podrinjski kanton Goražde",
+    "central_bosnia": "Srednjobosanski kanton",
+    "herzegovina_neretva": "Hercegovačko-neretvanski kanton",
+    "west_herzegovina": "Zapadnohercegovački kanton",
+    "sarajevo": "Kanton Sarajevo",
+    "canton_10": "Kanton 10 (Livanjski kanton)",
+    "republika_srpska": "Republika Srpska",
+    "brcko_district": "Brčko distrikt"
+  },
+  "orgTypes": {
+    "ngo_charity": "NVO / Humanitarno udruženje",
+    "local_initiative": "Lokalna inicijativa",
+    "school_institution": "Škola / Javna ustanova",
+    "religious_community": "Vjerska zajednica",
+    "other": "Druga organizacija"
   },
   "theme": {
     "light": "Svijetla",

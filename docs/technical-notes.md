@@ -88,4 +88,28 @@
 
 ---
 
-*(Tasks 4–12 will be appended here automatically as each milestone is completed.)*
+### Task 4: Authentication & Account Onboarding (Individuals & Organizations)
+- **Functionalities Built:**
+  - End-to-end Supabase Email/Password authentication: Sign Up (`/signup`), Login (`/login`), Logout, Forgot Password (`/forgot-password`), and Password Reset (`/reset-password`).
+  - Automatic profile provisioning trigger (`supabase/migrations/202612230003_auth_profile_trigger.sql`) creating a `public.profiles` row on `auth.users` insert.
+  - Global `AuthContext` (`src/contexts/AuthContext.tsx`) + `useAuth` hook subscribing to `supabase.auth.onAuthStateChange` and hydrating both `profiles` and `profile_contacts`.
+  - Route guards (`ProtectedRoute` with `location.state.from` return-path preservation, and `GuestOnlyRoute` for `/login`).
+  - Optional `/onboarding` page supporting Individual and Organization accounts (changeable `account_type`, display name, optional default BiH region → dynamically filtered city/municipality, bio, conditional org fields + neutral "Unverified organization" notice, and logged-in-only direct contact channels).
+  - Reusable BiH 12-region + municipalities/cities dataset (`src/data/bih-locations.ts`) and dedicated bilingual `auth` i18n namespace (`en` & `bs`, 143 keys each).
+- **Technologies & Engineering Methods:**
+  - **Dual-Mode Sign-Up Flow:** Handles both Supabase email-confirmation-enabled (`session === null` → "Check your email" screen with `emailRedirectTo: /onboarding`) and instant-login (`session !== null` → immediate redirect to `/onboarding`) without changing code.
+  - **Race-Condition-Free Signup Navigation:** Kept `/signup` outside `<GuestOnlyRoute>` and guarded already-authenticated redirects inside `SignupPage` (`user && !submitting && !signupComplete`) so `onAuthStateChange('SIGNED_IN')` never preempts the post-signup redirect to `/onboarding`.
+  - **Defense-in-Depth Profile Mutation:** Client code uses `Omit<ProfileUpdate, 'is_verified'>` so `is_verified` is never sent from the browser, normalizes empty strings to `null` before saving to PostgreSQL, and enforces client `maxLength` attributes aligned with DB `CHECK` constraints.
+  - **Hardened `auth.users` Trigger:** `handle_new_user()` runs as `SECURITY DEFINER SET search_path = public`, sanitizes `raw_user_meta_data` (whitelisting `'organization'` vs `'individual'`, trimming/bounding `display_name` to 1–120 chars), uses `ON CONFLICT (id) DO NOTHING`, and revokes direct `EXECUTE` from `public`, `anon`, and `authenticated`.
+  - **Accessible Form Primitives:** Added `Input`, `Label`, `Textarea`, `Select`, `Alert`, `PasswordInput`, and `AccountTypeSelector` with `min-h-11 sm:min-h-10` mobile touch targets, `aria-invalid`/`aria-describedby` wiring, proper heading hierarchy (`<div>` in `AlertTitle`), and Light/Dark mode tokens.
+- **Likely Technical Questions & Answers:**
+  - *Q: Why create the `profiles` row via a PostgreSQL trigger on `auth.users` instead of calling `supabase.from('profiles').insert(...)` from React after `signUp()`?*
+    - **A:** When email confirmation is enabled, `signUp()` returns no active session yet, so a client-side `INSERT` would fail RLS (`auth.uid()` is null). An `AFTER INSERT` trigger on `auth.users` guarantees every confirmed or unconfirmed user immediately gets a valid `profiles` row safely on the server, and also works automatically if OAuth providers are added later.
+  - *Q: How do you prevent a malicious user from signing up with `raw_user_meta_data: { is_verified: true }`?*
+    - **A:** `handle_new_user()` intentionally ignores `is_verified` (leaving it at the column default `false`), and `guard_profile_verification()` blocks any `authenticated` or `anon` update that attempts to modify `is_verified`.
+  - *Q: Why did you separate `profile_contacts` from `profiles` and still edit them together on `/onboarding`?*
+    - **A:** PostgreSQL RLS operates at the row level, not easily per-column. Splitting `profile_contacts` into its own table lets `profiles` stay publicly readable (so guests can see poster names and org badges) while `profile_contacts` restricts `SELECT` strictly `TO authenticated`, preventing guest scraping of phone numbers or emails.
+
+---
+
+*(Tasks 5–12 will be appended here automatically as each milestone is completed.)*

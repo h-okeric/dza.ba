@@ -19,7 +19,7 @@
   - **Scope:** Create SQL migrations for `profiles` (changeable individual/organization, optional default region, `is_verified` safeguard trigger), `profile_contacts` (logged-in-only RLS for phone/WhatsApp/Viber/email), `listings` (need/offer, goods/services, category, optional condition, two-level BiH region/city + `is_remote`, status + 30-day expiration), storage buckets (`listing-images`, `avatars`), strict RLS policies, indexes, and TypeScript DB types.
   - **Suggested commit:** `feat(db): add Supabase schema, RLS policies, and storage buckets`
 
-- [ ] **Task 4: Authentication & Account Onboarding (Individuals & Organizations)**
+- [x] **Task 4: Authentication & Account Onboarding (Individuals & Organizations)**
   - **Owners:** `frontend-dev`, `backend-dev`, `qa-reviewer`
   - **Scope:** Implement sign-up, login, logout, password reset, protected routes, and profile onboarding supporting both Individual and Organization accounts (fully bilingual EN/BS).
   - **Suggested commit:** `feat(auth): implement authentication and individual/organization onboarding`

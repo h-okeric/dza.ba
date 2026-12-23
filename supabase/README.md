@@ -18,6 +18,7 @@ You can apply the migrations using **either** the Supabase Dashboard SQL Editor 
 2. Run each file in `supabase/migrations/` **in numerical order**:
    1. `supabase/migrations/202612230001_initial_schema.sql`
    2. `supabase/migrations/202612230002_storage_buckets.sql`
+   3. `supabase/migrations/202612230003_auth_profile_trigger.sql`
 3. Verify in **Table Editor** (`profiles`, `profile_contacts`, `listings`) and **Storage** (`listing-images`, `avatars`) that all tables, RLS policies, and buckets are present.
 
 ### Option B: Supabase CLI
@@ -40,3 +41,18 @@ VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
 ```
 
 > **Security Note:** Never place the `service_role` key in `.env` or any `VITE_*` variable, and never commit `.env` to Git.
+
+## 4. Authentication Setup (Task 4)
+
+In Supabase Dashboard, go to **Authentication → URL Configuration** and configure the following:
+
+- **Site URL:** `http://localhost:5173` for local development (or `https://dza.ba` in production).
+- **Redirect URLs** (required for email confirmation and password reset links):
+  - Local development:
+    - `http://localhost:5173/onboarding`
+    - `http://localhost:5173/reset-password`
+  - Production (replace with your deployed domain if different):
+    - `https://dza.ba/onboarding`
+    - `https://dza.ba/reset-password`
+
+Ensure the **Email** provider is enabled under **Authentication → Providers** (email + password signup, confirmation emails, and password recovery). When a new user signs up, the `on_auth_user_created` trigger (`202612230003_auth_profile_trigger.sql`) automatically provisions their `public.profiles` row with `is_verified = false`.

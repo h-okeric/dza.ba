@@ -1,6 +1,8 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import bsAuth from '@/locales/bs/auth.json';
 import bsCommon from '@/locales/bs/common.json';
+import enAuth from '@/locales/en/auth.json';
 import enCommon from '@/locales/en/common.json';
 
 export const LANGUAGE_STORAGE_KEY = 'dza-lang';
@@ -34,15 +36,17 @@ void i18n.use(initReactI18next).init({
   resources: {
     en: {
       common: enCommon,
+      auth: enAuth,
     },
     bs: {
       common: bsCommon,
+      auth: bsAuth,
     },
   },
   lng: initialLanguage,
   fallbackLng: 'en',
   defaultNS: 'common',
-  ns: ['common'],
+  ns: ['common', 'auth'],
   interpolation: {
     escapeValue: false,
   },

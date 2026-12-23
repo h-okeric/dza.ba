@@ -7,8 +7,34 @@
   "nav": {
     "home": "Home",
     "browse": "Browse listings",
+    "login": "Sign in",
+    "signup": "Sign up",
+    "signOut": "Sign out",
+    "profileSetup": "Profile",
+    "accountNavLabel": "Account",
     "languageLabel": "Change language",
     "themeLabel": "Toggle color theme"
+  },
+  "regions": {
+    "una_sana": "Una-Sana Canton",
+    "posavina": "Posavina Canton",
+    "tuzla": "Tuzla Canton",
+    "zenica_doboj": "Zenica-Doboj Canton",
+    "bosnian_podrinje": "Bosnian-Podrinje Canton Goražde",
+    "central_bosnia": "Central Bosnia Canton",
+    "herzegovina_neretva": "Herzegovina-Neretva Canton",
+    "west_herzegovina": "West Herzegovina Canton",
+    "sarajevo": "Sarajevo Canton",
+    "canton_10": "Canton 10 (Livno)",
+    "republika_srpska": "Republika Srpska",
+    "brcko_district": "Brčko District"
+  },
+  "orgTypes": {
+    "ngo_charity": "NGO / Charity",
+    "local_initiative": "Local Initiative",
+    "school_institution": "School / Public Institution",
+    "religious_community": "Religious Community",
+    "other": "Other Organization"
   },
   "theme": {
     "light": "Light",

@@ -80,5 +80,26 @@
 
 ---
 
+### 2026-12-23 — Task 4: Authentication & Account Onboarding (Individuals & Organizations)
+- **Status:** Complete (`[x]` in `docs/roadmap.md`, ready to commit)
+- **Summary:** Implemented full bilingual (EN/BS) Supabase authentication (sign-up, login, logout, forgot/reset password), automatic `auth.users` → `public.profiles` trigger migration, `AuthContext` + route guards, reusable BiH regions/cities dataset, accessible UI form primitives, and optional `/onboarding` profile & organization setup. Passed `qa-reviewer` audit after resolving an instant-session signup redirect race condition and 4 accessibility/validation polish items (`typecheck`, `lint`, `build`, and EN/BS key parity all passed).
+- **Key Decisions:**
+  - **Auto-Profile Trigger (`202612230003_auth_profile_trigger.sql`):** `SECURITY DEFINER` trigger `public.handle_new_user()` automatically creates `public.profiles` on `auth.users` insert using validated `raw_user_meta_data` (`account_type` defaults to `'individual'`, `display_name` falls back to email prefix/`'User'` bounded to 1–120 chars), omitting `is_verified` (always `false`) and revoking direct execute from `public, anon, authenticated`.
+  - **Flexible Email Confirmation & Local Dev Support:** Sign-up passes `emailRedirectTo: ${window.location.origin}/onboarding` and handles both instant-session login (redirects straight to `/onboarding`) and email-confirmation-required mode ("Check your email" panel). Pages degrade gracefully with an informational banner when `!isSupabaseConfigured`.
+  - **Strict DB Contract on Client:** `OnboardingPage` strictly omits `is_verified` from all `profiles` writes, normalizes empty strings to `null` for optional `profiles` and `profile_contacts` fields, clears org-only fields when switching back to `individual`, and enforces DB-matching `maxLength` attributes.
+  - **BiH Locations Shared Dataset:** Added `src/data/bih-locations.ts` covering all 12 BiH regions and municipalities/cities (reusable in Tasks 6, 7, and 10).
+  - **Avatar Upload Deferred:** Kept Task 4 focused on auth and profile/org metadata; client-side WebP avatar upload will be added alongside the shared image compression utility in Tasks 6/10.
+- **Key Files:**
+  - `supabase/migrations/202612230003_auth_profile_trigger.sql`, `supabase/README.md`
+  - `src/data/bih-locations.ts`, `src/lib/auth-errors.ts`
+  - `src/contexts/AuthContext.tsx`, `src/hooks/useAuth.ts`
+  - `src/components/auth/{ProtectedRoute,GuestOnlyRoute,AuthLayout,AccountTypeSelector,PasswordInput}.tsx`
+  - `src/components/ui/{input,label,textarea,select,alert}.tsx`
+  - `src/pages/{LoginPage,SignupPage,ForgotPasswordPage,ResetPasswordPage,OnboardingPage,BrowsePage}.tsx`
+  - `src/locales/en/auth.json`, `src/locales/bs/auth.json`, `src/locales/en/common.json`, `src/locales/bs/common.json`, `src/lib/i18n.ts`
+  - `src/App.tsx`, `src/components/scaffold-header.tsx`
+
+---
+
 ## Upcoming
-- **Next Task:** Task 4 — Authentication & Account Onboarding (Individuals & Organizations) (`docs/roadmap.md`)
+- **Next Task:** Task 5 — App Shell, Navigation & Bilingual Switcher (EN/BS) (`docs/roadmap.md`)
