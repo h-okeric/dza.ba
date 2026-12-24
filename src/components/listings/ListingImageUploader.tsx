@@ -20,8 +20,16 @@ import {
 } from '@/lib/image-compression';
 import { cn } from '@/lib/utils';
 
+export interface ExistingImageItem {
+  id: string;
+  kind: 'existing';
+  url: string;
+  previewUrl: string;
+}
+
 export interface UploadedImageItem {
   id: string;
+  kind?: 'new';
   file: File;
   previewUrl: string;
   width: number;
@@ -31,9 +39,11 @@ export interface UploadedImageItem {
   mimeType: 'image/webp' | 'image/jpeg';
 }
 
-interface ListingImageUploaderProps {
-  images: UploadedImageItem[];
-  onChange: React.Dispatch<React.SetStateAction<UploadedImageItem[]>>;
+export type ListingPhotoItem = ExistingImageItem | UploadedImageItem;
+
+interface ListingImageUploaderProps<T extends ListingPhotoItem = UploadedImageItem> {
+  images: T[];
+  onChange: React.Dispatch<React.SetStateAction<T[]>>;
   maxImages?: number;
   disabled?: boolean;
   onCompressingChange?: (compressing: boolean) => void;
@@ -41,13 +51,13 @@ interface ListingImageUploaderProps {
 
 const ACCEPT_ATTRIBUTE = ACCEPTED_IMAGE_MIME_TYPES.join(',');
 
-export function ListingImageUploader({
+export function ListingImageUploader<T extends ListingPhotoItem = UploadedImageItem>({
   images,
   onChange,
   maxImages = 4,
   disabled = false,
   onCompressingChange,
-}: ListingImageUploaderProps) {
+}: ListingImageUploaderProps<T>) {
   const { t } = useTranslation('listings');
   const fileInputRef = React.useRef<HTMLInputElement | null>(null);
   const ownedUrlsRef = React.useRef<Set<string>>(new Set());
@@ -117,6 +127,7 @@ export function ListingImageUploader({
 
             newlyCompressed.push({
               id: crypto.randomUUID(),
+              kind: 'new',
               file: result.file,
               previewUrl,
               width: result.width,
@@ -142,7 +153,9 @@ export function ListingImageUploader({
         }
 
         if (newlyCompressed.length > 0) {
-          onChange((prev) => [...prev, ...newlyCompressed].slice(0, maxImages));
+          onChange((prev) =>
+            [...prev, ...(newlyCompressed as unknown as T[])].slice(0, maxImages),
+          );
         }
         // Deduplicate identical error messages when user drops multiple invalid files
         setErrors(Array.from(new Set(nextErrors)));
@@ -200,7 +213,7 @@ export function ListingImageUploader({
       return;
     }
     const target = images.find((item) => item.id === targetId);
-    if (target) {
+    if (target && ownedUrlsRef.current.has(target.previewUrl)) {
       URL.revokeObjectURL(target.previewUrl);
       ownedUrlsRef.current.delete(target.previewUrl);
     }
@@ -355,10 +368,12 @@ export function ListingImageUploader({
 
                 <div className="flex flex-col gap-1.5 p-2">
                   <p className="truncate text-[11px] font-medium text-muted-foreground">
-                    {t('photos.sizeSavings', {
-                      original: formatFileSize(item.originalSize),
-                      compressed: formatFileSize(item.compressedSize),
-                    })}
+                    {item.kind === 'existing'
+                      ? t('photos.savedPhoto')
+                      : t('photos.sizeSavings', {
+                          original: formatFileSize(item.originalSize),
+                          compressed: formatFileSize(item.compressedSize),
+                        })}
                   </p>
 
                   {!isCover && (

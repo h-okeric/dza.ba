@@ -7,8 +7,10 @@ import { AuthProvider } from '@/contexts/AuthContext';
 import { BrowsePage } from '@/pages/BrowsePage';
 import { ComingSoonPage } from '@/pages/ComingSoonPage';
 import { CreateListingPage } from '@/pages/CreateListingPage';
+import { EditListingPage } from '@/pages/EditListingPage';
 import { ForgotPasswordPage } from '@/pages/ForgotPasswordPage';
 import { HomePage } from '@/pages/HomePage';
+import { ListingDetailPage } from '@/pages/ListingDetailPage';
 import { LoginPage } from '@/pages/LoginPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { OnboardingPage } from '@/pages/OnboardingPage';
@@ -24,9 +26,14 @@ export function App() {
             <Route element={<AppShell />}>
               <Route path="/" element={<HomePage />} />
               <Route path="/browse" element={<BrowsePage />} />
+              <Route path="/listings/:id" element={<ListingDetailPage />} />
               <Route
-                path="/listings/:id"
-                element={<ComingSoonPage feature="listingDetail" />}
+                path="/listings/:id/edit"
+                element={
+                  <ProtectedRoute>
+                    <EditListingPage />
+                  </ProtectedRoute>
+                }
               />
               <Route
                 path="/post"

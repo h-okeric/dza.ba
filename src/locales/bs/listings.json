@@ -161,6 +161,7 @@
       "contactsCount_few": "{{count}} direktna kanala podijeljena",
       "contactsCount_other": "{{count}} direktnih kanala podijeljeno",
       "inAppChatOnly": "Samo chat u aplikaciji",
+      "viewListing": "Pogledaj oglas",
       "postAnother": "Objavi još jedan oglas",
       "goToBrowse": "Idi na oglase"
     }
@@ -175,6 +176,7 @@
     "setAsCover": "Postavi kao naslovnu",
     "removePhoto": "Ukloni fotografiju {{index}}",
     "previewAlt": "Priložena fotografija oglasa {{index}}",
+    "savedPhoto": "Sačuvana fotografija",
     "sizeSavings": "{{original}} → {{compressed}}",
     "errors": {
       "maxExceeded": "Možeš priložiti najviše {{max}} fotografije po oglasu. Dodatne datoteke su preskočene.",
@@ -226,7 +228,8 @@
       "previous": "Prethodna",
       "next": "Sljedeća",
       "pageOf": "Stranica {{page}} od {{total}}"
-    }
+    },
+    "listingDeleted": "Tvoj oglas i priložene fotografije su trajno obrisani."
   },
   "filters": {
     "buttonLabel": "Filteri",
@@ -288,5 +291,108 @@
     "yearsAgo_one": "prije {{count}} god.",
     "yearsAgo_few": "prije {{count}} god.",
     "yearsAgo_other": "prije {{count}} god."
+  },
+  "gallery": {
+    "regionLabel": "Galerija fotografija oglasa",
+    "noPhotos": "Bez priloženih fotografija",
+    "photoAlt": "{{title}} — fotografija {{index}} od {{total}}",
+    "counter": "{{current}} / {{total}}",
+    "previousPhoto": "Prethodna fotografija",
+    "nextPhoto": "Sljedeća fotografija",
+    "thumbnailsLabel": "Sličice fotografija",
+    "selectPhoto": "Prikaži fotografiju {{index}} od {{total}}",
+    "openLightbox": "Otvori punu veličinu fotografije {{current}} od {{total}}",
+    "lightboxLabel": "{{title}} — puna veličina fotografije {{current}} od {{total}}",
+    "closeLightbox": "Zatvori prikaz pune veličine"
+  },
+  "deleteDialog": {
+    "title": "Obrisati ovaj oglas?",
+    "closeLabel": "Zatvori prozor",
+    "description": "Da li si siguran/na da želiš trajno obrisati oglas \"{{title}}\"? Ova radnja se ne može poništiti.",
+    "photosWarning": "Sve fotografije priložene uz ovaj oglas također će biti trajno uklonjene sa servera.",
+    "cancel": "Otkaži",
+    "confirm": "Trajno obriši",
+    "deleting": "Brisanje...",
+    "error": "Brisanje oglasa trenutno nije uspjelo. Molimo pokušaj ponovo."
+  },
+  "detail": {
+    "backToBrowse": "Nazad na oglase",
+    "updatedBanner": "Izmjene na tvom oglasu su uspješno sačuvane.",
+    "notConfigured": {
+      "title": "Demo način pregleda",
+      "description": "Supabase još nije konfigurisan u ovom okruženju, pa učitavanje detalja oglasa trenutno nije dostupno."
+    },
+    "notFound": {
+      "title": "Oglas nije pronađen",
+      "description": "Ovaj oglas je možda obrisan, istekao ili je link neispravan."
+    },
+    "error": {
+      "title": "Učitavanje oglasa nije uspjelo",
+      "description": "Došlo je do greške prilikom učitavanja ovog oglasa. Provjeri internetsku vezu i pokušaj ponovo.",
+      "retry": "Pokušaj ponovo"
+    },
+    "meta": {
+      "category": "Kategorija",
+      "condition": "Stanje",
+      "location": "Lokacija",
+      "posted": "Objavljeno",
+      "expiresOn": "Aktivno do {{date}}",
+      "expiredOn": "Isteklo {{date}}"
+    },
+    "descriptionHeading": "Opis",
+    "noDescription": "Za ovaj oglas nije dodan dodatni opis.",
+    "freeReminder": {
+      "title": "100% besplatno (Džaba)",
+      "description": "Sve što se dijeli na dza.ba je potpuno besplatno. Nikada ne plaćaj stvari ili usluge objavljene ovdje i dogovaraj preuzimanje na sigurnim javnim mjestima."
+    },
+    "poster": {
+      "heading": "Objavio/la",
+      "memberSince": "Član od {{year}}.",
+      "unverifiedNotice": "Ova organizacija još nije verificirana. Neverificirane organizacije mogu slobodno učestvovati — molimo koristi uobičajenu pažnju prilikom dogovora.",
+      "orgType": "Vrsta organizacije",
+      "address": "Adresa",
+      "website": "Web stranica"
+    },
+    "owner": {
+      "heading": "Upravljaj oglasom",
+      "subtitle": "Promijeni status dostupnosti, obnovi oglas na novih 30 dana, uredi detalje ili ga trajno ukloni.",
+      "statusLabel": "Status oglasa",
+      "statusUpdated": "Status oglasa je promijenjen u {{status}}.",
+      "statusError": "Promjena statusa oglasa nije uspjela. Molimo pokušaj ponovo.",
+      "expiredHint": "Ovaj oglas je istekao i skriven je iz javne liste. Obnovi ga kako bi ponovo bio aktivan narednih 30 dana.",
+      "expiringSoonHint": "Ovaj oglas uskoro ističe. Obnovi ga sada kako bi ostao aktivan narednih 30 dana.",
+      "renewButton": "Obnovi na 30 dana",
+      "renewing": "Obnavljanje...",
+      "renewSuccess": "Oglas je obnovljen i aktivan narednih 30 dana.",
+      "renewError": "Obnavljanje oglasa trenutno nije uspjelo. Molimo pokušaj ponovo.",
+      "editButton": "Uredi oglas",
+      "deleteButton": "Obriši oglas"
+    },
+    "contact": {
+      "guestTitle": "Prijavi se za povezivanje",
+      "guestDescription": "Prijavi se kako bi poslao/la poruku ovom članu ili vidio/la direktne kontakte koje je odlučio/la podijeliti.",
+      "signInCta": "Prijavi se za poruku ili prikaz kontakata",
+      "noAccountPrompt": "Novi si na dza.ba?",
+      "createAccountLink": "Kreiraj besplatan račun",
+      "memberTitle": "Poruke i direktni kontakti",
+      "memberDescription": "Sigurne poruke u aplikaciji i direktni kontakti za prijavljene članove stižu uskoro.",
+      "memberNextMilestoneNote": "Chat uživo u aplikaciji i direktni kontakt kanali (telefon, WhatsApp, Viber, e-mail) stižu u narednoj fazi razvoja kako bi preuzimanje mogao/la dogovoriti direktno ovdje."
+    }
+  },
+  "edit": {
+    "backToListing": "Nazad na oglas",
+    "title": "Uredi oglas",
+    "subtitle": "Ažuriraj detalje oglasa, fotografije ili odabrane kanale kontakta.",
+    "notAuthorized": {
+      "title": "Oglas nije pronađen ili pristup nije dozvoljen",
+      "description": "Ovaj oglas ne postoji ili nemaš dozvolu za njegovo uređivanje."
+    },
+    "actions": {
+      "save": "Sačuvaj izmjene",
+      "saving": "Čuvanje izmjena..."
+    },
+    "errors": {
+      "updateFailed": "Čuvanje izmjena trenutno nije uspjelo. Molimo pokušaj ponovo."
+    }
   }
 }

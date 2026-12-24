@@ -151,5 +151,21 @@
 
 ---
 
+### 2026-12-24 — Task 8: Listing Detail Page & Owner Management
+- **Status:** Complete (`[x]` in `docs/roadmap.md`, ready to commit)
+- **Summary:** Built the full `/listings/:id` detail view (`ListingDetailPage`), 0–4 photo gallery with accessible lightbox (`ListingPhotoGallery`), owner delete confirmation dialog with Storage cleanup (`DeleteListingDialog`), protected owner-only edit page `/listings/:id/edit` (`EditListingPage`), reusable Storage/detail helpers (`listing-storage.ts`, `listing-detail.ts`), generalized `ListingImageUploader` for existing + new photos, wired `CreateListingPage`'s confirmation card to `/listings/:id`, and added `listingDeleted` feedback on `BrowsePage`. Passed `qa-reviewer` re-verification audit (`typecheck`, `lint`, `build`, EN/BS parity, security, and a11y all passed) after resolving 5 QA items (expired/past-`expires_at` status guard, mobile touch targets, gallery `<section>` landmark, Storage URL origin check, and `.select('id').single()` rollback check on edit save).
+- **Key Decisions:**
+  - **Dedicated `/listings/:id/edit` Route:** Reuses the Task 6 form structure and generalized `ListingImageUploader<T>` (supporting `ExistingImageItem | UploadedImageItem`) so owners can reorder/remove existing photos and add compressed WebP photos seamlessly on mobile and desktop.
+  - **Safe Storage Cleanup & Rollback Order:** On Delete, the DB row is deleted first and then all `image_urls` are removed from `listing-images` Storage. On Edit, newly added photos upload first → DB updates (with `.select('id').single()`) → on failure, newly uploaded paths are rolled back; on success, only removed old URLs are deleted from Storage. `extractListingImageStoragePath` verifies `VITE_SUPABASE_URL` origin and rejects path traversal (`..`).
+  - **Expired Status Integrity:** When a listing's `expires_at` is in the past, `Active` and `Reserved` quick-status buttons are disabled and owners are directed to **"Renew for 30 days"** (`supabase.rpc('renew_listing')`), preventing misleading status updates on expired rows.
+  - **Clean Task 9 Boundary:** Non-owners see the privacy-first guest Sign In prompt (preserving `state: { from: location }`) or a calm logged-in preview card noting that Realtime in-app chat and direct contact links arrive in Task 9.
+- **Key Files:**
+  - `src/lib/listing-storage.ts`, `src/lib/listing-detail.ts`
+  - `src/components/listings/{ListingPhotoGallery,DeleteListingDialog,ListingImageUploader}.tsx`
+  - `src/pages/{ListingDetailPage,EditListingPage,CreateListingPage,BrowsePage}.tsx`, `src/App.tsx`
+  - `src/locales/{en,bs}/listings.json`, `src/locales/{en,bs}/common.json`
+
+---
+
 ## Upcoming
-- **Next Task:** Task 8 — Listing Detail Page & Owner Management (`docs/roadmap.md`)
+- **Next Task:** Task 9 — Donor–Recipient Communication Flow (`docs/roadmap.md`)

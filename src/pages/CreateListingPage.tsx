@@ -3,6 +3,7 @@ import {
   AlertCircle,
   Check,
   CheckCircle2,
+  ExternalLink,
   Gift,
   Globe,
   HandHeart,
@@ -47,6 +48,10 @@ import {
   isValidListingType,
 } from '@/data/listing-categories';
 import { useAuth } from '@/hooks/useAuth';
+import {
+  removeListingImagePaths,
+  uploadListingImage,
+} from '@/lib/listing-storage';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
 import type {
@@ -302,14 +307,7 @@ export function CreateListingPage() {
     const publicUrls: string[] = [];
 
     const cleanupOrphanUploads = async () => {
-      if (uploadedPaths.length === 0) {
-        return;
-      }
-      try {
-        await supabase.storage.from('listing-images').remove(uploadedPaths);
-      } catch {
-        // Best-effort cleanup; ignore secondary errors
-      }
+      await removeListingImagePaths(uploadedPaths);
     };
 
     try {
@@ -322,27 +320,20 @@ export function CreateListingPage() {
           const item = images[index];
           setUploadProgress({ current: index + 1, total: images.length });
 
-          const ext = item.mimeType === 'image/webp' ? 'webp' : 'jpg';
-          const objectPath = `${user.id}/${listingId}/${crypto.randomUUID()}.${ext}`;
-
-          const { error: uploadError } = await supabase.storage
-            .from('listing-images')
-            .upload(objectPath, item.file, {
-              contentType: item.mimeType,
-              upsert: false,
-            });
-
-          if (uploadError) {
+          try {
+            const uploaded = await uploadListingImage(
+              user.id,
+              listingId,
+              item.file,
+              item.mimeType,
+            );
+            uploadedPaths.push(uploaded.path);
+            publicUrls.push(uploaded.publicUrl);
+          } catch {
             await cleanupOrphanUploads();
             setFormError(t('listings:create.errors.uploadFailed'));
             return;
           }
-
-          uploadedPaths.push(objectPath);
-          const {
-            data: { publicUrl },
-          } = supabase.storage.from('listing-images').getPublicUrl(objectPath);
-          publicUrls.push(publicUrl);
         }
       }
 
@@ -561,7 +552,7 @@ export function CreateListingPage() {
               </dl>
             </div>
 
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
               <Button
                 type="button"
                 variant="outline"
@@ -572,8 +563,19 @@ export function CreateListingPage() {
                 <PlusCircle aria-hidden="true" />
                 <span>{t('listings:create.confirmation.postAnother')}</span>
               </Button>
-              <Button asChild size="lg" className="w-full sm:w-auto">
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="w-full sm:w-auto"
+              >
                 <Link to="/browse">{t('listings:create.confirmation.goToBrowse')}</Link>
+              </Button>
+              <Button asChild size="lg" className="w-full sm:w-auto">
+                <Link to={`/listings/${publishedListing.id}`}>
+                  <span>{t('listings:create.confirmation.viewListing')}</span>
+                  <ExternalLink aria-hidden="true" />
+                </Link>
               </Button>
             </div>
           </CardContent>
@@ -1238,7 +1240,13 @@ export function CreateListingPage() {
                       {t('listings:create.contacts.noneConfiguredDescription')}
                     </p>
                   </div>
-                  <Button asChild type="button" variant="outline" size="sm">
+                  <Button
+                    asChild
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="min-h-11 sm:min-h-9"
+                  >
                     <Link to="/onboarding">
                       {t('listings:create.contacts.manageContactsLink')}
                     </Link>

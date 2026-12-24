@@ -39,7 +39,7 @@
   - **Scope:** Build the browse/feed page with filtering by listing type (Need/Offer), goods vs. services, category, region/canton, account type, and keyword search, plus pagination and empty/loading states.
   - **Suggested commit:** `feat(listings): implement browse feed with region, category, and type filters`
 
-- [ ] **Task 8: Listing Detail Page & Owner Management**
+- [x] **Task 8: Listing Detail Page & Owner Management**
   - **Owners:** `frontend-dev`, `qa-reviewer`
   - **Scope:** Build the listing detail view (photo gallery, poster badge for Individual/Organization, region/category tags) and owner actions (edit listing, mark as fulfilled/reserved, delete listing + cleanup storage images).
   - **Suggested commit:** `feat(listings): add listing detail view and owner management actions`

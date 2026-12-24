@@ -173,4 +173,25 @@
 
 ---
 
-*(Tasks 8–12 will be appended here automatically as each milestone is completed.)*
+### Task 8: Listing Detail Page & Owner Management
+- **Functionalities Built:**
+  - Full responsive `/listings/:id` detail page (`ListingDetailPage`) with a 2-column desktop layout (`lg:grid-cols-[minmax(0,1fr)_22rem]`, sticky right rail) and stacked mobile layout, skeleton loader, invalid-UUID / not-found handling, retryable error state, and post-edit `listingUpdated` confirmation banner.
+  - 0–4 photo gallery (`ListingPhotoGallery`) with a category-icon placeholder when 0 photos exist, thumbnail strip (`aria-current="true"`), Prev/Next controls, and an accessible fullscreen lightbox modal.
+  - Poster identity card showing Individual vs. Verified Organization (green check) vs. Unverified Organization (calm neutral notice), optional org details (with safe `http:`/`https:` URL validation), and *"Member since [Year]"*.
+  - Owner Management panel (visible only when `user?.id === listing.user_id`): quick status transitions (`Active` / `Reserved` / `Fulfilled` with expired-listing guard), one-click **Renew for 30 days** calling `supabase.rpc('renew_listing')`, **Edit listing** (`/listings/:id/edit`), and permanent **Delete listing** (`DeleteListingDialog`) with automatic Supabase Storage cleanup and `/browse` redirect (`listingDeleted` alert).
+  - Protected owner-only `/listings/:id/edit` page (`EditListingPage`) reusing a generalized `ListingImageUploader<T>` that seamlessly combines existing remote photos and newly compressed client-side WebP uploads.
+- **Technologies & Engineering Methods:**
+  - **Transactional-Style Storage Cleanup & Rollback (`src/lib/listing-storage.ts`):** Because PostgreSQL and Supabase Storage are separate systems (no distributed transaction), mutations follow strict failure-safe ordering:
+    - *Delete:* Delete the `public.listings` row first; only after DB deletion succeeds, remove associated `listing-images` objects (so a failed DB delete never leaves a live listing with broken photos).
+    - *Edit:* Upload new compressed photos → update `public.listings` with `.select('id').single()` → if the DB update fails or matches 0 rows, delete newly uploaded paths to prevent orphans; if it succeeds, delete only removed old URLs.
+  - **Defense-in-Depth URL & Path Validation:** `extractListingImageStoragePath()` validates `parsed.origin` against `VITE_SUPABASE_URL`, strips query/hash strings, decodes segments safely, and rejects traversal tokens (`.`, `..`, `/`, `\`). `getSafeExternalUrl()` strictly allows `http:`/`https:` to prevent `javascript:`/`data:` XSS on organization website links.
+  - **Accessible Modal Architecture:** Both `DeleteListingDialog` and the `ListingPhotoGallery` lightbox enforce `role="dialog"`, `aria-modal="true"`, Escape/backdrop dismissal, `Tab`/`Shift+Tab` focus trapping, body scroll lock, focus restoration, and stable `onCloseRef` dependencies.
+- **Likely Technical Questions & Answers:**
+  - *Q: How do you avoid orphaned images or broken image links when editing or deleting a listing across PostgreSQL and Supabase Storage?*
+    - **A:** On delete, we delete the PostgreSQL row first and clean up Storage objects only after the DB delete succeeds. On edit, we upload new files first, run the DB `UPDATE` with `.select('id').single()`, roll back newly uploaded files if the update fails, and delete removed old files only after the DB update commits.
+  - *Q: Why disable the "Active" and "Reserved" status buttons when a listing's `expires_at` is in the past?*
+    - **A:** Changing `status` to `'active'` without extending `expires_at` leaves the listing expired in feed queries (`expires_at > now()`). Requiring the owner to click **"Renew for 30 days"** invokes the `renew_listing` PostgreSQL RPC, which atomically sets both `status = 'active'` and `expires_at = now() + interval '30 days'`.
+
+---
+
+*(Tasks 9–12 will be appended here automatically as each milestone is completed.)*

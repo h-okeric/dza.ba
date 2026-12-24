@@ -159,6 +159,7 @@
       "contactsCount_one": "{{count}} direct channel shared",
       "contactsCount_other": "{{count}} direct channels shared",
       "inAppChatOnly": "In-app chat only",
+      "viewListing": "View listing",
       "postAnother": "Post another listing",
       "goToBrowse": "Go to Browse"
     }
@@ -173,6 +174,7 @@
     "setAsCover": "Set as cover",
     "removePhoto": "Remove photo {{index}}",
     "previewAlt": "Uploaded listing photo {{index}}",
+    "savedPhoto": "Saved photo",
     "sizeSavings": "{{original}} → {{compressed}}",
     "errors": {
       "maxExceeded": "You can attach up to {{max}} photos per listing. Extra files were skipped.",
@@ -223,7 +225,8 @@
       "previous": "Previous",
       "next": "Next",
       "pageOf": "Page {{page}} of {{total}}"
-    }
+    },
+    "listingDeleted": "Your listing and its uploaded photos have been permanently deleted."
   },
   "filters": {
     "buttonLabel": "Filters",
@@ -277,5 +280,108 @@
     "monthsAgo_other": "{{count}}mo ago",
     "yearsAgo_one": "{{count}}y ago",
     "yearsAgo_other": "{{count}}y ago"
+  },
+  "gallery": {
+    "regionLabel": "Listing photo gallery",
+    "noPhotos": "No photos attached",
+    "photoAlt": "{{title}} — photo {{index}} of {{total}}",
+    "counter": "{{current}} / {{total}}",
+    "previousPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "thumbnailsLabel": "Photo thumbnails",
+    "selectPhoto": "View photo {{index}} of {{total}}",
+    "openLightbox": "View full-size photo {{current}} of {{total}}",
+    "lightboxLabel": "{{title}} — full-size photo {{current}} of {{total}}",
+    "closeLightbox": "Close full-size photo"
+  },
+  "deleteDialog": {
+    "title": "Delete this listing?",
+    "closeLabel": "Close dialog",
+    "description": "Are you sure you want to permanently delete \"{{title}}\"? This action cannot be undone.",
+    "photosWarning": "All photos uploaded for this listing will also be permanently removed from storage.",
+    "cancel": "Cancel",
+    "confirm": "Delete permanently",
+    "deleting": "Deleting...",
+    "error": "Could not delete this listing right now. Please try again."
+  },
+  "detail": {
+    "backToBrowse": "Back to listings",
+    "updatedBanner": "Your listing changes have been saved.",
+    "notConfigured": {
+      "title": "Demo preview mode",
+      "description": "Supabase is not configured in this environment yet, so listing details cannot be loaded right now."
+    },
+    "notFound": {
+      "title": "Listing not found",
+      "description": "This listing may have been deleted, expired, or the link may be incorrect."
+    },
+    "error": {
+      "title": "Could not load listing",
+      "description": "Something went wrong while loading this listing. Please check your connection and try again.",
+      "retry": "Retry"
+    },
+    "meta": {
+      "category": "Category",
+      "condition": "Condition",
+      "location": "Location",
+      "posted": "Posted",
+      "expiresOn": "Active until {{date}}",
+      "expiredOn": "Expired on {{date}}"
+    },
+    "descriptionHeading": "Description",
+    "noDescription": "No additional description was provided for this listing.",
+    "freeReminder": {
+      "title": "100% Free (Džaba)",
+      "description": "Everything shared on dza.ba is completely free. Never pay for goods or services listed here, and arrange handovers in safe public places."
+    },
+    "poster": {
+      "heading": "Posted by",
+      "memberSince": "Member since {{year}}",
+      "unverifiedNotice": "This organization has not been verified yet. Unverified organizations can still participate freely — please use standard care when coordinating.",
+      "orgType": "Organization type",
+      "address": "Address",
+      "website": "Website"
+    },
+    "owner": {
+      "heading": "Manage your listing",
+      "subtitle": "Update availability, renew for another 30 days, edit details, or remove this listing.",
+      "statusLabel": "Listing status",
+      "statusUpdated": "Listing status updated to {{status}}.",
+      "statusError": "Could not update the listing status. Please try again.",
+      "expiredHint": "This listing has expired and is hidden from the public feed. Renew it to make it active for another 30 days.",
+      "expiringSoonHint": "This listing will expire soon. Renew it now to keep it active for another 30 days.",
+      "renewButton": "Renew for 30 days",
+      "renewing": "Renewing...",
+      "renewSuccess": "Listing renewed and active for another 30 days.",
+      "renewError": "Could not renew this listing right now. Please try again.",
+      "editButton": "Edit listing",
+      "deleteButton": "Delete listing"
+    },
+    "contact": {
+      "guestTitle": "Sign in to connect",
+      "guestDescription": "Sign in to message this member or view any direct contact details they chose to share.",
+      "signInCta": "Sign in to message or view contact details",
+      "noAccountPrompt": "New to dza.ba?",
+      "createAccountLink": "Create a free account",
+      "memberTitle": "Message & direct contacts",
+      "memberDescription": "Safe in-app messaging and logged-in direct contact channels are on the way.",
+      "memberNextMilestoneNote": "In-app Realtime chat and direct contact links (Phone, WhatsApp, Viber, Email) are launching in the next milestone so you can coordinate handovers right here."
+    }
+  },
+  "edit": {
+    "backToListing": "Back to listing",
+    "title": "Edit listing",
+    "subtitle": "Update your listing details, photos, or shared contact preferences.",
+    "notAuthorized": {
+      "title": "Listing not found or access denied",
+      "description": "This listing does not exist, or you do not have permission to edit it."
+    },
+    "actions": {
+      "save": "Save changes",
+      "saving": "Saving changes..."
+    },
+    "errors": {
+      "updateFailed": "Could not save your changes right now. Please try again."
+    }
   }
 }

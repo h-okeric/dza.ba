@@ -32,6 +32,7 @@ import { cn } from '@/lib/utils';
 
 interface BrowseLocationState {
   onboardingSaved?: boolean;
+  listingDeleted?: boolean;
 }
 
 interface ActiveFilterPill {
@@ -177,6 +178,14 @@ export function BrowsePage() {
         <Alert variant="success">
           <CheckCircle2 aria-hidden="true" />
           <AlertDescription>{t('auth:onboarding.saveSuccess')}</AlertDescription>
+        </Alert>
+      )}
+
+      {/* Listing deleted confirmation alert */}
+      {state?.listingDeleted && (
+        <Alert variant="success">
+          <CheckCircle2 aria-hidden="true" />
+          <AlertDescription>{t('listings:browse.listingDeleted')}</AlertDescription>
         </Alert>
       )}
 

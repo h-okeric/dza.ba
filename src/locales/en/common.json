@@ -74,7 +74,8 @@
     "statuses": {
       "active": "Active",
       "reserved": "Reserved",
-      "fulfilled": "Fulfilled"
+      "fulfilled": "Fulfilled",
+      "expired": "Expired"
     },
     "accountTypes": {
       "individual": "Individual",
