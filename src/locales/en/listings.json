@@ -182,5 +182,100 @@
       "encode_failed": "Could not compress this image in your browser. Please try another photo.",
       "still_too_large": "This image is still too large after compression. Please try a simpler or smaller photo."
     }
+  },
+  "browse": {
+    "searchLabel": "Search listings",
+    "searchPlaceholder": "Search by title or description...",
+    "clearSearch": "Clear search",
+    "quickFiltersLabel": "Quick filters",
+    "resultsHeading": "Listings feed",
+    "loadingCount": "Loading listings...",
+    "resultsCount_zero": "No listings found",
+    "resultsCount_one": "{{count}} listing found",
+    "resultsCount_other": "{{count}} listings found",
+    "removeFilter": "Remove filter: {{label}}",
+    "activePills": {
+      "search": "Search: \"{{query}}\""
+    },
+    "notConfigured": {
+      "title": "Demo preview mode",
+      "description": "Supabase is not configured in this environment yet, so live community listings cannot be loaded right now."
+    },
+    "error": {
+      "title": "Could not load listings",
+      "description": "Something went wrong while fetching community listings. Please check your connection and try again.",
+      "retry": "Retry"
+    },
+    "emptyFiltered": {
+      "title": "No listings match your filters",
+      "description": "Try broadening your search or clearing some filters — or post a Need so neighbors and organizations know how to help.",
+      "clearFilters": "Clear filters",
+      "postNeed": "Post a Need"
+    },
+    "emptyInitial": {
+      "title": "No listings yet",
+      "description": "Be the first to share goods or a helpful service, or let the community know what you need — always 100% free.",
+      "postOffer": "Post an Offer",
+      "postNeed": "Post a Need"
+    },
+    "pagination": {
+      "navLabel": "Listings pagination",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {{page}} of {{total}}"
+    }
+  },
+  "filters": {
+    "buttonLabel": "Filters",
+    "sidebarLabel": "Listing filters",
+    "sidebarTitle": "Filters",
+    "sheetTitle": "Filter listings",
+    "closeSheet": "Close filters",
+    "all": "All",
+    "offers": "Offers",
+    "needs": "Needs",
+    "services": "Services",
+    "typeLabel": "Listing type",
+    "kindLabel": "Goods or services",
+    "categoryLabel": "Category",
+    "allCategories": "All categories",
+    "conditionLabel": "Condition",
+    "anyCondition": "Any condition",
+    "regionLabel": "Region / Canton",
+    "allRegions": "All of Bosnia & Herzegovina",
+    "cityLabel": "City / Municipality",
+    "allCities": "All cities in region",
+    "selectRegionFirst": "Select a region first",
+    "remoteOnly": "Online / Remote services only",
+    "accountLabel": "Posted by",
+    "allAccounts": "Individuals & Organizations",
+    "statusLabel": "Availability",
+    "statusAllOpen": "Active & Reserved",
+    "clearAll": "Clear all",
+    "loadingResults": "Updating...",
+    "showResults_zero": "Show 0 listings",
+    "showResults_one": "Show {{count}} listing",
+    "showResults_other": "Show {{count}} listings"
+  },
+  "card": {
+    "communityMember": "Community member",
+    "locationNotSpecified": "Bosnia & Herzegovina",
+    "photoCount_one": "{{count}} photo",
+    "photoCount_other": "{{count}} photos"
+  },
+  "time": {
+    "justNow": "Just now",
+    "minutesAgo_one": "{{count}}m ago",
+    "minutesAgo_other": "{{count}}m ago",
+    "hoursAgo_one": "{{count}}h ago",
+    "hoursAgo_other": "{{count}}h ago",
+    "daysAgo_one": "{{count}}d ago",
+    "daysAgo_other": "{{count}}d ago",
+    "weeksAgo_one": "{{count}}w ago",
+    "weeksAgo_other": "{{count}}w ago",
+    "monthsAgo_one": "{{count}}mo ago",
+    "monthsAgo_other": "{{count}}mo ago",
+    "yearsAgo_one": "{{count}}y ago",
+    "yearsAgo_other": "{{count}}y ago"
   }
 }

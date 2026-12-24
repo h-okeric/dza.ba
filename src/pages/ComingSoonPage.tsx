@@ -1,4 +1,4 @@
-import { ArrowLeft, MessageSquare, PlusCircle, Search, Sparkles } from 'lucide-react';
+import { ArrowLeft, FileText, MessageSquare, PlusCircle, Search, Sparkles } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
@@ -6,12 +6,17 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card';
 
 interface ComingSoonPageProps {
-  feature: 'post' | 'messages';
+  feature: 'post' | 'messages' | 'listingDetail';
 }
 
 export function ComingSoonPage({ feature }: ComingSoonPageProps) {
   const { t } = useTranslation();
-  const Icon = feature === 'post' ? PlusCircle : MessageSquare;
+  const Icon =
+    feature === 'post'
+      ? PlusCircle
+      : feature === 'listingDetail'
+        ? FileText
+        : MessageSquare;
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-12 sm:px-6 sm:py-16">

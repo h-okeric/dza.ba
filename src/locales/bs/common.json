@@ -81,7 +81,8 @@
       "organization": "Organizacija"
     },
     "onlineRemote": "Online / Na daljinu",
-    "verifiedOrg": "Verificirana organizacija"
+    "verifiedOrg": "Verificirana organizacija",
+    "unverifiedOrg": "Neverificirana organizacija"
   },
   "home": {
     "title": "Dijelimo stvari i usluge džaba širom Bosne i Hercegovine",
@@ -148,10 +149,7 @@
   },
   "browse": {
     "title": "Pregled oglasa zajednice",
-    "description": "Pretražujte i filtrirajte Ponude i Potražnje širom svih regija Bosne i Hercegovine.",
-    "feedHeading": "Lista oglasa zajednice",
-    "comingSoon": "Kompletan prikaz oglasa, filteri po regijama i kategorijama bit će povezani u narednim fazama razvoja.",
-    "backHome": "Nazad na početnu"
+    "description": "Pretražujte i filtrirajte Ponude i Potražnje širom svih regija Bosne i Hercegovine."
   },
   "comingSoon": {
     "badge": "Uskoro",
@@ -164,6 +162,10 @@
     "messages": {
       "title": "Poruke zajednice",
       "description": "Razgovori uživo vezani za oglase i sigurna koordinacija preuzimanja bit će dostupni ovdje uskoro."
+    },
+    "listingDetail": {
+      "title": "Detalji oglasa",
+      "description": "Potpuna stranica s detaljima oglasa, galerijom fotografija, profilom autora, direktnim kontaktima i porukama stiže u narednoj fazi razvoja."
     }
   },
   "notFound": {

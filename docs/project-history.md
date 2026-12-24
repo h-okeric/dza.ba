@@ -135,5 +135,21 @@
 
 ---
 
+### 2026-12-24 — Task 7: Listings Feed, Search & Filtering
+- **Status:** Complete (`[x]` in `docs/roadmap.md`, ready to commit)
+- **Summary:** Built the full responsive `/browse` feed (`BrowsePage`), URL-synced filter state & debounced search hook (`useListingsFeed`), Supabase feed query & sanitizer (`listings-feed.ts`), bilingual relative-time helper (`format-relative-time.ts`), 4-part listing cards with category-icon placeholders (`ListingCard`, `ListingCategoryIcon`), loading skeletons (`ListingCardSkeleton`), shared filter controls (`ListingsFilterControls`), accessible mobile slide-over filter sheet (`ListingsFilterSheet`), and `/listings/:id` placeholder route (`ComingSoonPage`). Passed `qa-reviewer` re-verification audit (`typecheck`, `lint`, `build`, EN/BS parity, a11y, and PostgREST edge-case checks all passed) after resolving 9 QA items (out-of-bounds `PGRST103` page clamping, filter sheet focus stability & keyboard focus trap, `ILIKE` wildcard sanitization, mobile touch targets, desktop-resize scroll-lock guard, and legacy key cleanup).
+- **Key Decisions:**
+  - **URL-Synced Filters (`useSearchParams`):** All feed filters (`q`, `type`, `kind`, `category`, `condition`, `region`, `city`, `remote`, `account`, `status`, `page`) are stored in the URL so filtered searches are shareable, bookmarkable, and survive refresh/back navigation.
+  - **PostgREST `!inner` Join & Safe Search:** Uses `profiles!listings_user_id_fkey!inner(...)` only when filtering by `account_type` so `count: 'exact'` and pagination stay accurate; sanitizes `,`, `(`, `)`, `*` and escapes `\`, `%`, `_` before building `.or()` `ILIKE` filters, and auto-clamps `PGRST103` out-of-bounds pages via `replace: true`.
+  - **Mobile/Desktop Filter Parity:** Desktop (`>= 1024px`) displays a sticky left filter sidebar paired with a 2–3 column card grid; Mobile/tablet (`< 1024px`) displays horizontal quick-filter chips + a slide-over `role="dialog"` sheet with focus trap, Escape/backdrop close, and *"Show N listings"* live count.
+  - **Card Navigation Continuity:** Every card links to `/listings/:id`, wired to `ComingSoonPage` (`feature="listingDetail"`) until Task 8 replaces it with the full Listing Detail view.
+- **Key Files:**
+  - `src/lib/listings-feed.ts`, `src/lib/format-relative-time.ts`, `src/hooks/useListingsFeed.ts`
+  - `src/components/listings/{ListingCard,ListingCardSkeleton,ListingCategoryIcon,ListingsFilterControls,ListingsFilterSheet}.tsx`
+  - `src/pages/{BrowsePage,ComingSoonPage}.tsx`, `src/App.tsx`
+  - `src/locales/{en,bs}/listings.json`, `src/locales/{en,bs}/common.json`
+
+---
+
 ## Upcoming
-- **Next Task:** Task 7 — Listings Feed, Search & Filtering (`docs/roadmap.md`)
+- **Next Task:** Task 8 — Listing Detail Page & Owner Management (`docs/roadmap.md`)

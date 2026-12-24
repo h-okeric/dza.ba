@@ -81,7 +81,8 @@
       "organization": "Organization"
     },
     "onlineRemote": "Online / Remote",
-    "verifiedOrg": "Verified organization"
+    "verifiedOrg": "Verified organization",
+    "unverifiedOrg": "Unverified organization"
   },
   "home": {
     "title": "Share goods and services freely across Bosnia & Herzegovina",
@@ -148,10 +149,7 @@
   },
   "browse": {
     "title": "Browse community listings",
-    "description": "Search and filter Offers and Needs across all regions of Bosnia and Herzegovina.",
-    "feedHeading": "Community listings feed",
-    "comingSoon": "The full searchable feed, region filters, and listing cards will be connected in upcoming milestones.",
-    "backHome": "Back to Home"
+    "description": "Search and filter Offers and Needs across all regions of Bosnia and Herzegovina."
   },
   "comingSoon": {
     "badge": "Coming soon",
@@ -164,6 +162,10 @@
     "messages": {
       "title": "Community Messages",
       "description": "Real-time listing conversations and safe handover coordination will be available here soon."
+    },
+    "listingDetail": {
+      "title": "Listing details",
+      "description": "The full listing detail page with photo gallery, poster profile, direct contacts, and messaging is arriving in the next milestone."
     }
   },
   "notFound": {

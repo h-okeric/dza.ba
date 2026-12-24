@@ -184,5 +184,109 @@
       "encode_failed": "Nije moguće kompresovati ovu sliku u pregledniku. Pokušaj s drugom fotografijom.",
       "still_too_large": "Slika je i dalje prevelika nakon kompresije. Pokušaj s manjom fotografijom."
     }
+  },
+  "browse": {
+    "searchLabel": "Pretraži oglase",
+    "searchPlaceholder": "Pretraži po naslovu ili opisu...",
+    "clearSearch": "Obriši pretragu",
+    "quickFiltersLabel": "Brzi filteri",
+    "resultsHeading": "Lista oglasa",
+    "loadingCount": "Učitavanje oglasa...",
+    "resultsCount_zero": "Nije pronađen nijedan oglas",
+    "resultsCount_one": "Pronađen {{count}} oglas",
+    "resultsCount_few": "Pronađena {{count}} oglasa",
+    "resultsCount_other": "Pronađeno {{count}} oglasa",
+    "removeFilter": "Ukloni filter: {{label}}",
+    "activePills": {
+      "search": "Pretraga: \"{{query}}\""
+    },
+    "notConfigured": {
+      "title": "Demo način pregleda",
+      "description": "Supabase još nije konfigurisan u ovom okruženju, pa učitavanje aktivnih oglasa trenutno nije dostupno."
+    },
+    "error": {
+      "title": "Učitavanje oglasa nije uspjelo",
+      "description": "Došlo je do greške prilikom dohvaćanja oglasa zajednice. Provjeri internetsku vezu i pokušaj ponovo.",
+      "retry": "Pokušaj ponovo"
+    },
+    "emptyFiltered": {
+      "title": "Nema oglasa koji odgovaraju filterima",
+      "description": "Pokušaj proširiti pretragu ili očistiti filtere — ili objavi Potražnju kako bi komšije i organizacije znale kako mogu pomoći.",
+      "clearFilters": "Očisti filtere",
+      "postNeed": "Objavi potražnju"
+    },
+    "emptyInitial": {
+      "title": "Još nema objavljenih oglasa",
+      "description": "Budi prvi koji će pokloniti stvari ili ponuditi korisnu uslugu, ili javi zajednici šta ti je potrebno — uvijek 100% džaba.",
+      "postOffer": "Objavi ponudu",
+      "postNeed": "Objavi potražnju"
+    },
+    "pagination": {
+      "navLabel": "Stranice oglasa",
+      "previous": "Prethodna",
+      "next": "Sljedeća",
+      "pageOf": "Stranica {{page}} od {{total}}"
+    }
+  },
+  "filters": {
+    "buttonLabel": "Filteri",
+    "sidebarLabel": "Filteri oglasa",
+    "sidebarTitle": "Filteri",
+    "sheetTitle": "Filtriraj oglase",
+    "closeSheet": "Zatvori filtere",
+    "all": "Sve",
+    "offers": "Ponude",
+    "needs": "Potražnje",
+    "services": "Usluge",
+    "typeLabel": "Vrsta oglasa",
+    "kindLabel": "Stvari ili usluge",
+    "categoryLabel": "Kategorija",
+    "allCategories": "Sve kategorije",
+    "conditionLabel": "Stanje",
+    "anyCondition": "Bilo koje stanje",
+    "regionLabel": "Regija / Kanton",
+    "allRegions": "Cijela Bosna i Hercegovina",
+    "cityLabel": "Grad / Općina",
+    "allCities": "Svi gradovi u regiji",
+    "selectRegionFirst": "Prvo odaberi regiju",
+    "remoteOnly": "Samo online / usluge na daljinu",
+    "accountLabel": "Objavio/la",
+    "allAccounts": "Pojedinci i organizacije",
+    "statusLabel": "Dostupnost",
+    "statusAllOpen": "Aktivno i rezervisano",
+    "clearAll": "Očisti sve",
+    "loadingResults": "Ažuriranje...",
+    "showResults_zero": "Prikaži 0 oglasa",
+    "showResults_one": "Prikaži {{count}} oglas",
+    "showResults_few": "Prikaži {{count}} oglasa",
+    "showResults_other": "Prikaži {{count}} oglasa"
+  },
+  "card": {
+    "communityMember": "Član zajednice",
+    "locationNotSpecified": "Bosna i Hercegovina",
+    "photoCount_one": "{{count}} fotografija",
+    "photoCount_few": "{{count}} fotografije",
+    "photoCount_other": "{{count}} fotografija"
+  },
+  "time": {
+    "justNow": "Upravo sada",
+    "minutesAgo_one": "prije {{count}} min",
+    "minutesAgo_few": "prije {{count}} min",
+    "minutesAgo_other": "prije {{count}} min",
+    "hoursAgo_one": "prije {{count}} h",
+    "hoursAgo_few": "prije {{count}} h",
+    "hoursAgo_other": "prije {{count}} h",
+    "daysAgo_one": "prije {{count}} dan",
+    "daysAgo_few": "prije {{count}} dana",
+    "daysAgo_other": "prije {{count}} dana",
+    "weeksAgo_one": "prije {{count}} sedm.",
+    "weeksAgo_few": "prije {{count}} sedm.",
+    "weeksAgo_other": "prije {{count}} sedm.",
+    "monthsAgo_one": "prije {{count}} mj.",
+    "monthsAgo_few": "prije {{count}} mj.",
+    "monthsAgo_other": "prije {{count}} mj.",
+    "yearsAgo_one": "prije {{count}} god.",
+    "yearsAgo_few": "prije {{count}} god.",
+    "yearsAgo_other": "prije {{count}} god."
   }
 }

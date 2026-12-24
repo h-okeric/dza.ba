@@ -152,4 +152,25 @@
 
 ---
 
-*(Tasks 7–12 will be appended here automatically as each milestone is completed.)*
+### Task 7: Listings Feed, Search & Filtering
+- **Functionalities Built:**
+  - Full `/browse` community feed supporting filtering by listing type (`offer` / `need`), kind (`goods` / `service`), category (dynamic 9 Goods / 9 Services), optional Goods condition, two-level BiH Region → City, Online/Remote services, poster account type (`individual` / `organization`), availability status (`active` + `reserved` default, or specific), and 300ms debounced keyword search.
+  - URL-synced filter state (`useSearchParams`) with dependent filter resets (`category`/`condition` on `kind` change, `city` on `region` change, `page` reset on filter change), active removable filter pills, and accessible Previous/Next pagination (12 items/page).
+  - Dual-viewport responsive UX: sticky desktop filter sidebar (`lg:w-72`) + 2–3 column grid (`sm:grid-cols-2 xl:grid-cols-3`), paired with mobile horizontal quick-filter chips and a slide-over filter drawer (`ListingsFilterSheet`) showing live *"Show N listings"* counts.
+  - Scannable 4-part listing cards (`ListingCard`) with lazy-loaded WebP thumbnails or intentional category-icon placeholders (for photo-less Needs/Services), Color+Icon+Text badges, bilingual relative timestamps (`Intl.RelativeTimeFormat`), and Individual / Verified Org / Unverified Org poster badges.
+  - 6-card skeleton loader grid, retryable error alert, and distinct actionable empty states (*"No matching results"* with Clear filters + Post a Need vs. *"No listings yet"*).
+- **Technologies & Engineering Methods:**
+  - **Dynamic PostgREST `!inner` Join for Related-Table Filtering:** Filtering `listings` by `profiles.account_type` switches the select from a standard left join to `profiles!listings_user_id_fkey!inner(...)` so PostgREST filters parent rows accurately and `{ count: 'exact' }` matches the filtered result set, while explicitly projecting only public profile columns (`id, display_name, account_type, is_verified, avatar_url` — never `profile_contacts`).
+  - **Safe PostgREST `.or()` / `ILIKE` Sanitization & Out-of-Bounds Clamping:** `sanitizeSearchQuery()` strips `,`, `(`, `)`, `*`, caps length to 120 chars, and escapes PostgreSQL `ILIKE` special characters (`\`, `%`, `_`) so user punctuation cannot inject filter syntax or trigger wildcard scans. Out-of-range page URLs (`PGRST103` / HTTP 416) are caught and automatically clamped via `replace: true` instead of trapping users on an error screen.
+  - **Stale-Response Guard & Accessible Modal Drawer:** `requestIdRef` discards out-of-order async responses when users toggle filters rapidly. `ListingsFilterSheet` implements `role="dialog"`, `aria-modal="true"`, `Tab`/`Shift+Tab` focus trapping, `onCloseRef` focus stability, Escape/backdrop dismissal, body scroll lock, and a `matchMedia('(min-width: 1024px)')` listener that auto-closes the drawer if resized to desktop.
+- **Likely Technical Questions & Answers:**
+  - *Q: Why store filter state in URL query parameters (`useSearchParams`) instead of plain React `useState`?*
+    - **A:** URL-synced filters make filtered views shareable (e.g., sending someone a link to Sarajevo clothing offers), preserve filter state across browser Back/Forward navigation from a listing detail page, and survive page reloads cleanly.
+  - *Q: Why switch to an `!inner` join on `profiles` only when filtering by `account_type`?*
+    - **A:** In PostgREST/Supabase, a default foreign-table join behaves like a `LEFT JOIN`—filtering on a joined column nulls out the nested object without removing the parent `listings` row, which breaks pagination counts. Using `!inner` converts it to an `INNER JOIN` so both rows and `count: 'exact'` reflect only matching accounts.
+  - *Q: How do you prevent special characters in keyword search from breaking Supabase `.or()` queries?*
+    - **A:** PostgREST parses commas, parentheses, and asterisks as filter syntax in `.or()`, and PostgreSQL `ILIKE` treats `%`, `_`, and `\` as wildcards/escapes. Our sanitizer strips structural characters and escapes `ILIKE` metacharacters before constructing the query.
+
+---
+
+*(Tasks 8–12 will be appended here automatically as each milestone is completed.)*

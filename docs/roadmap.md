@@ -34,7 +34,7 @@
   - **Scope:** Build the "Post a Need / Post an Offer" form (goods & services, category, region, description, photos) with client-side WebP compression before uploading to Supabase Storage.
   - **Suggested commit:** `feat(listings): add listing creation form with client-side image compression`
 
-- [ ] **Task 7: Listings Feed, Search & Filtering**
+- [x] **Task 7: Listings Feed, Search & Filtering**
   - **Owners:** `frontend-dev`, `qa-reviewer`
   - **Scope:** Build the browse/feed page with filtering by listing type (Need/Offer), goods vs. services, category, region/canton, account type, and keyword search, plus pagination and empty/loading states.
   - **Suggested commit:** `feat(listings): implement browse feed with region, category, and type filters`

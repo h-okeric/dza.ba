@@ -25,6 +25,10 @@ export function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/browse" element={<BrowsePage />} />
               <Route
+                path="/listings/:id"
+                element={<ComingSoonPage feature="listingDetail" />}
+              />
+              <Route
                 path="/post"
                 element={
                   <ProtectedRoute>
