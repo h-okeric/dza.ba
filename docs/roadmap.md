@@ -24,7 +24,7 @@
   - **Scope:** Implement sign-up, login, logout, password reset, protected routes, and profile onboarding supporting both Individual and Organization accounts (fully bilingual EN/BS).
   - **Suggested commit:** `feat(auth): implement authentication and individual/organization onboarding`
 
-- [ ] **Task 5: App Shell, Navigation & Bilingual Switcher (EN/BS)**
+- [x] **Task 5: App Shell, Navigation & Bilingual Switcher (EN/BS)**
   - **Owners:** `frontend-dev`, `qa-reviewer`
   - **Scope:** Build responsive header, navigation, footer, landing/home page hero explaining `dza.ba`, and persistent English/Bosnian language switcher.
   - **Suggested commit:** `feat(ui): build responsive layout, navigation, and EN/BS language switcher`

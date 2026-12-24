@@ -112,4 +112,22 @@
 
 ---
 
-*(Tasks 5–12 will be appended here automatically as each milestone is completed.)*
+### Task 5: App Shell, Navigation & Bilingual Switcher (EN/BS)
+- **Functionalities Built:**
+  - Persistent responsive app shell (`AppShell`, `AppHeader`, `MobileBottomNav`, `AppFooter`) using React Router v7 layout routing (`<Route element={<AppShell />}>` + `<Outlet />`).
+  - Dual-viewport navigation: full sticky desktop top bar (`>= 768px`) with active route states, `+ Post` CTA, EN/BS switcher, theme toggle, and auth-aware account controls; compact mobile top bar (`< 768px`) + fixed 5-item thumb-zone bottom bar with `env(safe-area-inset-bottom)` padding.
+  - Bilingual dignity-first landing page (`HomePage`) introducing `dza.ba`, Offer (*Ponuda*) vs. Need (*Potražnja*) visual previews (color + icon + text), 3-step *"How it works"* guide, BiH coverage/privacy highlights, and auth-aware CTA band.
+  - Reusable `ComingSoonPage` wired to `/post` and `/messages` until Tasks 6 and 9 land.
+- **Technologies & Engineering Methods:**
+  - **WCAG AA Landmark & Keyboard Architecture:** Enforced a single `<main id="main-content" tabIndex={-1}>` across every route, added a keyboard-focusable skip-to-content link, labeled every `<nav>` landmark distinctly (`aria-label` / `aria-labelledby`), and verified strict `h1` → `h2` → `h3` heading hierarchy across all pages.
+  - **Touch-Target & Text-Expansion Resilience:** Enforced `>= 44px` (`min-h-11` / `min-h-12`) interactive targets on mobile for `LanguageSwitcher`, `ThemeToggle`, and `MobileBottomNav`, and tuned `md:` (`768px`) header spacing so longer Bosnian labels (`Registracija`, `Početna`, `Poruke`) never overflow or wrap awkwardly.
+  - **Persistent i18n Synchronization:** `LanguageSwitcher` updates `react-i18next`, persists `dza-lang` in `localStorage`, and syncs `<html lang="en|bs">` for assistive technologies and browser hyphenation/spellcheck.
+- **Likely Technical Questions & Answers:**
+  - *Q: Why use a bottom navigation bar on mobile instead of a hamburger drawer?*
+    - **A:** On smartphones, primary actions (*Browse*, *+ Post*, *Messages*, *Profile*) are much faster and more accessible in the natural thumb zone at the bottom of the screen, keeping the top bar clean for branding, language switching, and theme toggling—while desktop (`>= 768px`) gets a full top navigation bar.
+  - *Q: Why add `tabIndex={-1}` on `<main id="main-content">` for the skip-to-content link?*
+    - **A:** Some browsers scroll to `#main-content` without moving keyboard focus unless the target is programmatically focusable. `tabIndex={-1}` allows the skip link to reliably move focus into `<main>` without adding `<main>` to the normal `Tab` order.
+
+---
+
+*(Tasks 6–12 will be appended here automatically as each milestone is completed.)*

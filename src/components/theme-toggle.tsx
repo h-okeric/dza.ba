@@ -18,6 +18,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={label}
       title={label}
+      className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9 sm:size-9"
     >
       {isDark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
     </Button>

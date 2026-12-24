@@ -2,11 +2,17 @@
   "app": {
     "name": "dza.ba",
     "tagline": "Give what you can. Ask when you need. Always 100% free.",
-    "ethosBadge": "100% Free Community Mutual Aid"
+    "ethosBadge": "100% Free Community Exchange across BiH"
   },
   "nav": {
+    "skipToContent": "Skip to main content",
+    "primaryNavLabel": "Main navigation",
+    "mobileNavLabel": "Mobile navigation",
     "home": "Home",
-    "browse": "Browse listings",
+    "browse": "Browse",
+    "post": "Post",
+    "postListing": "Post listing",
+    "messages": "Messages",
     "login": "Sign in",
     "signup": "Sign up",
     "signOut": "Sign out",
@@ -14,6 +20,13 @@
     "accountNavLabel": "Account",
     "languageLabel": "Change language",
     "themeLabel": "Toggle color theme"
+  },
+  "footer": {
+    "mission": "Community-driven free exchange of goods and services across Bosnia and Herzegovina. Built on dignity, trust, and solidarity.",
+    "freeEthos": "Always 100% free (džaba) — no selling, no fees.",
+    "exploreHeading": "Explore",
+    "accountHeading": "Account",
+    "copyright": "© {{year}} dza.ba — Built for communities across Bosnia & Herzegovina."
   },
   "regions": {
     "una_sana": "Una-Sana Canton",
@@ -66,28 +79,92 @@
     "accountTypes": {
       "individual": "Individual",
       "organization": "Organization"
-    }
+    },
+    "onlineRemote": "Online / Remote",
+    "verifiedOrg": "Verified organization"
   },
   "home": {
-    "title": "Share freely across Bosnia and Herzegovina",
-    "subtitle": "dza.ba connects neighbors and community organizations to exchange goods and services at zero cost — built on dignity, trust, and solidarity.",
-    "browseCta": "Explore listings",
-    "previewHeading": "How listings look at a glance",
-    "previewDescription": "Every listing clearly pairs color, icon, and bilingual text so Offers and Needs are easy to distinguish on any screen.",
+    "title": "Share goods and services freely across Bosnia & Herzegovina",
+    "subtitle": "dza.ba connects individuals, neighbors, and local organizations to give and receive goods or services at zero cost — built on dignity, trust, and mutual solidarity.",
+    "browseCta": "Browse Listings",
+    "postCta": "Post a Need or Offer",
+    "previewHeading": "Clear Offers & Needs at a glance",
+    "previewDescription": "Every listing pairs semantic color, an icon, and bilingual text so Offers and Needs are immediately recognizable on any screen.",
     "samples": {
       "offerTitle": "Warm winter jacket (size M)",
       "offerDescription": "Clean, gently worn winter jacket ready for pickup in the city center. Free to anyone who needs it.",
       "offerLocation": "Sarajevo, Sarajevo Canton",
       "needTitle": "Math tutoring for 8th grade",
-      "needDescription": "Looking for a volunteer who can help with algebra preparation twice a week, either in person or online.",
+      "needDescription": "Looking for a volunteer who can help with algebra preparation twice a week, in person or online.",
       "needLocation": "Tuzla, Tuzla Canton"
+    },
+    "howItWorks": {
+      "heading": "How dza.ba works",
+      "subtitle": "Simple, respectful, and 100% free — whether you are sharing what you have or asking for support.",
+      "steps": {
+        "post": {
+          "title": "Post a Need or Offer",
+          "description": "Share physical goods or offer a helpful service — or post what you or your community organization need. Always 100% free."
+        },
+        "filter": {
+          "title": "Filter by BiH Region or Online",
+          "description": "Browse by any of the 12 regions and municipalities across Bosnia & Herzegovina, or find remote services available anywhere."
+        },
+        "connect": {
+          "title": "Connect Safely",
+          "description": "Coordinate pickup or support through in-app chat or logged-in-only direct contacts (Phone, WhatsApp, Viber, Email)."
+        }
+      }
+    },
+    "features": {
+      "heading": "Built for everyone in BiH",
+      "subtitle": "One welcoming community space for neighbors, volunteers, and local organizations across the entire country.",
+      "items": {
+        "goodsServices": {
+          "title": "Goods & Services",
+          "description": "9 goods categories and 9 service categories — from clothing, furniture, and school supplies to tutoring, repairs, and online support."
+        },
+        "individualsOrgs": {
+          "title": "Individuals & Organizations",
+          "description": "Every account can both give and receive. NGOs, charities, and local initiatives display transparent verification badges."
+        },
+        "bihRegions": {
+          "title": "All 12 BiH Regions",
+          "description": "Covers all 10 FBiH Cantons, Republika Srpska, and Brčko District with city-level filtering plus online and remote services."
+        },
+        "privacyFree": {
+          "title": "Privacy & 100% Free Ethos",
+          "description": "No selling, fees, or ads. Direct contact details stay hidden from guests and are only visible to signed-in community members."
+        }
+      }
+    },
+    "ctaBand": {
+      "heading": "Ready to give or find support in your community?",
+      "description": "Explore active Offers and Needs across Bosnia & Herzegovina, or create your free account in under a minute.",
+      "browseButton": "Browse Listings",
+      "signupButton": "Create Free Account",
+      "postButton": "Post a Need or Offer"
     }
   },
   "browse": {
     "title": "Browse community listings",
     "description": "Search and filter Offers and Needs across all regions of Bosnia and Herzegovina.",
+    "feedHeading": "Community listings feed",
     "comingSoon": "The full searchable feed, region filters, and listing cards will be connected in upcoming milestones.",
     "backHome": "Back to Home"
+  },
+  "comingSoon": {
+    "badge": "Coming soon",
+    "backBrowse": "Browse listings",
+    "backHome": "Back to Home",
+    "post": {
+      "title": "Post a Need or Offer",
+      "description": "Listing creation with bilingual categories, BiH region selection, and fast photo compression is arriving in the next milestone."
+    },
+    "messages": {
+      "title": "Community Messages",
+      "description": "Real-time listing conversations and safe handover coordination will be available here soon."
+    }
   },
   "notFound": {
     "code": "404",

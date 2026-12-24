@@ -2,11 +2,17 @@
   "app": {
     "name": "dza.ba",
     "tagline": "Pokloni kad možeš. Zatraži kad zatreba. Uvijek 100% džaba.",
-    "ethosBadge": "100% besplatna uzajamna pomoć"
+    "ethosBadge": "100% besplatna razmjena u zajednici širom BiH"
   },
   "nav": {
+    "skipToContent": "Preskoči na glavni sadržaj",
+    "primaryNavLabel": "Glavna navigacija",
+    "mobileNavLabel": "Mobilna navigacija",
     "home": "Početna",
-    "browse": "Pregled oglasa",
+    "browse": "Oglasi",
+    "post": "Objavi",
+    "postListing": "Objavi oglas",
+    "messages": "Poruke",
     "login": "Prijava",
     "signup": "Registracija",
     "signOut": "Odjava",
@@ -14,6 +20,13 @@
     "accountNavLabel": "Račun",
     "languageLabel": "Promijeni jezik",
     "themeLabel": "Promijeni temu prikaza"
+  },
+  "footer": {
+    "mission": "Zajednička platforma za besplatnu razmjenu stvari i usluga širom Bosne i Hercegovine. Zasnovana na dostojanstvu, povjerenju i solidarnosti.",
+    "freeEthos": "Uvijek 100% besplatno (džaba) — bez prodaje i naknada.",
+    "exploreHeading": "Istraži",
+    "accountHeading": "Račun",
+    "copyright": "© {{year}} dza.ba — Napravljeno za zajednice širom Bosne i Hercegovine."
   },
   "regions": {
     "una_sana": "Unsko-sanski kanton",
@@ -55,7 +68,7 @@
       "need": "Potražnja"
     },
     "kinds": {
-      "goods": "Roba",
+      "goods": "Stvari",
       "service": "Usluga"
     },
     "statuses": {
@@ -66,14 +79,17 @@
     "accountTypes": {
       "individual": "Pojedinac",
       "organization": "Organizacija"
-    }
+    },
+    "onlineRemote": "Online / Na daljinu",
+    "verifiedOrg": "Verificirana organizacija"
   },
   "home": {
-    "title": "Dijelimo džaba širom Bosne i Hercegovine",
-    "subtitle": "dza.ba povezuje komšije i lokalne organizacije za besplatnu razmjenu stvari i usluga — zasnovano na dostojanstvu, povjerenju i solidarnosti.",
+    "title": "Dijelimo stvari i usluge džaba širom Bosne i Hercegovine",
+    "subtitle": "dza.ba povezuje pojedince, komšije i lokalne organizacije za besplatnu razmjenu stvari i usluga — zasnovano na dostojanstvu, povjerenju i uzajamnoj solidarnosti.",
     "browseCta": "Pregledaj oglase",
-    "previewHeading": "Kako oglasi izgledaju na prvi pogled",
-    "previewDescription": "Svaki oglas spaja boju, ikonu i jasan tekst kako bi se Ponude i Potražnje lako razlikovale na svakom ekranu.",
+    "postCta": "Objavi ponudu ili potražnju",
+    "previewHeading": "Jasne Ponude i Potražnje na prvi pogled",
+    "previewDescription": "Svaki oglas spaja boju, ikonu i jasan tekst kako bi se Ponude i Potražnje odmah razlikovale na svakom ekranu.",
     "samples": {
       "offerTitle": "Topla zimska jakna (veličina M)",
       "offerDescription": "Čista, očuvana zimska jakna spremna za preuzimanje u centru grada. Poklanjam svakome kome je potrebna.",
@@ -81,13 +97,74 @@
       "needTitle": "Instrukcije iz matematike za 8. razred",
       "needDescription": "Tražimo volontera za pomoć oko pripreme zadataka iz algebre dva puta sedmično, uživo ili online.",
       "needLocation": "Tuzla, Tuzlanski kanton"
+    },
+    "howItWorks": {
+      "heading": "Kako funkcioniše dza.ba",
+      "subtitle": "Jednostavno, dostojanstveno i 100% besplatno — bilo da poklanjate ono što imate ili tražite podršku.",
+      "steps": {
+        "post": {
+          "title": "Objavi ponudu ili potražnju",
+          "description": "Podijeli stvari ili ponudi korisnu uslugu — ili objavi šta je potrebno tebi ili tvojoj lokalnoj organizaciji. Uvijek 100% džaba."
+        },
+        "filter": {
+          "title": "Filtriraj po regiji u BiH ili online",
+          "description": "Pretražuj svih 12 regija i općina širom Bosne i Hercegovine ili pronađi usluge dostupne online na daljinu."
+        },
+        "connect": {
+          "title": "Poveži se sigurno",
+          "description": "Dogovori preuzimanje ili podršku putem chata u aplikaciji ili direktnih kontakata dostupnih samo prijavljenim članovima (telefon, WhatsApp, Viber, e-mail)."
+        }
+      }
+    },
+    "features": {
+      "heading": "Napravljeno za sve u BiH",
+      "subtitle": "Jedan otvoren prostor zajednice za komšije, volontere i lokalne organizacije širom cijele zemlje.",
+      "items": {
+        "goodsServices": {
+          "title": "Stvari i usluge",
+          "description": "9 kategorija stvari i 9 kategorija usluga — od odjeće, namještaja i školskog pribora do instrukcija, popravki i online pomoći."
+        },
+        "individualsOrgs": {
+          "title": "Pojedinci i organizacije",
+          "description": "Isti račun služi i za darivanje i za primanje pomoći. NVO, udruženja i lokalne inicijative imaju jasne oznake verifikacije."
+        },
+        "bihRegions": {
+          "title": "Svih 12 regija u BiH",
+          "description": "Pokriva svih 10 kantona FBiH, Republiku Srpsku i Brčko distrikt s filtriranjem po gradovima te online uslugama."
+        },
+        "privacyFree": {
+          "title": "Privatnost i 100% besplatan pristup",
+          "description": "Bez prodaje, naknada i reklama. Direktni kontakti su skriveni od gostiju i vidljivi samo prijavljenim članovima zajednice."
+        }
+      }
+    },
+    "ctaBand": {
+      "heading": "Spremni da podijelite ili pronađete podršku u zajednici?",
+      "description": "Pregledajte aktivne Ponude i Potražnje širom Bosne i Hercegovine ili kreirajte besplatan račun za manje od minute.",
+      "browseButton": "Pregledaj oglase",
+      "signupButton": "Kreiraj besplatan račun",
+      "postButton": "Objavi ponudu ili potražnju"
     }
   },
   "browse": {
     "title": "Pregled oglasa zajednice",
     "description": "Pretražujte i filtrirajte Ponude i Potražnje širom svih regija Bosne i Hercegovine.",
+    "feedHeading": "Lista oglasa zajednice",
     "comingSoon": "Kompletan prikaz oglasa, filteri po regijama i kategorijama bit će povezani u narednim fazama razvoja.",
     "backHome": "Nazad na početnu"
+  },
+  "comingSoon": {
+    "badge": "Uskoro",
+    "backBrowse": "Pregledaj oglase",
+    "backHome": "Nazad na početnu",
+    "post": {
+      "title": "Objavi ponudu ili potražnju",
+      "description": "Objavljivanje oglasa s kategorijama, odabirom regije u BiH i brzom kompresijom fotografija stiže u narednoj fazi razvoja."
+    },
+    "messages": {
+      "title": "Poruke zajednice",
+      "description": "Razgovori uživo vezani za oglase i sigurna koordinacija preuzimanja bit će dostupni ovdje uskoro."
+    }
   },
   "notFound": {
     "code": "404",

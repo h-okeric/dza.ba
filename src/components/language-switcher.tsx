@@ -28,7 +28,7 @@ export function LanguageSwitcher() {
             aria-pressed={isActive}
             aria-label={t(`language.${lang}Full`)}
             className={cn(
-              'min-h-9 min-w-10 rounded-md px-2.5 text-xs font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer',
+              'min-h-11 min-w-11 sm:min-h-9 sm:min-w-10 rounded-md px-2.5 text-xs font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer',
               isActive
                 ? 'bg-background text-foreground shadow-xs'
                 : 'text-muted-foreground hover:text-foreground',

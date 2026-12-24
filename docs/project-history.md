@@ -101,5 +101,21 @@
 
 ---
 
+### 2026-12-23 — Task 5: App Shell, Navigation & Bilingual Switcher (EN/BS)
+- **Status:** Complete (`[x]` in `docs/roadmap.md`, ready to commit)
+- **Summary:** Built the full responsive application shell (`AppShell`, `AppHeader`, `MobileBottomNav`, `AppFooter`), replaced the Task 2 scaffold landing page with a warm, dignity-first bilingual `HomePage`, added `ComingSoonPage` placeholders for upcoming `/post` and `/messages` routes, bumped mobile touch targets on `LanguageSwitcher` and `ThemeToggle` to `>= 44px`, and cleaned up heading hierarchy & single-`<main>` landmarks across all pages. Passed `qa-reviewer` audit (`typecheck`, `lint`, `build`, accessibility, and 111/111 EN/BS key parity all passed) plus 3 responsive/a11y polish improvements.
+- **Key Decisions:**
+  - **Mobile/Desktop Navigation Parity:** Desktop (`>= 768px`) renders a full sticky top navigation bar with `+ Post` CTA, account controls, `LanguageSwitcher`, and `ThemeToggle`; Mobile (`< 768px`) renders a compact top bar (logo + EN/BS + theme) paired with a fixed 5-item thumb-zone `MobileBottomNav` (`Home`, `Browse`, `Post`, `Messages`, `Profile`/`Sign in`) and safe-area bottom clearance (`pb-[calc(4.5rem+env(safe-area-inset-bottom))]`).
+  - **Single-Landmark Layout Route:** Wrapped all app routes in `<Route element={<AppShell />}>` in `src/App.tsx` with a skip-to-content link targeting `<main id="main-content" tabIndex={-1}>`, removing the temporary `scaffold-header.tsx` and nested `<main>` tags.
+  - **Upcoming Route Continuity:** Added `ComingSoonPage` for `/post` (Task 6) and `/messages` (Task 9) so every navigation link resolves cleanly without 404s.
+- **Key Files:**
+  - `src/components/layout/{AppShell,AppHeader,MobileBottomNav,AppFooter}.tsx`
+  - `src/pages/{HomePage,ComingSoonPage,BrowsePage,NotFoundPage}.tsx`
+  - `src/components/{language-switcher,theme-toggle}.tsx`, `src/components/auth/AuthLayout.tsx`
+  - `src/App.tsx`, `src/locales/en/common.json`, `src/locales/bs/common.json`
+  - Deleted: `src/components/scaffold-header.tsx`
+
+---
+
 ## Upcoming
-- **Next Task:** Task 5 — App Shell, Navigation & Bilingual Switcher (EN/BS) (`docs/roadmap.md`)
+- **Next Task:** Task 6 — Listing Creation & Client-Side Image Compression (`docs/roadmap.md`)
