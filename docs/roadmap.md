@@ -29,7 +29,7 @@
   - **Scope:** Build responsive header, navigation, footer, landing/home page hero explaining `dza.ba`, and persistent English/Bosnian language switcher.
   - **Suggested commit:** `feat(ui): build responsive layout, navigation, and EN/BS language switcher`
 
-- [ ] **Task 6: Listing Creation & Client-Side Image Compression**
+- [x] **Task 6: Listing Creation & Client-Side Image Compression**
   - **Owners:** `frontend-dev`, `qa-reviewer`
   - **Scope:** Build the "Post a Need / Post an Offer" form (goods & services, category, region, description, photos) with client-side WebP compression before uploading to Supabase Storage.
   - **Suggested commit:** `feat(listings): add listing creation form with client-side image compression`

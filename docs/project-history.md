@@ -117,5 +117,23 @@
 
 ---
 
+### 2026-12-24 — Task 6: Listing Creation & Client-Side Image Compression
+- **Status:** Complete (`[x]` in `docs/roadmap.md`, ready to commit)
+- **Summary:** Built the protected `/post` listing creation page (`CreateListingPage`), reusable categories/conditions dataset (`listing-categories.ts`), native Canvas/WebP client-side image compression utility (`image-compression.ts`), accessible 0–4 photo uploader (`ListingImageUploader`), and bilingual `listings` i18n namespace (`en` & `bs`). Passed `qa-reviewer` re-verification audit (`typecheck`, `lint`, `build`, EN/BS parity, a11y, and storage/DB contract checks all passed) after resolving 7 QA items (compression-vs-submit race condition, unmount memory leak guard, heading hierarchy, mobile touch targets, quality floor loop, ARIA live regions, and Bosnian paucal grammar).
+- **Key Decisions:**
+  - **Single-Page Form & Post-Submit Confirmation:** Built a centered `max-w-2xl` single-page form with visual Offer/Need & Goods/Service selectors, pre-filled BiH region/city from profile defaults, and an inline confirmation card ("Post another listing" / "Go to Browse") until the Browse feed (Task 7) and Listing Detail page (Task 8) are implemented.
+  - **Zero-Dependency Client-Side Image Compression:** Implemented using native `createImageBitmap` (with `HTMLImageElement` fallback) and HTML5 `<canvas>`, resizing proportionally to `≤ 1280px` (never upscaling) and stepping WebP quality down toward ~240 KB (with JPEG fallback and safety downscale under the 1 MiB bucket cap). Presets support both listings (`≤ 1280px`) and future avatars (`≤ 512px`, Task 10).
+  - **Orphan-Free Storage Upload:** Generates `listingId = crypto.randomUUID()` client-side, uploads compressed photos to `listing-images/{user_id}/{listing_id}/{uuid}.{webp|jpg}`, inserts into `public.listings`, and automatically removes any uploaded storage objects if an upload or DB insert fails.
+  - **Strict Contact Privacy & DB Alignment:** Fetches `profile_contacts` on mount, only allows toggling configured channels, and enforces all DB `CHECK` constraints (`condition` cleared for `service`, `is_remote` cleared for `goods`, `region`+`city` required unless `is_remote`).
+- **Key Files:**
+  - `src/data/listing-categories.ts`
+  - `src/lib/image-compression.ts`
+  - `src/components/listings/ListingImageUploader.tsx`
+  - `src/pages/CreateListingPage.tsx`
+  - `src/locales/en/listings.json`, `src/locales/bs/listings.json`
+  - `src/lib/i18n.ts`, `src/App.tsx`
+
+---
+
 ## Upcoming
-- **Next Task:** Task 6 — Listing Creation & Client-Side Image Compression (`docs/roadmap.md`)
+- **Next Task:** Task 7 — Listings Feed, Search & Filtering (`docs/roadmap.md`)

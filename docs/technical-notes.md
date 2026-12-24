@@ -130,4 +130,26 @@
 
 ---
 
-*(Tasks 6–12 will be appended here automatically as each milestone is completed.)*
+### Task 6: Listing Creation & Client-Side Image Compression
+- **Functionalities Built:**
+  - Protected `/post` route (`<ProtectedRoute><CreateListingPage /></ProtectedRoute>`) supporting optional `?type=offer|need` pre-selection and graceful `!isSupabaseConfigured` handling.
+  - Single-page structured listing form (`max-w-2xl`) with a 100% Free (*džaba*) ethos banner, visual Offer/Need and Goods/Service radio selectors, dynamic category switching (9 Goods / 9 Services), Goods-only optional `condition`, Service-only `is_remote` toggle, two-level BiH Region → City dropdowns pre-filled from profile defaults, and per-listing direct contact sharing toggles gated by configured `profile_contacts`.
+  - Native client-side image compression utility (`src/lib/image-compression.ts`) and 0–4 photo drag-and-drop uploader (`ListingImageUploader.tsx`) with instant previews, size-savings badges, cover-photo reordering, and compression-in-progress submit locking.
+  - Inline post-submission confirmation view summarizing the published listing with *"Post another listing"* and *"Go to Browse"* actions.
+  - Dedicated `listings` i18n namespace (`src/locales/en/listings.json` & `src/locales/bs/listings.json`) with Bosnian CLDR plural forms (`_one`/`_few`/`_other`) and full diacritics.
+- **Technologies & Engineering Methods:**
+  - **Zero-Dependency Native Image Compression:** Uses `createImageBitmap` (with `HTMLImageElement` fallback) and HTML5 `<canvas>` to downscale images proportionally to `≤ 1280px` without upscaling, then iteratively encodes `image/webp` stepping quality from `0.82` down to `0.45` targeting `~240 KB` (with a white-background `image/jpeg` fallback and safety resize pass under the 1 MiB Storage bucket limit). Keeps bundle size lean and works offline in the browser.
+  - **Atomic-Style Upload with Orphan Cleanup:** Generates `listingId = crypto.randomUUID()` client-side so photos upload directly to their final RLS-protected path (`listing-images/{user_id}/{listing_id}/{uuid}.{webp|jpg}`). If any subsequent photo upload or the PostgreSQL `INSERT` fails, `cleanupOrphanUploads()` deletes all already-uploaded Storage objects so failed submissions never leak storage quota.
+  - **Async Safety & Memory Hygiene:** Tracks `isMountedRef` across async compression promises to prevent post-unmount state updates or leaked `URL.createObjectURL` handles, revokes object URLs on remove/unmount, calls `ImageBitmap.close()` in `finally`, and exposes `onCompressingChange` so the form cannot be submitted mid-compression.
+  - **Accessible Form Architecture:** Uses native `<fieldset>`/`<legend>` + radio inputs for keyboard-navigable visual selectors, strict `h1` → `h2` heading hierarchy, `>= 44px` mobile touch targets, and `role="status" aria-live="polite"` for compression feedback.
+- **Likely Technical Questions & Answers:**
+  - *Q: Why compress images client-side in the browser instead of on a backend server?*
+    - **A:** Compressing on the client before upload cuts mobile data usage by ~80–90% (often turning 3–5 MB phone photos into ~150 KB WebP files), makes uploads fast on slower connections, keeps Supabase Storage well within free/low-tier quotas, and eliminates the need for a dedicated image-processing server.
+  - *Q: What happens if a user's photos upload to Supabase Storage, but the database `INSERT` fails (e.g., network drop or validation error)?*
+    - **A:** We record each uploaded storage path in an array and wrap the upload + insert flow in `try/catch`; if anything fails, `supabase.storage.from('listing-images').remove(uploadedPaths)` automatically cleans up the uploaded files so no orphaned images are left behind.
+  - *Q: How do you ensure the frontend form stays consistent with PostgreSQL `CHECK` constraints when users switch between Goods and Services?*
+    - **A:** Switching `kind` immediately clears incompatible fields in state (`condition` → `null` for `service`; `is_remote` → `false` for `goods`; `category` reset if not valid for the new `kind`), and the submit builder normalizes empty strings to `null` before inserting.
+
+---
+
+*(Tasks 7–12 will be appended here automatically as each milestone is completed.)*

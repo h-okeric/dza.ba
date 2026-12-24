@@ -1,0 +1,186 @@
+{
+  "categories": {
+    "clothing_footwear": "Clothing & Footwear",
+    "furniture_home": "Furniture & Home",
+    "electronics_appliances": "Electronics & Appliances",
+    "food_hygiene": "Food & Hygiene",
+    "baby_kids": "Baby & Kids",
+    "school_books": "School & Books",
+    "medical_mobility": "Medical & Mobility Aids",
+    "sports_hobby": "Sports & Hobby",
+    "other_goods": "Other Goods",
+    "tutoring_education": "Tutoring & Education",
+    "repairs_maintenance": "Repairs & Maintenance",
+    "transport_moving": "Transport & Moving",
+    "legal_admin": "Legal & Admin Help",
+    "it_tech_support": "IT & Tech Support",
+    "healthcare_caregiving": "Healthcare & Caregiving",
+    "translation_writing": "Translation & Writing",
+    "volunteering_general": "Volunteering & General Help",
+    "other_services": "Other Services"
+  },
+  "conditions": {
+    "new": "New",
+    "like_new": "Like New",
+    "used": "Used",
+    "needs_minor_repair": "Needs Minor Repair"
+  },
+  "create": {
+    "badge": "100% Free (Džaba)",
+    "title": "Post a listing",
+    "subtitle": "Share goods or services you can offer, or ask the community for support you need — always completely free.",
+    "ethos": {
+      "title": "Everything on dza.ba is 100% free",
+      "description": "No selling, fees, or paid offers. Listings that ask for money may be reported and removed to keep our community safe and respectful."
+    },
+    "notConfigured": {
+      "title": "Demo preview mode",
+      "description": "Supabase is not configured in this environment yet, so publishing listings is currently disabled."
+    },
+    "sections": {
+      "basics": {
+        "title": "What are you posting?",
+        "description": "Choose whether you are offering or requesting, and whether it is physical goods or a service."
+      },
+      "details": {
+        "title": "Listing details",
+        "description": "Add a clear title and category so community members can easily find your listing."
+      },
+      "location": {
+        "title": "Location",
+        "description": "Select a region and city in Bosnia & Herzegovina, or mark a service as available online."
+      },
+      "photos": {
+        "title": "Photos (optional)",
+        "description": "Add up to 4 photos. Images are automatically resized and compressed in your browser for fast loading."
+      },
+      "contacts": {
+        "title": "Direct contact channels",
+        "description": "In-app chat is always available. You can also share any contact channels saved on your profile."
+      }
+    },
+    "typeSelector": {
+      "label": "Listing type",
+      "offer": {
+        "title": "Offer",
+        "description": "I want to give goods or offer a service for free."
+      },
+      "need": {
+        "title": "Need",
+        "description": "I am looking for goods or community support."
+      }
+    },
+    "kindSelector": {
+      "label": "Category group",
+      "goods": {
+        "title": "Goods",
+        "description": "Physical items like clothing, furniture, books, or appliances."
+      },
+      "service": {
+        "title": "Service",
+        "description": "Skills or time like tutoring, repairs, transport, or advice."
+      }
+    },
+    "fields": {
+      "title": "Title",
+      "titlePlaceholders": {
+        "offer_goods": "e.g., Winter jacket size M, clean and warm",
+        "offer_service": "e.g., Free math tutoring for primary school students",
+        "need_goods": "e.g., Looking for a baby stroller in usable condition",
+        "need_service": "e.g., Need help moving a small sofa across town"
+      },
+      "category": "Category",
+      "categoryPlaceholder": "Select a category",
+      "condition": "Condition (optional)",
+      "conditionPlaceholder": "Not specified",
+      "description": "Description (optional)",
+      "descriptionPlaceholder": "Share helpful details like dimensions, pickup preferences, availability, or any special notes.",
+      "counter": "{{count}} / {{max}}",
+      "isRemoteLabel": "Online / Remote service",
+      "isRemoteDescription": "Available anywhere in BiH online or by phone. Physical region and city become optional.",
+      "region": "Region / Canton",
+      "regionOptional": "Region / Canton (optional)",
+      "regionPlaceholder": "Select a region",
+      "city": "City / Municipality",
+      "cityOptional": "City / Municipality (optional)",
+      "cityPlaceholder": "Select a city",
+      "citySelectRegionFirst": "Select a region first",
+      "remoteLocationHint": "You can leave region and city blank for purely online services, or still include your location if you also meet in person."
+    },
+    "contacts": {
+      "privacyTitle": "Visible only to signed-in members",
+      "privacyDescription": "Guests browsing public listings cannot see your phone number or email. Only logged-in community members can view enabled direct contacts.",
+      "channels": {
+        "phone": "Phone",
+        "whatsapp": "WhatsApp",
+        "viber": "Viber",
+        "email": "Contact Email"
+      },
+      "notConfigured": "Not added to your profile",
+      "noneConfiguredTitle": "No direct contacts saved yet",
+      "noneConfiguredDescription": "Community members can still reach you via in-app messages. If you'd like to share Phone, WhatsApp, Viber, or Email, add them in your profile settings.",
+      "manageContactsLink": "Update contact details in Profile"
+    },
+    "actions": {
+      "publish": "Publish listing",
+      "uploadingPhotos": "Uploading photos ({{current}}/{{total}})...",
+      "publishing": "Publishing listing...",
+      "cancel": "Cancel"
+    },
+    "validation": {
+      "titleRequired": "Please enter a title for your listing.",
+      "titleMinLength": "Title must be at least 3 characters long.",
+      "titleMaxLength": "Title must be 140 characters or fewer.",
+      "categoryRequired": "Please select a category.",
+      "descriptionMaxLength": "Description must be 3,000 characters or fewer.",
+      "regionRequired": "Please select a region in Bosnia & Herzegovina.",
+      "cityRequired": "Please select a city or municipality.",
+      "fixErrors": "Please review the highlighted fields before publishing."
+    },
+    "errors": {
+      "notConfigured": "Supabase is not configured in this environment.",
+      "uploadFailed": "Could not upload one or more photos. No partial files were left behind — please try again.",
+      "createFailed": "Could not publish your listing right now. Please try again."
+    },
+    "confirmation": {
+      "badge": "Published",
+      "title": "Your listing is now live!",
+      "subtitle": "Thank you for sharing with the dza.ba community. Your listing will remain active for 30 days.",
+      "summaryLabels": {
+        "category": "Category",
+        "condition": "Condition",
+        "location": "Location",
+        "photos": "Photos",
+        "directContacts": "Direct contacts"
+      },
+      "photosCount_one": "{{count}} photo attached",
+      "photosCount_other": "{{count}} photos attached",
+      "noPhotos": "No photos attached",
+      "contactsCount_one": "{{count}} direct channel shared",
+      "contactsCount_other": "{{count}} direct channels shared",
+      "inAppChatOnly": "In-app chat only",
+      "postAnother": "Post another listing",
+      "goToBrowse": "Go to Browse"
+    }
+  },
+  "photos": {
+    "dropzoneTitle": "Drop photos here or choose from your device",
+    "dropzoneSubtitle": "JPG, PNG, or WebP · Up to {{max}} photos · Automatically compressed",
+    "chooseButton": "Choose photos",
+    "countLabel": "{{count}} / {{max}} photos",
+    "compressing": "Compressing photos...",
+    "coverBadge": "Cover",
+    "setAsCover": "Set as cover",
+    "removePhoto": "Remove photo {{index}}",
+    "previewAlt": "Uploaded listing photo {{index}}",
+    "sizeSavings": "{{original}} → {{compressed}}",
+    "errors": {
+      "maxExceeded": "You can attach up to {{max}} photos per listing. Extra files were skipped.",
+      "invalid_type": "Unsupported file type. Please choose JPG, PNG, or WebP images.",
+      "file_too_large": "Image is too large (over 15 MB). Please choose a smaller photo.",
+      "decode_failed": "Could not read this image file. It may be corrupted or unsupported.",
+      "encode_failed": "Could not compress this image in your browser. Please try another photo.",
+      "still_too_large": "This image is still too large after compression. Please try a simpler or smaller photo."
+    }
+  }
+}
