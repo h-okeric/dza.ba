@@ -399,5 +399,40 @@
     "errors": {
       "updateFailed": "Could not save your changes right now. Please try again."
     }
+  },
+  "report": {
+    "triggerButton": "Report listing",
+    "alreadyReportedStatus": "You reported this listing",
+    "submittedFeedback": "Thank you for helping keep dza.ba safe. Our team will review your report.",
+    "duplicateFeedback": "You have already reported this listing. Our team will review it.",
+    "dialogTitle": "Report listing",
+    "dialogDescription": "Let us know why \"{{title}}\" may violate dza.ba community guidelines. Reports are confidential.",
+    "closeLabel": "Close report dialog",
+    "reasonLegend": "Reason for reporting",
+    "reasons": {
+      "asking_for_money": "Asking for money / not free",
+      "spam_scam": "Spam or scam",
+      "inappropriate": "Inappropriate or offensive content",
+      "already_fulfilled": "Already fulfilled / inactive",
+      "other": "Other"
+    },
+    "detailsLabelOptional": "Additional details (optional)",
+    "detailsLabelRequired": "Additional details (required)",
+    "detailsPlaceholderOptional": "Share any helpful context for our review...",
+    "detailsPlaceholderOther": "Please describe the issue (at least {{min}} characters)...",
+    "detailsOtherHint": "Please include at least {{min}} characters so we can understand the issue.",
+    "counter": "{{count}} / {{max}}",
+    "cancel": "Cancel",
+    "submit": "Submit report",
+    "submitting": "Submitting...",
+    "validation": {
+      "reasonRequired": "Please select a reason for reporting this listing.",
+      "otherDetailsMinLength": "Please provide at least {{min}} characters explaining the issue.",
+      "detailsMaxLength": "Additional details must be {{max}} characters or fewer."
+    },
+    "errors": {
+      "notConfigured": "Reporting is unavailable in demo preview mode.",
+      "submitFailed": "Could not submit your report right now. Please try again."
+    }
   }
 }

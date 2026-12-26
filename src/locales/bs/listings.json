@@ -410,5 +410,40 @@
     "errors": {
       "updateFailed": "Čuvanje izmjena trenutno nije uspjelo. Molimo pokušaj ponovo."
     }
+  },
+  "report": {
+    "triggerButton": "Prijavi oglas",
+    "alreadyReportedStatus": "Prijavio/la si ovaj oglas",
+    "submittedFeedback": "Hvala što pomažeš da dza.ba ostane siguran. Naš tim će pregledati tvoju prijavu.",
+    "duplicateFeedback": "Već si prijavio/la ovaj oglas. Naš tim će ga pregledati.",
+    "dialogTitle": "Prijavi oglas",
+    "dialogDescription": "Javi nam zašto oglas \"{{title}}\" možda krši pravila dza.ba zajednice. Prijave su povjerljive.",
+    "closeLabel": "Zatvori prozor za prijavu",
+    "reasonLegend": "Razlog prijave",
+    "reasons": {
+      "asking_for_money": "Traži novac / nije besplatno",
+      "spam_scam": "Spam ili prevara",
+      "inappropriate": "Neprikladan ili uvredljiv sadržaj",
+      "already_fulfilled": "Već ispunjeno / neaktivno",
+      "other": "Ostalo"
+    },
+    "detailsLabelOptional": "Dodatni detalji (opcionalno)",
+    "detailsLabelRequired": "Dodatni detalji (obavezno)",
+    "detailsPlaceholderOptional": "Navedi korisne informacije koje nam mogu pomoći pri pregledu...",
+    "detailsPlaceholderOther": "Molimo opiši problem (najmanje {{min}} znakova)...",
+    "detailsOtherHint": "Molimo unesi najmanje {{min}} znakova kako bismo razumjeli problem.",
+    "counter": "{{count}} / {{max}}",
+    "cancel": "Otkaži",
+    "submit": "Pošalji prijavu",
+    "submitting": "Slanje prijave...",
+    "validation": {
+      "reasonRequired": "Molimo odaberi razlog za prijavu ovog oglasa.",
+      "otherDetailsMinLength": "Molimo unesi najmanje {{min}} znakova s objašnjenjem problema.",
+      "detailsMaxLength": "Dodatni detalji mogu imati najviše {{max}} znakova."
+    },
+    "errors": {
+      "notConfigured": "Prijavljivanje nije dostupno u demo načinu pregleda.",
+      "submitFailed": "Slanje prijave trenutno nije uspjelo. Molimo pokušaj ponovo."
+    }
   }
 }

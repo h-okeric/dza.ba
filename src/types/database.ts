@@ -57,6 +57,13 @@ export type GoodsCondition =
 
 export type ListingStatus = 'active' | 'reserved' | 'fulfilled' | 'expired';
 
+export type ListingReportReason =
+  | 'asking_for_money'
+  | 'spam_scam'
+  | 'inappropriate'
+  | 'already_fulfilled'
+  | 'other';
+
 export type Profile = {
   id: string;
   account_type: AccountType;
@@ -288,6 +295,26 @@ export type SavedListingUpdate = {
   created_at?: string;
 };
 
+export type ListingReport = {
+  id: string;
+  listing_id: string;
+  reporter_id: string;
+  reason: ListingReportReason;
+  details: string | null;
+  created_at: string;
+};
+
+export type ListingReportRow = ListingReport;
+
+export type ListingReportInsert = {
+  id?: string;
+  listing_id: string;
+  reporter_id: string;
+  reason: ListingReportReason;
+  details?: string | null;
+  created_at?: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -391,6 +418,27 @@ export type Database = {
             columns: ['listing_id'];
             isOneToOne: false;
             referencedRelation: 'listings';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      listing_reports: {
+        Row: ListingReport;
+        Insert: ListingReportInsert;
+        Update: never;
+        Relationships: [
+          {
+            foreignKeyName: 'listing_reports_listing_id_fkey';
+            columns: ['listing_id'];
+            isOneToOne: false;
+            referencedRelation: 'listings';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'listing_reports_reporter_id_fkey';
+            columns: ['reporter_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
             referencedColumns: ['id'];
           },
         ];

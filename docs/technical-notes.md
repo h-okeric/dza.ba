@@ -243,4 +243,21 @@
 
 ---
 
-*(Tasks 11–12 will be appended here automatically as each milestone is completed.)*
+### Task 11: Safety Features — Listing Reporting & Community Safety Tips
+- **Functionalities Built:**
+  - **Listing Reporting (`listing_reports` + `ReportListingDialog`):** Authenticated non-owners can report any publicly visible (`active`, `reserved`, or `fulfilled`) listing from `ListingDetailPage` via an accessible modal with 5 predefined reasons (`asking_for_money`, `spam_scam`, `inappropriate`, `already_fulfilled`, `other`) and a 500-character details field (optional for specific reasons, required with min 10 chars for `other`). Guests see a consistent sign-in redirect link preserving `state: { from: location }`; owners never see reporting controls. Once reported, the UI shows a calm *"You reported this listing"* status indicator.
+  - **Community Safety Tips (`SafetyTipsDialog` & `SafetyTipsTrigger`):** Accessible bilingual modal reachable from both `AppFooter` (every page on mobile and desktop) and `ListingDetailPage` (right next to the Connect/Report actions), summarizing 5 core safety practices tailored to `dza.ba` (100% free — never pay, meet in safe public places, protect personal info, check organization verification badges, report suspicious activity).
+- **Technologies & Engineering Methods:**
+  - **Immutable Audit Log & Database-Level Enforcement (`202612260003_listing_reports.sql`):** Revokes all privileges from `public`/`anon` and grants only `SELECT` and `INSERT` to `authenticated` (no `UPDATE`/`DELETE` policies, and `Update: never` in `src/types/database.ts`). Unique `(listing_id, reporter_id)` prevents spam flooding; `INSERT` RLS checks `reporter_id = auth.uid()` and verifies via `EXISTS` that the target listing belongs to a different user (`l.user_id <> auth.uid()`) and is publicly visible. PostgreSQL `CHECK` constraints mirror client validation (`char_length(btrim(details)) between 1 and 500` and `>= 10` when `reason = 'other'`).
+  - **Accessible Modal Architecture & Race-Condition Safety:** Both `ReportListingDialog` and `SafetyTipsDialog` implement keyboard focus trapping (`Tab`/`Shift+Tab`), `Escape` & backdrop dismissal, body scroll locking with unmount cleanup, return-focus to the trigger button, `role="dialog"` / `aria-modal="true"`, `>= 44px` mobile touch targets, and `max-h-[90vh] overflow-y-auto` scrolling on short viewports. `ReportListingDialog` prevents double-submits via a synchronous `isSubmittingRef`, maps Postgres `23505` duplicate errors gracefully to the "already reported" state, and `ListingDetailPage` derives `reportDialogOpen = reportDialogListingId === listing.id` so route changes automatically close the dialog without `useEffect`.
+- **Likely Technical Questions & Answers:**
+  - *Q: Why do you allow `SELECT` on `listing_reports` for `authenticated` users if admins review reports in Supabase?*
+    - **A:** The `SELECT` policy is strictly scoped to `reporter_id = auth.uid()`, so users can never see anyone else's reports—only whether *they* already reported a given listing. That lets the UI show *"You reported this listing"* up front instead of letting them fill out the form again and hit a duplicate error.
+  - *Q: How do you prevent users from spamming reports or reporting their own listings via direct API calls?*
+    - **A:** Both protections are enforced in PostgreSQL, not just React: a `UNIQUE (listing_id, reporter_id)` constraint guarantees at most one report per user per listing, and the `INSERT` RLS `WITH CHECK` clause requires `l.user_id <> auth.uid()` and `l.status in ('active', 'reserved', 'fulfilled')`. Because `UPDATE` and `DELETE` are revoked from `authenticated`, users also cannot tamper with or erase submitted reports.
+  - *Q: Why enforce the 10-character minimum for `reason = 'other'` in both SQL and React?*
+    - **A:** Client validation gives immediate, accessible feedback (`role="alert"`) without a network round-trip, while the PostgreSQL `CHECK` constraint (`reason <> 'other' or (details is not null and char_length(btrim(details)) >= 10)`) guarantees data quality even if someone calls the Supabase REST API directly.
+
+---
+
+*(Tasks 12–18 will be appended here automatically as each milestone is completed.)*

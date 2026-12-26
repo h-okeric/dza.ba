@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Clock,
   ExternalLink,
+  Flag,
   Gift,
   Globe,
   HandHeart,
@@ -35,7 +36,9 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { DeleteListingDialog } from '@/components/listings/DeleteListingDialog';
 import { ListingCategoryIcon } from '@/components/listings/ListingCategoryIcon';
 import { ListingPhotoGallery } from '@/components/listings/ListingPhotoGallery';
+import { ReportListingDialog } from '@/components/listings/ReportListingDialog';
 import { SaveListingButton } from '@/components/listings/SaveListingButton';
+import { SafetyTipsTrigger } from '@/components/safety/SafetyTipsDialog';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -61,6 +64,7 @@ import {
   type ListingDetail,
 } from '@/lib/listing-detail';
 import { removeListingImagesFromStorage } from '@/lib/listing-storage';
+import { hasUserReportedListing } from '@/lib/listing-reports';
 import {
   fetchProfileContacts,
   findExistingConversation,
@@ -193,16 +197,26 @@ export function ListingDetailPage() {
   const [isDeleting, setIsDeleting] = React.useState(false);
   const [deleteError, setDeleteError] = React.useState<string | null>(null);
 
-  // Logged-in non-owner communication state
+  // Logged-in non-owner communication & report state
   const [connectState, setConnectState] = React.useState<{
     key: string | null;
     contacts: ProfileContacts | null;
     conversationId: string | null;
+    hasReported: boolean;
   }>({
     key: null,
     contacts: null,
     conversationId: null,
+    hasReported: false,
   });
+  const [reportDialogListingId, setReportDialogListingId] = React.useState<
+    string | null
+  >(null);
+  const [reportFeedback, setReportFeedback] = React.useState<{
+    key: string;
+    variant: 'success' | 'info';
+    message: string;
+  } | null>(null);
 
   React.useEffect(() => {
     let isMounted = true;
@@ -243,10 +257,12 @@ export function ListingDetailPage() {
     let isMounted = true;
 
     const loadConnectInfo = async () => {
-      const [contactsResult, conversationResult] = await Promise.all([
-        fetchProfileContacts(listing.user_id),
-        findExistingConversation(listing.id, user.id),
-      ]);
+      const [contactsResult, conversationResult, hasReportedResult] =
+        await Promise.all([
+          fetchProfileContacts(listing.user_id),
+          findExistingConversation(listing.id, user.id),
+          hasUserReportedListing(listing.id, user.id),
+        ]);
 
       if (!isMounted) {
         return;
@@ -256,6 +272,7 @@ export function ListingDetailPage() {
         key: connectTargetKey,
         contacts: contactsResult,
         conversationId: conversationResult.conversationId,
+        hasReported: hasReportedResult,
       });
     };
 
@@ -518,6 +535,15 @@ export function ListingDetailPage() {
   const existingConversationId =
     connectTargetKey && connectState.key === connectTargetKey
       ? connectState.conversationId
+      : null;
+  const hasReportedListing =
+    Boolean(connectTargetKey) &&
+    connectState.key === connectTargetKey &&
+    connectState.hasReported;
+  const reportDialogOpen = reportDialogListingId === listing.id;
+  const activeReportFeedback =
+    reportFeedback && connectTargetKey && reportFeedback.key === connectTargetKey
+      ? reportFeedback
       : null;
   const listingOpenForMessaging = isListingOpenForMessaging(listing);
   const directContactLinks =
@@ -1139,6 +1165,63 @@ export function ListingDetailPage() {
               </CardContent>
             </Card>
           )}
+
+          {/* Report feedback alert (right after submitting a report) */}
+          {activeReportFeedback && (
+            <Alert variant={activeReportFeedback.variant}>
+              {activeReportFeedback.variant === 'success' ? (
+                <CheckCircle2 aria-hidden="true" />
+              ) : (
+                <Info aria-hidden="true" />
+              )}
+              <AlertDescription>{activeReportFeedback.message}</AlertDescription>
+            </Alert>
+          )}
+
+          {/* Safety tips & Listing reporting utility row */}
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+            <SafetyTipsTrigger
+              variant="button"
+              buttonVariant="ghost"
+              size="sm"
+              className="text-muted-foreground hover:text-foreground"
+            />
+
+            {!isOwner &&
+              (!user ? (
+                <Button
+                  asChild
+                  variant="ghost"
+                  size="sm"
+                  className="min-h-11 text-muted-foreground hover:text-destructive sm:min-h-9"
+                >
+                  <Link to="/login" state={{ from: location }}>
+                    <Flag aria-hidden="true" />
+                    <span>{t('listings:report.triggerButton')}</span>
+                  </Link>
+                </Button>
+              ) : hasReportedListing ? (
+                <span className="inline-flex min-h-11 items-center gap-1.5 px-2.5 text-xs font-medium text-muted-foreground sm:min-h-9">
+                  <CheckCircle2
+                    className="size-3.5 shrink-0 text-primary"
+                    aria-hidden="true"
+                  />
+                  <span>{t('listings:report.alreadyReportedStatus')}</span>
+                </span>
+              ) : (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  disabled={isLoadingConnectInfo}
+                  onClick={() => setReportDialogListingId(listing.id)}
+                  className="min-h-11 text-muted-foreground hover:text-destructive sm:min-h-9"
+                >
+                  <Flag aria-hidden="true" />
+                  <span>{t('listings:report.triggerButton')}</span>
+                </Button>
+              ))}
+          </div>
         </aside>
       </div>
 
@@ -1151,6 +1234,33 @@ export function ListingDetailPage() {
         isDeleting={isDeleting}
         error={deleteError}
       />
+
+      {/* Report Listing Modal */}
+      {user && !isOwner && (
+        <ReportListingDialog
+          open={reportDialogOpen}
+          onClose={() => setReportDialogListingId(null)}
+          onReported={(options) => {
+            if (connectTargetKey) {
+              setConnectState((prev) => ({
+                ...prev,
+                key: connectTargetKey,
+                hasReported: true,
+              }));
+              setReportFeedback({
+                key: connectTargetKey,
+                variant: options?.alreadyReported ? 'info' : 'success',
+                message: options?.alreadyReported
+                  ? t('listings:report.duplicateFeedback')
+                  : t('listings:report.submittedFeedback'),
+              });
+            }
+          }}
+          listingId={listing.id}
+          listingTitle={listing.title}
+          reporterId={user.id}
+        />
+      )}
     </div>
   );
 }

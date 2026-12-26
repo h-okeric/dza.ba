@@ -178,5 +178,34 @@
     "title": "Stranica nije pronađena",
     "description": "Stranica koju tražite ne postoji ili je premještena.",
     "backHome": "Vrati se na početnu"
+  },
+  "safety": {
+    "triggerLabel": "Savjeti za sigurnost",
+    "dialogTitle": "Savjeti za sigurnost zajednice",
+    "dialogSubtitle": "dza.ba počiva na povjerenju, dostojanstvu i solidarnosti. Imaj na umu ove jednostavne savjete prilikom dijeljenja ili preuzimanja.",
+    "closeLabel": "Zatvori savjete za sigurnost",
+    "gotIt": "Razumijem",
+    "tips": {
+      "free": {
+        "title": "100% besplatno — nikada ne plaćaj",
+        "description": "Sve na dza.ba je potpuno besplatno (džaba). Nikada ne šalji novac, depozite ili troškove dostave — prijavi svaki oglas koji traži novac."
+      },
+      "publicPlaces": {
+        "title": "Sastaj se na sigurnim javnim mjestima",
+        "description": "Za preuzimanje odaberi dobro osvijetljena i posjećena javna mjesta tokom dana, te po mogućnosti povedi nekoga sa sobom."
+      },
+      "personalInfo": {
+        "title": "Čuvaj lične podatke",
+        "description": "Prvo se dogovori putem dza.ba chata. Izbjegavaj dijeljenje ličnih dokumenata, bankovnih podataka ili kućne adrese prije nego što se osjećaš sigurno."
+      },
+      "orgVerification": {
+        "title": "Provjeri verifikaciju organizacije",
+        "description": "Potraži oznaku Verificirana organizacija na profilima udruženja i NVO-a, te dodatno provjeri podatke prije većih donacija."
+      },
+      "reportSuspicious": {
+        "title": "Prijavi sumnjive aktivnosti",
+        "description": "Ako oglas djeluje nesigurno, obmanjujuće ili traži novac, klikni na dugme Prijavi oglas kako bismo zajednicu održali sigurnom."
+      }
+    }
   }
 }

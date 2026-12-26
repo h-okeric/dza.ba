@@ -21,7 +21,8 @@ You can apply the migrations using **either** the Supabase Dashboard SQL Editor 
    3. `supabase/migrations/202612230003_auth_profile_trigger.sql`
    4. `supabase/migrations/202612260001_conversations_and_messages.sql`
    5. `supabase/migrations/202612260002_saved_listings.sql`
-3. Verify in **Table Editor** (`profiles`, `profile_contacts`, `listings`, `conversations`, `messages`, `saved_listings`) and **Storage** (`listing-images`, `avatars`) that all tables, RLS policies, and buckets are present.
+   6. `supabase/migrations/202612260003_listing_reports.sql`
+3. Verify in **Table Editor** (`profiles`, `profile_contacts`, `listings`, `conversations`, `messages`, `saved_listings`, `listing_reports`) and **Storage** (`listing-images`, `avatars`) that all tables, RLS policies, and buckets are present.
 4. Verify in **Database → Replication** (or **Realtime**) that `public.conversations` and `public.messages` are included in the `supabase_realtime` publication (added automatically by `202612260001_conversations_and_messages.sql`).
 
 ### Option B: Supabase CLI

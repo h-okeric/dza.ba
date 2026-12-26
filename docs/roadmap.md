@@ -2,7 +2,7 @@
 
 > **Workflow Rule:** The professor tracks incremental commits. Complete **one task at a time**. At the end of every task, the `project-manager` verifies `.gitignore` and `git status`, updates this checklist, and reminds the user to **commit and push** (keeping `.agents/` and `docs/` tracked so all teammates share the same setup).
 
-## Task Breakdown (12 Milestones)
+## Task Breakdown (18 Milestones)
 
 - [x] **Task 1: Requirements & Feature Specification (Discovery Session)**
   - **Owner:** `project-manager` (with user)
@@ -54,12 +54,42 @@
   - **Scope:** Build public profile pages (especially helpful for organizations/NGOs) and a private dashboard for managing active/fulfilled/expired listings, saved items (`saved_listings` + RLS), and profile settings (including avatar/logo upload).
   - **Suggested commit:** `feat(profile): add public profiles and user dashboard`
 
-- [ ] **Task 11: Safety, Reporting, Accessibility & Full EN/BS Audit**
-  - **Owners:** `frontend-dev`, `backend-dev`, `qa-reviewer`
-  - **Scope:** Add listing reporting/flagging flow, perform a full English/Bosnian translation & diacritics audit, verify mobile responsiveness and WCAG accessibility, and harden RLS/validation edge cases.
-  - **Suggested commit:** `fix(qa): add reporting flow and complete accessibility and EN/BS audit`
+- [x] **Task 11: Safety Features — Listing Reporting & Community Safety Tips**
+  - **Owners:** `backend-dev`, `frontend-dev`, `qa-reviewer`
+  - **Scope:** Implement `listing_reports` table + strict RLS (one report per user per listing, no self-reporting, immutable audit log, `SELECT` own reports), accessible bilingual **"Report listing"** dialog on `ListingDetailPage` (5 predefined reasons + optional 500-char details, required for `other`, guest sign-in prompt), and bilingual **Community Safety Tips** UI (accessible dialog/section reinforcing 100% free ethos, safe public meetups, and org verification badges).
+  - **Suggested commit:** `feat(safety): add listing reporting flow and community safety tips`
 
-- [ ] **Task 12: Production Deployment & Final Verification**
+- [ ] **Task 12: Full Code, Accessibility, RLS & EN/BS Translation Audit**
+  - **Owners:** `qa-reviewer`, `frontend-dev`, `backend-dev`
+  - **Scope:** Perform a comprehensive static & code audit across the entire codebase: EN/BS key & interpolation parity across all namespaces, Bosnian diacritics/grammar check, hardcoded string scan, WCAG accessibility & mobile/desktop responsiveness sweep, TypeScript strictness, and full SQL/RLS/Storage security review. Fix all discovered issues.
+  - **Suggested commit:** `fix(qa): complete full code, accessibility, RLS, and EN/BS audit`
+
+- [ ] **Task 13: Supabase & Cloudflare Workers Hosting Setup**
+  - **Owners:** `backend-dev`, `frontend-dev`, `project-manager`
+  - **Scope:** Provision the Supabase project in EU Central (Frankfurt), apply all SQL migrations in order, configure Auth redirect URLs & Storage buckets, connect environment variables, wire up Cloudflare Workers Static Assets deployment (`wrangler.jsonc`), and verify initial live build & SPA routing.
+  - **Suggested commit:** `chore(deploy): wire up Supabase Frankfurt and Cloudflare Workers hosting`
+
+- [ ] **Task 14: Step-by-Step Live Functional Testing (User-Conducted)**
+  - **Owners:** User (guided by `project-manager` & `qa-reviewer`)
+  - **Scope:** Prepare a structured end-to-end live test checklist covering every user flow (Auth, Onboarding, Post/Edit/Delete/Renew Listing, Image Compression & Storage cleanup, Feed Search & Filters, Realtime Chat & Unread Badges, Direct Contacts, Public Profiles, Saved Listings, Reporting, EN/BS switching, Light/Dark mode, Mobile & Desktop). User executes the live test and logs all findings.
+  - **Suggested commit:** `docs(qa): record live functional testing checklist and findings` *(or combine with Task 15 if no code changes)*
+
+- [ ] **Task 15: Live Functional Test Bug Fixes**
+  - **Owners:** `frontend-dev`, `backend-dev`, `qa-reviewer`
+  - **Scope:** Resolve all bugs, UX friction points, and edge cases discovered during Task 14 live functional testing, and re-verify builds and checks.
+  - **Suggested commit:** `fix(qa): resolve bugs found during live functional testing`
+
+- [ ] **Task 16: Live Chaos & Adversarial Testing (User-Conducted)**
+  - **Owners:** User (guided by `project-manager` & `qa-reviewer`)
+  - **Scope:** Prepare an intentional disruption / chaos test playbook (RLS bypass attempts via DevTools/API, malformed URLs/IDs, double-submit/rapid-click races, oversized/corrupt image uploads, expired/fulfilled listing edge cases, multi-tab auth & chat sync, offline/network drops, XSS/injection strings). User conducts the chaos test and logs any breaks.
+  - **Suggested commit:** `docs(qa): record live chaos testing playbook and findings` *(or combine with Task 17 if no code changes)*
+
+- [ ] **Task 17: Chaos Test Hardening & Bug Fixes**
+  - **Owners:** `frontend-dev`, `backend-dev`, `qa-reviewer`
+  - **Scope:** Harden any security, resilience, or edge-case issues uncovered during Task 16 chaos testing, and re-verify `typecheck`, `lint`, `build`, and RLS guarantees.
+  - **Suggested commit:** `fix(security): harden app against chaos testing findings`
+
+- [ ] **Task 18: Final Production Deployment & Documentation Polish**
   - **Owners:** `backend-dev`, `frontend-dev`, `qa-reviewer`, `project-manager`
-  - **Scope:** Configure production Cloudflare Workers deployment + Supabase EU Central (Frankfurt) environment variables, verify SPA routing and image uploads in production, and update `README.md` with setup/deployment docs.
-  - **Suggested commit:** `chore(deploy): configure Cloudflare Workers production deployment and update docs`
+  - **Scope:** Deploy the finalized application to Cloudflare Workers production, perform a quick post-deploy smoke test, polish `README.md` with complete setup/architecture/deployment instructions, and finalize `docs/technical-notes.md` for project presentation/defense.
+  - **Suggested commit:** `chore(deploy): finalize production deployment and project documentation`

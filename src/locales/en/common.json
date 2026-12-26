@@ -177,5 +177,34 @@
     "title": "Page not found",
     "description": "The page you are looking for does not exist or may have been moved.",
     "backHome": "Return to Home"
+  },
+  "safety": {
+    "triggerLabel": "Safety tips",
+    "dialogTitle": "Community safety tips",
+    "dialogSubtitle": "dza.ba is built on trust, dignity, and solidarity. Keep these simple tips in mind when sharing or receiving.",
+    "closeLabel": "Close safety tips",
+    "gotIt": "Got it",
+    "tips": {
+      "free": {
+        "title": "100% Free — Never Pay",
+        "description": "Everything on dza.ba is completely free. Never send money, deposits, or shipping fees — report any listing asking for payment."
+      },
+      "publicPlaces": {
+        "title": "Meet in Safe Public Places",
+        "description": "Choose well-lit, busy public places during daytime for handovers, and bring a friend or family member along if possible."
+      },
+      "personalInfo": {
+        "title": "Protect Personal Information",
+        "description": "Coordinate in dza.ba chat first. Avoid sharing sensitive IDs, banking details, or your home address before you feel comfortable."
+      },
+      "orgVerification": {
+        "title": "Check Organization Verification",
+        "description": "Look for the Verified organization badge on NGO and charity profiles, and double-check details before making large donations."
+      },
+      "reportSuspicious": {
+        "title": "Report Suspicious Activity",
+        "description": "If a listing seems unsafe, misleading, or asks for money, use the Report listing button so we can keep the community safe."
+      }
+    }
   }
 }

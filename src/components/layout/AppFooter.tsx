@@ -2,6 +2,7 @@ import * as React from 'react';
 import { HeartHandshake, LogOut } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
+import { SafetyTipsTrigger } from '@/components/safety/SafetyTipsDialog';
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/hooks/useAuth';
 
@@ -85,6 +86,12 @@ export function AppFooter() {
                   >
                     {t('nav.messages')}
                   </Link>
+                </li>
+                <li>
+                  <SafetyTipsTrigger
+                    variant="link"
+                    className="min-h-11 sm:min-h-8"
+                  />
                 </li>
               </ul>
             </nav>

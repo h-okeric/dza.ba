@@ -204,5 +204,22 @@
 
 ---
 
+### 2026-12-26 — Task 11: Safety Features — Listing Reporting & Community Safety Tips
+- **Status:** Complete (`[x]` in `docs/roadmap.md`, ready to commit)
+- **Summary:** Implemented the `listing_reports` table and strict immutable RLS migration (`202612260003_listing_reports.sql`), typed reporting data layer (`listing-reports.ts`), accessible bilingual **"Report listing"** modal (`ReportListingDialog`), bilingual **Community Safety Tips** modal & trigger (`SafetyTipsDialog`), and integrations on `ListingDetailPage` and `AppFooter`. Passed `qa-reviewer` audit (`PASS` — 0 Critical, 0 High, 0 Medium; 2 Low polish tweaks applied and re-verified with `typecheck`, `lint`, and `build`).
+- **Key Decisions:**
+  - **Immutable Reporting Audit Log & Anti-Abuse RLS:** `public.listing_reports` revokes all privileges from `public`/`anon`, grants only `SELECT` and `INSERT` to `authenticated` (no `UPDATE`/`DELETE`), enforces unique `(listing_id, reporter_id)`, restricts `SELECT` to `reporter_id = auth.uid()`, and restricts `INSERT` to non-owners (`l.user_id <> auth.uid()`) targeting publicly visible listings (`status in ('active', 'reserved', 'fulfilled')`).
+  - **Reason Validation Parity:** Both PostgreSQL `CHECK` constraints and client validation enforce the 5 canonical reasons (`asking_for_money`, `spam_scam`, `inappropriate`, `already_fulfilled`, `other`), optional trimmed `details` (`1..500` chars), and mandatory `>= 10` trimmed chars when `reason = 'other'`.
+  - **Guest & Owner UX:** Owners never see the Report button; guests see a Report link redirecting to `/login` (preserving `state: { from: location }`); logged-in non-owners see a subtle Report button that transitions to *"You reported this listing"* after submission (or on `23505` duplicate detection), with dialog open state keyed to `listing.id` so route changes cleanly close it.
+  - **Always-Reachable Community Safety Tips:** `SafetyTipsDialog` is accessible from both `AppFooter` (every page) and `ListingDetailPage` (near Connect/Report), reinforcing the 100% free ethos, safe public meetups, personal info protection, organization verification badges, and reporting.
+- **Key Files:**
+  - `supabase/migrations/202612260003_listing_reports.sql`, `supabase/README.md`, `src/types/database.ts`
+  - `src/lib/listing-reports.ts`
+  - `src/components/listings/ReportListingDialog.tsx`, `src/components/safety/SafetyTipsDialog.tsx`
+  - `src/pages/ListingDetailPage.tsx`, `src/components/layout/AppFooter.tsx`
+  - `src/locales/{en,bs}/common.json`, `src/locales/{en,bs}/listings.json`
+
+---
+
 ## Upcoming
-- **Next Task:** Task 11 — Safety, Reporting, Accessibility & Full EN/BS Audit (`docs/roadmap.md`)
+- **Next Task:** Task 12 — Full Code, Accessibility, RLS & EN/BS Translation Audit (`docs/roadmap.md`)
