@@ -207,6 +207,67 @@ export type ListingUpdate = {
   updated_at?: string;
 };
 
+export type Conversation = {
+  id: string;
+  listing_id: string;
+  poster_id: string;
+  inquirer_id: string;
+  last_message_at: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type ConversationRow = Conversation;
+
+export type ConversationInsert = {
+  id?: string;
+  listing_id: string;
+  poster_id: string;
+  inquirer_id: string;
+  last_message_at?: string;
+  created_at?: string;
+  updated_at?: string;
+};
+
+export type ConversationUpdate = {
+  id?: string;
+  listing_id?: string;
+  poster_id?: string;
+  inquirer_id?: string;
+  last_message_at?: string;
+  created_at?: string;
+  updated_at?: string;
+};
+
+export type Message = {
+  id: string;
+  conversation_id: string;
+  sender_id: string;
+  body: string;
+  read_at: string | null;
+  created_at: string;
+};
+
+export type MessageRow = Message;
+
+export type MessageInsert = {
+  id?: string;
+  conversation_id: string;
+  sender_id: string;
+  body: string;
+  read_at?: string | null;
+  created_at?: string;
+};
+
+export type MessageUpdate = {
+  id?: string;
+  conversation_id?: string;
+  sender_id?: string;
+  body?: string;
+  read_at?: string | null;
+  created_at?: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -244,6 +305,55 @@ export type Database = {
           },
         ];
       };
+      conversations: {
+        Row: Conversation;
+        Insert: ConversationInsert;
+        Update: ConversationUpdate;
+        Relationships: [
+          {
+            foreignKeyName: 'conversations_listing_id_fkey';
+            columns: ['listing_id'];
+            isOneToOne: false;
+            referencedRelation: 'listings';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'conversations_poster_id_fkey';
+            columns: ['poster_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'conversations_inquirer_id_fkey';
+            columns: ['inquirer_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      messages: {
+        Row: Message;
+        Insert: MessageInsert;
+        Update: MessageUpdate;
+        Relationships: [
+          {
+            foreignKeyName: 'messages_conversation_id_fkey';
+            columns: ['conversation_id'];
+            isOneToOne: false;
+            referencedRelation: 'conversations';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'messages_sender_id_fkey';
+            columns: ['sender_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
     };
     Views: Record<string, never>;
     Functions: {
@@ -252,6 +362,12 @@ export type Database = {
           target_listing_id: string;
         };
         Returns: Listing;
+      };
+      mark_conversation_read: {
+        Args: {
+          p_conversation_id: string;
+        };
+        Returns: number;
       };
     };
     Enums: Record<string, never>;

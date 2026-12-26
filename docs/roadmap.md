@@ -44,7 +44,7 @@
   - **Scope:** Build the listing detail view (photo gallery, poster badge for Individual/Organization, region/category tags) and owner actions (edit listing, mark as fulfilled/reserved, delete listing + cleanup storage images).
   - **Suggested commit:** `feat(listings): add listing detail view and owner management actions`
 
-- [ ] **Task 9: Donor–Recipient Communication Flow**
+- [x] **Task 9: Donor–Recipient Communication Flow**
   - **Owners:** `backend-dev`, `frontend-dev`, `qa-reviewer`
   - **Scope:** Implement the hybrid communication flow agreed in Task 1: Supabase Realtime 1-to-1 text chat threads per listing (`conversations` & `messages` with strict RLS) plus logged-in-only direct contact links (Phone, WhatsApp, Viber, Email) and bilingual UI.
   - **Suggested commit:** `feat(chat): implement donor-recipient communication flow`

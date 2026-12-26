@@ -13,6 +13,8 @@
     "post": "Post",
     "postListing": "Post listing",
     "messages": "Messages",
+    "messagesWithUnread_one": "Messages ({{count}} unread)",
+    "messagesWithUnread_other": "Messages ({{count}} unread)",
     "login": "Sign in",
     "signup": "Sign up",
     "signOut": "Sign out",

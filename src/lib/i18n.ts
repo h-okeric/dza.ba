@@ -3,9 +3,11 @@ import { initReactI18next } from 'react-i18next';
 import bsAuth from '@/locales/bs/auth.json';
 import bsCommon from '@/locales/bs/common.json';
 import bsListings from '@/locales/bs/listings.json';
+import bsMessages from '@/locales/bs/messages.json';
 import enAuth from '@/locales/en/auth.json';
 import enCommon from '@/locales/en/common.json';
 import enListings from '@/locales/en/listings.json';
+import enMessages from '@/locales/en/messages.json';
 
 export const LANGUAGE_STORAGE_KEY = 'dza-lang';
 export const SUPPORTED_LANGUAGES = ['en', 'bs'] as const;
@@ -40,17 +42,19 @@ void i18n.use(initReactI18next).init({
       common: enCommon,
       auth: enAuth,
       listings: enListings,
+      messages: enMessages,
     },
     bs: {
       common: bsCommon,
       auth: bsAuth,
       listings: bsListings,
+      messages: bsMessages,
     },
   },
   lng: initialLanguage,
   fallbackLng: 'en',
   defaultNS: 'common',
-  ns: ['common', 'auth', 'listings'],
+  ns: ['common', 'auth', 'listings', 'messages'],
   interpolation: {
     escapeValue: false,
   },

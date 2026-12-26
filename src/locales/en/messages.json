@@ -1,0 +1,77 @@
+{
+  "page": {
+    "title": "Messages",
+    "subtitle": "Coordinate free handovers and community support safely."
+  },
+  "notConfigured": {
+    "title": "Demo preview mode",
+    "description": "Supabase is not configured in this environment yet, so live messaging is currently disabled."
+  },
+  "inbox": {
+    "heading": "Conversations",
+    "navLabel": "Conversation list",
+    "loading": "Loading conversations...",
+    "errorTitle": "Could not load conversations",
+    "errorDescription": "Something went wrong while loading your messages. Please check your connection and try again.",
+    "retry": "Retry",
+    "emptyTitle": "No conversations yet",
+    "emptyDescription": "When you message someone about an Offer or Need — or when a community member reaches out to you — your conversations will appear here.",
+    "browseCta": "Browse listings",
+    "noMessagesYet": "No messages yet",
+    "youPrefix": "You: {{message}}",
+    "unreadBadgeLabel_one": "{{count}} unread message",
+    "unreadBadgeLabel_other": "{{count}} unread messages",
+    "listingUnavailable": "Listing unavailable",
+    "selectThreadTitle": "Select a conversation",
+    "selectThreadDescription": "Choose a conversation on the left to read messages and coordinate handovers."
+  },
+  "thread": {
+    "backToInbox": "Back to conversations",
+    "viewListing": "View listing",
+    "messagesLogLabel": "Conversation messages",
+    "loading": "Loading conversation...",
+    "notFoundTitle": "Conversation not found",
+    "notFoundDescription": "This conversation does not exist or you do not have permission to view it.",
+    "errorTitle": "Could not load conversation",
+    "errorDescription": "Something went wrong while loading this conversation. Please try again.",
+    "retry": "Retry",
+    "ownListingTitle": "This is your own listing",
+    "ownListingDescription": "You cannot start a conversation with yourself. Incoming inquiries from community members will appear in your inbox.",
+    "draftMissingListingTitle": "Listing not found",
+    "draftMissingListingDescription": "We could not find the listing you wanted to message about.",
+    "draftClosedTitle": "This listing is closed to new messages",
+    "draftClosedDescription": "This listing is fulfilled or expired and is no longer accepting new inquiries.",
+    "draftIntro": "Send a message below to start a conversation with {{name}} about this listing.",
+    "safetyTip": "Arrange handovers in safe public places. Everything on dza.ba is 100% free — report anyone asking for money.",
+    "dismissSafetyTip": "Dismiss safety tip",
+    "reservedBanner": "This listing is currently marked as Reserved. You can still message to check availability or coordinate pickup.",
+    "closedBannerFulfilled": "This listing has been marked as Fulfilled. Message history remains readable, but new messages are disabled.",
+    "closedBannerExpired": "This listing has expired. Message history remains readable, but new messages are disabled.",
+    "closedBannerGeneric": "This listing is no longer open for new messages. Message history remains readable.",
+    "emptyThread": "No messages in this conversation yet. Say hello to get started!",
+    "quickRepliesLabel": "Quick starter messages",
+    "quickReplies": {
+      "offer": {
+        "available": "Hi, is this still available?",
+        "pickup": "Hi, when could I pick this up?",
+        "details": "Hi, could you share a few more details?"
+      },
+      "need": {
+        "help": "Hi, I'd like to help with this!",
+        "arrange": "Hi, I think I can help — when works best to connect?",
+        "details": "Hi, could you share a few more details so I can help?"
+      }
+    }
+  },
+  "composer": {
+    "label": "Write a message",
+    "placeholder": "Write a message... (Enter to send, Shift+Enter for a new line)",
+    "counter": "{{count}} / {{max}}",
+    "send": "Send",
+    "sending": "Sending...",
+    "errorEmpty": "Please write a message before sending.",
+    "errorTooLong": "Message must be {{max}} characters or fewer.",
+    "errorClosed": "This listing is no longer open for new messages.",
+    "errorSendFailed": "Could not send your message right now. Please try again."
+  }
+}

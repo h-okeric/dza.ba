@@ -167,5 +167,23 @@
 
 ---
 
+### 2026-12-26 — Task 9: Donor–Recipient Communication Flow
+- **Status:** Complete (`[x]` in `docs/roadmap.md`, ready to commit)
+- **Summary:** Implemented the hybrid communication flow: Supabase migration for listing-scoped 1-to-1 `conversations` & `messages` with strict participant-only RLS, integrity triggers, `mark_conversation_read` RPC, and `supabase_realtime` publication; typed messaging data layer (`messages.ts`) and sanitized direct contact link builders (`contact-links.ts`); logged-in-only **"Connect with poster"** card (direct Phone/WhatsApp/Viber/Email links + "Message poster" / "Open conversation") on `ListingDetailPage`; responsive split-pane desktop / stacked mobile `/messages` inbox & Realtime chat view (`MessagesPage`, `ConversationList`, `ChatThread`, `MessageComposer`); live unread message badge in `AppHeader` & `MobileBottomNav` (`UnreadMessagesContext`); and bilingual `messages` namespace (`en` & `bs`). Passed `qa-reviewer` re-verification audit (`PASS` — 0 Critical, 0 High, 0 Medium, 0 Low; `typecheck`, `lint`, `build`, and EN/BS key parity all passed) after resolving 6 QA items (`read_at is null` on `messages` `INSERT` RLS, strict `mailto:` email regex, multi-tab Realtime `UPDATE` sync, mobile `sr-only` `<h1>`, 44px dismiss touch target, and IME composition guard).
+- **Key Decisions:**
+  - **Draft-First Conversation Creation:** Clicking **"Message poster"** opens `/messages/new?listing=<id>` (or jumps straight to an existing thread if one exists) and only inserts the `conversations` row once the user sends their first message, avoiding empty orphan threads.
+  - **Closed-Listing Read-Only Threads:** Existing conversations on `fulfilled` or `expired` listings remain readable (`SELECT` allowed) so users never lose pickup notes, while new conversations and new messages are blocked at both DB (trigger/RLS) and UI levels with a calm status banner.
+  - **No `UPDATE` Policy on `conversations`:** Conversation participants and listing links are immutable; `last_message_at` is bumped by a `SECURITY DEFINER` `AFTER INSERT` trigger on `messages`, and client code uses select-first + insert + `23505` fallback instead of `.upsert()`.
+  - **Live Unread Navigation Badge:** `UnreadMessagesProvider` subscribes to `postgres_changes` (`INSERT`/`UPDATE`) on `public.messages` and displays a `9+`-capped unread pill with bilingual `aria-label` in both desktop `AppHeader` and mobile `MobileBottomNav`.
+- **Key Files:**
+  - `supabase/migrations/202612260001_conversations_and_messages.sql`, `supabase/README.md`, `src/types/database.ts`
+  - `src/lib/{contact-links,messages}.ts`
+  - `src/contexts/UnreadMessagesContext.tsx`, `src/hooks/useUnreadMessages.ts`
+  - `src/components/messages/{ConversationList,ChatThread,MessageComposer}.tsx`
+  - `src/pages/{MessagesPage,ListingDetailPage}.tsx`, `src/components/layout/{AppHeader,MobileBottomNav}.tsx`, `src/App.tsx`
+  - `src/locales/{en,bs}/messages.json`, `src/locales/{en,bs}/listings.json`, `src/locales/{en,bs}/common.json`, `src/lib/i18n.ts`
+
+---
+
 ## Upcoming
-- **Next Task:** Task 9 — Donor–Recipient Communication Flow (`docs/roadmap.md`)
+- **Next Task:** Task 10 — User/Organization Profiles & My Listings Dashboard (`docs/roadmap.md`)

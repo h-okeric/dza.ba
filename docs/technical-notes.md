@@ -194,4 +194,28 @@
 
 ---
 
-*(Tasks 9–12 will be appended here automatically as each milestone is completed.)*
+### Task 9: Donor–Recipient Communication Flow
+- **Functionalities Built:**
+  - Hybrid donor–recipient communication on `/listings/:id` (`ListingDetailPage`): logged-in non-owners see a **"Connect with poster"** card with **"Message poster"** (or **"Open conversation"** if a thread already exists) plus only the direct contact channels (**Phone**, **WhatsApp**, **Viber**, **Email**) that the poster both configured in `profile_contacts` and enabled (`share_*`) on that listing. Guests continue to see a privacy-first Sign In prompt and never trigger `profile_contacts` queries.
+  - Full bilingual `/messages` inbox and Realtime 1-to-1 chat (`MessagesPage`, `ConversationList`, `ChatThread`, `MessageComposer`) with split-pane desktop layout (`lg:grid-cols-[340px_minmax(0,1fr)]`) and stacked single-pane mobile layout with a `>= 44px` Back button.
+  - Draft-first conversation flow (`/messages/new?listing=<id>`): prevents empty conversation rows until the first message is actually sent, guards against self-messaging or closed listings, and auto-redirects if a thread already exists.
+  - Listing lifecycle awareness inside chat: `Reserved` listings display an informational banner while remaining open; `Fulfilled` and `Expired` listings render existing history read-only with a calm notice and disabled composer.
+  - Live unread message count badge (`UnreadMessagesContext`, capped at `9+`) in both desktop `AppHeader` and mobile `MobileBottomNav`, updated via Supabase Realtime and cleared automatically via `mark_conversation_read` when viewing a thread.
+- **Technologies & Engineering Methods:**
+  - **Participant-Only RLS & Database-Enforced Chat Integrity (`202612260001_conversations_and_messages.sql`):**
+    - `public.conversations` enforces `UNIQUE (listing_id, inquirer_id)`, `CHECK (poster_id <> inquirer_id)`, and a `BEFORE INSERT` trigger (`validate_conversation_insert`) verifying `poster_id = listings.user_id` and that the listing is open (`status in ('active', 'reserved') and expires_at > now()`).
+    - `public.messages` enforces trimmed `body` length `1–1500`, requires `read_at is null` on `INSERT` (preventing senders from forging read receipts to suppress unread badges), uses an immutable-columns `BEFORE UPDATE` trigger (`guard_message_update`) so only recipients can set `read_at`, and updates `conversations.last_message_at` via a `SECURITY DEFINER` `AFTER INSERT` trigger (`bump_conversation_last_message_at`, execute revoked from `public, anon, authenticated`).
+    - `public.mark_conversation_read(p_conversation_id uuid)` (`SECURITY DEFINER`, `set search_path = public`, `REVOKE ALL FROM public, anon; GRANT EXECUTE TO authenticated`) marks all unread incoming messages in a thread read in one atomic call.
+  - **Supabase Realtime (`postgres_changes`) & Deduplication:** `public.conversations` and `public.messages` are added idempotently to `supabase_realtime`. The active thread subscribes to `messages` filtered by `conversation_id=eq.<id>` with `id`-based deduplication (`mergeMessageById`), while inbox and global unread state subscribe to `INSERT` and `UPDATE` events to keep multi-tab unread indicators synchronized.
+  - **Safe Direct Contact Link Sanitization (`src/lib/contact-links.ts`):** Normalizes local BiH phone numbers (`06...` → `3876...`) and strips all non-digit characters for `tel:`, `https://wa.me/`, and `viber://chat?number=%2B...`; validates `contact_email` against a strict regex rejecting `?`, `&`, `#`, `<`, `>`, quotes, and backslashes to prevent `mailto:` query-parameter injection.
+- **Likely Technical Questions & Answers:**
+  - *Q: Why not allow users to `UPDATE` the `conversations` table directly to bump `last_message_at`?*
+    - **A:** Allowing client `UPDATE` on `conversations` would require careful column guards to prevent tampering with `poster_id`, `inquirer_id`, or `listing_id`. Instead, `conversations` has no `UPDATE` RLS policy at all, and an `AFTER INSERT` `SECURITY DEFINER` trigger on `messages` automatically updates `last_message_at` whenever a valid message is inserted.
+  - *Q: How do you prevent a sender from suppressing the recipient's unread notification badge?*
+    - **A:** The `messages` `INSERT` RLS policy explicitly enforces `read_at is null`, and the `UPDATE` policy requires `sender_id <> auth.uid()`. Only the recipient (or `mark_conversation_read` called by the recipient) can transition `read_at` from `NULL` to a timestamp.
+  - *Q: Why use a draft route (`/messages/new?listing=...`) instead of creating the conversation row on button click?*
+    - **A:** Creating a `conversations` row on click would pollute both users' inboxes with empty 0-message threads whenever someone clicks "Message poster" and backs out. Draft mode validates the listing and checks for an existing thread first, only inserting the `conversations` row when the first message is actually submitted.
+
+---
+
+*(Tasks 10–12 will be appended here automatically as each milestone is completed.)*

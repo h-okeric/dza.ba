@@ -16,13 +16,15 @@ import {
   Loader2,
   Lock,
   LogIn,
+  Mail,
   MapPin,
+  MessageCircle,
   MessageSquare,
   Package,
   Pencil,
+  Phone,
   RefreshCw,
   RotateCcw,
-  Sparkles,
   Tag,
   Trash2,
   User,
@@ -43,6 +45,10 @@ import {
   CardHeader,
 } from '@/components/ui/card';
 import { useAuth } from '@/hooks/useAuth';
+import {
+  buildDirectContactLinks,
+  type DirectContactChannel,
+} from '@/lib/contact-links';
 import { formatRelativeTime } from '@/lib/format-relative-time';
 import {
   canRenewListing,
@@ -54,9 +60,14 @@ import {
   type ListingDetail,
 } from '@/lib/listing-detail';
 import { removeListingImagesFromStorage } from '@/lib/listing-storage';
+import {
+  fetchProfileContacts,
+  findExistingConversation,
+  isListingOpenForMessaging,
+} from '@/lib/messages';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
-import type { ListingStatus } from '@/types/database';
+import type { ListingStatus, ProfileContacts } from '@/types/database';
 
 interface ListingDetailLocationState {
   listingUpdated?: boolean;
@@ -98,6 +109,18 @@ function getStatusBadgeClasses(status: ListingStatus): string {
       return 'border-border bg-muted text-muted-foreground';
     case 'expired':
       return 'border-destructive/30 bg-destructive/10 text-destructive';
+  }
+}
+
+function getContactChannelIcon(channel: DirectContactChannel) {
+  switch (channel) {
+    case 'phone':
+      return <Phone className="size-4 shrink-0" aria-hidden="true" />;
+    case 'whatsapp':
+    case 'viber':
+      return <MessageCircle className="size-4 shrink-0" aria-hidden="true" />;
+    case 'email':
+      return <Mail className="size-4 shrink-0" aria-hidden="true" />;
   }
 }
 
@@ -169,6 +192,17 @@ export function ListingDetailPage() {
   const [isDeleting, setIsDeleting] = React.useState(false);
   const [deleteError, setDeleteError] = React.useState<string | null>(null);
 
+  // Logged-in non-owner communication state
+  const [connectState, setConnectState] = React.useState<{
+    key: string | null;
+    contacts: ProfileContacts | null;
+    conversationId: string | null;
+  }>({
+    key: null,
+    contacts: null,
+    conversationId: null,
+  });
+
   React.useEffect(() => {
     let isMounted = true;
 
@@ -194,6 +228,42 @@ export function ListingDetailPage() {
       isMounted = false;
     };
   }, [id, reloadNonce]);
+
+  const connectTargetKey =
+    user && listing && user.id !== listing.user_id && isSupabaseConfigured
+      ? `${listing.id}:${user.id}`
+      : null;
+
+  React.useEffect(() => {
+    if (!connectTargetKey || !user || !listing) {
+      return;
+    }
+
+    let isMounted = true;
+
+    const loadConnectInfo = async () => {
+      const [contactsResult, conversationResult] = await Promise.all([
+        fetchProfileContacts(listing.user_id),
+        findExistingConversation(listing.id, user.id),
+      ]);
+
+      if (!isMounted) {
+        return;
+      }
+
+      setConnectState({
+        key: connectTargetKey,
+        contacts: contactsResult,
+        conversationId: conversationResult.conversationId,
+      });
+    };
+
+    void loadConnectInfo();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [connectTargetKey, user, listing]);
 
   const handleRetry = () => {
     setReloadNonce((prev) => prev + 1);
@@ -438,6 +508,19 @@ export function ListingDetailPage() {
   const requiresRenewalToReactivate = expired || pastExpiration;
   const showRenewButton = canRenewListing(listing);
   const isOwner = Boolean(user && user.id === listing.user_id);
+  const isLoadingConnectInfo =
+    Boolean(connectTargetKey) && connectState.key !== connectTargetKey;
+  const posterContacts =
+    connectTargetKey && connectState.key === connectTargetKey
+      ? connectState.contacts
+      : null;
+  const existingConversationId =
+    connectTargetKey && connectState.key === connectTargetKey
+      ? connectState.conversationId
+      : null;
+  const listingOpenForMessaging = isListingOpenForMessaging(listing);
+  const directContactLinks =
+    user && !isOwner ? buildDirectContactLinks(listing, posterContacts) : [];
 
   const categoryLabel = t(`listings:categories.${listing.category}`);
   const conditionLabel = listing.condition
@@ -877,12 +960,19 @@ export function ListingDetailPage() {
                   </div>
                 )}
 
-                {/* Edit & Delete Actions */}
+                {/* Edit, Messages & Delete Actions */}
                 <div className="flex flex-col gap-2.5 border-t border-border pt-3">
                   <Button asChild variant="outline" className="w-full">
                     <Link to={`/listings/${listing.id}/edit`}>
                       <Pencil aria-hidden="true" />
                       <span>{t('listings:detail.owner.editButton')}</span>
+                    </Link>
+                  </Button>
+
+                  <Button asChild variant="secondary" className="w-full">
+                    <Link to="/messages">
+                      <MessageSquare aria-hidden="true" />
+                      <span>{t('listings:detail.owner.viewMessages')}</span>
                     </Link>
                   </Button>
 
@@ -935,29 +1025,96 @@ export function ListingDetailPage() {
               </CardContent>
             </Card>
           ) : (
-            /* Logged-in Non-Owner Card (pre-Task 9 preview) */
-            <Card>
+            /* Logged-in Non-Owner Connect Card */
+            <Card className="border-primary/25">
               <CardHeader className="pb-3">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <MessageSquare className="size-4 text-primary" aria-hidden="true" />
-                    <h2 className="text-base font-semibold tracking-tight text-foreground">
-                      {t('listings:detail.contact.memberTitle')}
-                    </h2>
-                  </div>
-                  <Badge variant="secondary" className="px-2 py-0.5 text-[11px]">
-                    <Sparkles className="size-3" aria-hidden="true" />
-                    <span>{t('common:comingSoon.badge')}</span>
-                  </Badge>
+                <div className="flex items-center gap-2">
+                  <MessageSquare className="size-4 text-primary" aria-hidden="true" />
+                  <h2 className="text-base font-semibold tracking-tight text-foreground">
+                    {t('listings:detail.contact.memberTitle')}
+                  </h2>
                 </div>
                 <CardDescription>
                   {t('listings:detail.contact.memberDescription')}
                 </CardDescription>
               </CardHeader>
-              <CardContent>
-                <p className="rounded-lg border border-border bg-muted/40 p-3 text-xs leading-relaxed text-muted-foreground">
-                  {t('listings:detail.contact.memberNextMilestoneNote')}
-                </p>
+              <CardContent className="space-y-4">
+                {isLoadingConnectInfo ? (
+                  <div
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-muted/40 px-4 py-2.5 text-sm text-muted-foreground"
+                    aria-busy="true"
+                  >
+                    <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                    <span>{t('listings:detail.contact.checkingStatus')}</span>
+                  </div>
+                ) : existingConversationId ? (
+                  <Button asChild size="lg" className="min-h-11 w-full">
+                    <Link to={`/messages/${existingConversationId}`}>
+                      <MessageSquare aria-hidden="true" />
+                      <span>{t('listings:detail.contact.openConversationCta')}</span>
+                    </Link>
+                  </Button>
+                ) : listingOpenForMessaging ? (
+                  <Button asChild size="lg" className="min-h-11 w-full">
+                    <Link to={`/messages/new?listing=${listing.id}`}>
+                      <MessageSquare aria-hidden="true" />
+                      <span>{t('listings:detail.contact.messagePosterCta')}</span>
+                    </Link>
+                  </Button>
+                ) : (
+                  <Alert variant="info">
+                    <Info aria-hidden="true" />
+                    <AlertDescription>
+                      {t('listings:detail.contact.closedNotice')}
+                    </AlertDescription>
+                  </Alert>
+                )}
+
+                {directContactLinks.length > 0 && (
+                  <div className="space-y-2.5 border-t border-border pt-3.5">
+                    <p className="text-xs font-medium text-muted-foreground">
+                      {t('listings:detail.contact.directContactsHeading')}
+                    </p>
+                    <div className="flex flex-col gap-2">
+                      {directContactLinks.map((contact) => (
+                        <Button
+                          key={contact.channel}
+                          asChild
+                          variant="outline"
+                          className="min-h-11 w-full justify-between gap-2 px-3.5 text-left"
+                        >
+                          <a
+                            href={contact.href}
+                            target={contact.isExternalHttp ? '_blank' : undefined}
+                            rel={
+                              contact.isExternalHttp
+                                ? 'noopener noreferrer'
+                                : undefined
+                            }
+                          >
+                            <span className="inline-flex min-w-0 items-center gap-2">
+                              {getContactChannelIcon(contact.channel)}
+                              <span className="shrink-0 font-medium">
+                                {t(
+                                  `listings:detail.contact.channels.${contact.channel}`,
+                                )}
+                              </span>
+                              <span className="truncate text-xs font-normal text-muted-foreground">
+                                {contact.displayValue}
+                              </span>
+                            </span>
+                            {contact.isExternalHttp && (
+                              <ExternalLink
+                                className="size-3.5 shrink-0 text-muted-foreground"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </a>
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </CardContent>
             </Card>
           )}

@@ -1,0 +1,78 @@
+{
+  "page": {
+    "title": "Poruke",
+    "subtitle": "Sigurno dogovaraj besplatna preuzimanja i podršku u zajednici."
+  },
+  "notConfigured": {
+    "title": "Demo način pregleda",
+    "description": "Supabase još nije konfigurisan u ovom okruženju, pa razmjena poruka uživo trenutno nije dostupna."
+  },
+  "inbox": {
+    "heading": "Razgovori",
+    "navLabel": "Lista razgovora",
+    "loading": "Učitavanje razgovora...",
+    "errorTitle": "Učitavanje razgovora nije uspjelo",
+    "errorDescription": "Došlo je do greške prilikom učitavanja tvojih poruka. Provjeri internetsku vezu i pokušaj ponovo.",
+    "retry": "Pokušaj ponovo",
+    "emptyTitle": "Još nema razgovora",
+    "emptyDescription": "Kada nekome pošalješ poruku za Ponudu ili Potražnju — ili kada se neko javi tebi — tvoji razgovori će se pojaviti ovdje.",
+    "browseCta": "Pregledaj oglase",
+    "noMessagesYet": "Još nema poruka",
+    "youPrefix": "Ti: {{message}}",
+    "unreadBadgeLabel_one": "{{count}} nepročitana poruka",
+    "unreadBadgeLabel_few": "{{count}} nepročitane poruke",
+    "unreadBadgeLabel_other": "{{count}} nepročitanih poruka",
+    "listingUnavailable": "Oglas nije dostupan",
+    "selectThreadTitle": "Odaberi razgovor",
+    "selectThreadDescription": "Odaberi razgovor s lijeve strane kako bi pročitao/la poruke i dogovorio/la preuzimanje."
+  },
+  "thread": {
+    "backToInbox": "Nazad na razgovore",
+    "viewListing": "Pogledaj oglas",
+    "messagesLogLabel": "Poruke u razgovoru",
+    "loading": "Učitavanje razgovora...",
+    "notFoundTitle": "Razgovor nije pronađen",
+    "notFoundDescription": "Ovaj razgovor ne postoji ili nemaš dozvolu da ga pregledaš.",
+    "errorTitle": "Učitavanje razgovora nije uspjelo",
+    "errorDescription": "Došlo je do greške prilikom učitavanja ovog razgovora. Molimo pokušaj ponovo.",
+    "retry": "Pokušaj ponovo",
+    "ownListingTitle": "Ovo je tvoj oglas",
+    "ownListingDescription": "Ne možeš započeti razgovor sam/a sa sobom. Poruke članova zajednice za tvoje oglase pojavit će se u tvom sandučetu.",
+    "draftMissingListingTitle": "Oglas nije pronađen",
+    "draftMissingListingDescription": "Nismo uspjeli pronaći oglas za koji želiš poslati poruku.",
+    "draftClosedTitle": "Ovaj oglas je zatvoren za nove poruke",
+    "draftClosedDescription": "Ovaj oglas je ispunjen ili istekao i više ne prima nove upite.",
+    "draftIntro": "Pošalji poruku ispod kako bi započeo/la razgovor s korisnikom {{name}} o ovom oglasu.",
+    "safetyTip": "Dogovaraj preuzimanja na sigurnim javnim mjestima. Sve na dza.ba je 100% besplatno — prijavi svakoga ko traži novac.",
+    "dismissSafetyTip": "Zatvori sigurnosni savjet",
+    "reservedBanner": "Ovaj oglas je trenutno označen kao Rezervisano. I dalje možeš poslati poruku radi provjere dostupnosti ili dogovora.",
+    "closedBannerFulfilled": "Ovaj oglas je označen kao Ispunjeno. Historija poruka ostaje dostupna za čitanje, ali slanje novih poruka je onemogućeno.",
+    "closedBannerExpired": "Ovaj oglas je istekao. Historija poruka ostaje dostupna za čitanje, ali slanje novih poruka je onemogućeno.",
+    "closedBannerGeneric": "Ovaj oglas više nije otvoren za nove poruke. Historija poruka ostaje dostupna za čitanje.",
+    "emptyThread": "Još nema poruka u ovom razgovoru. Pozdravi sagovornika za početak!",
+    "quickRepliesLabel": "Brze početne poruke",
+    "quickReplies": {
+      "offer": {
+        "available": "Zdravo, da li je ovo još dostupno?",
+        "pickup": "Zdravo, kada bih mogao/la preuzeti?",
+        "details": "Zdravo, možeš li podijeliti još nekoliko detalja?"
+      },
+      "need": {
+        "help": "Zdravo, želim pomoći oko ovoga!",
+        "arrange": "Zdravo, mislim da mogu pomoći — kada ti odgovara da se dogovorimo?",
+        "details": "Zdravo, možeš li podijeliti još nekoliko detalja kako bih pomogao/la?"
+      }
+    }
+  },
+  "composer": {
+    "label": "Napiši poruku",
+    "placeholder": "Napiši poruku... (Enter za slanje, Shift+Enter za novi red)",
+    "counter": "{{count}} / {{max}}",
+    "send": "Pošalji",
+    "sending": "Slanje...",
+    "errorEmpty": "Molimo napiši poruku prije slanja.",
+    "errorTooLong": "Poruka može imati najviše {{max}} znakova.",
+    "errorClosed": "Ovaj oglas više nije otvoren za nove poruke.",
+    "errorSendFailed": "Slanje poruke trenutno nije uspjelo. Molimo pokušaj ponovo."
+  }
+}

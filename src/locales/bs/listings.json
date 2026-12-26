@@ -366,6 +366,7 @@
       "renewSuccess": "Oglas je obnovljen i aktivan narednih 30 dana.",
       "renewError": "Obnavljanje oglasa trenutno nije uspjelo. Molimo pokušaj ponovo.",
       "editButton": "Uredi oglas",
+      "viewMessages": "Pogledaj poruke",
       "deleteButton": "Obriši oglas"
     },
     "contact": {
@@ -374,9 +375,19 @@
       "signInCta": "Prijavi se za poruku ili prikaz kontakata",
       "noAccountPrompt": "Novi si na dza.ba?",
       "createAccountLink": "Kreiraj besplatan račun",
-      "memberTitle": "Poruke i direktni kontakti",
-      "memberDescription": "Sigurne poruke u aplikaciji i direktni kontakti za prijavljene članove stižu uskoro.",
-      "memberNextMilestoneNote": "Chat uživo u aplikaciji i direktni kontakt kanali (telefon, WhatsApp, Viber, e-mail) stižu u narednoj fazi razvoja kako bi preuzimanje mogao/la dogovoriti direktno ovdje."
+      "memberTitle": "Poveži se s autorom oglasa",
+      "memberDescription": "Pošalji poruku putem dza.ba chata ili se javi putem podijeljenih direktnih kontakata ispod.",
+      "messagePosterCta": "Pošalji poruku",
+      "openConversationCta": "Otvori razgovor",
+      "checkingStatus": "Provjera razgovora...",
+      "closedNotice": "Ovaj oglas je zatvoren za nove poruke.",
+      "directContactsHeading": "Direktni kanali kontakta",
+      "channels": {
+        "phone": "Pozovi",
+        "whatsapp": "WhatsApp",
+        "viber": "Viber",
+        "email": "E-mail"
+      }
     }
   },
   "edit": {

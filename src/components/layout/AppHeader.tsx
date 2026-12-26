@@ -6,11 +6,13 @@ import { LanguageSwitcher } from '@/components/language-switcher';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
+import { useUnreadMessages } from '@/hooks/useUnreadMessages';
 import { cn } from '@/lib/utils';
 
 export function AppHeader() {
   const { t } = useTranslation();
   const { user, profile, loading, signOut } = useAuth();
+  const { unreadCount } = useUnreadMessages();
   const navigate = useNavigate();
   const [signingOut, setSigningOut] = React.useState(false);
 
@@ -66,8 +68,26 @@ export function AppHeader() {
             <NavLink to="/browse" className={navLinkClass}>
               {t('nav.browse')}
             </NavLink>
-            <NavLink to="/messages" className={navLinkClass}>
-              {t('nav.messages')}
+            <NavLink
+              to="/messages"
+              className={navLinkClass}
+              aria-label={
+                user && unreadCount > 0
+                  ? t('nav.messagesWithUnread', { count: unreadCount })
+                  : undefined
+              }
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <span>{t('nav.messages')}</span>
+                {user && unreadCount > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-semibold leading-none text-primary-foreground"
+                  >
+                    {unreadCount > 9 ? '9+' : unreadCount}
+                  </span>
+                )}
+              </span>
             </NavLink>
           </nav>
         </div>

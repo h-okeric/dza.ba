@@ -355,6 +355,7 @@
       "renewSuccess": "Listing renewed and active for another 30 days.",
       "renewError": "Could not renew this listing right now. Please try again.",
       "editButton": "Edit listing",
+      "viewMessages": "View messages",
       "deleteButton": "Delete listing"
     },
     "contact": {
@@ -363,9 +364,19 @@
       "signInCta": "Sign in to message or view contact details",
       "noAccountPrompt": "New to dza.ba?",
       "createAccountLink": "Create a free account",
-      "memberTitle": "Message & direct contacts",
-      "memberDescription": "Safe in-app messaging and logged-in direct contact channels are on the way.",
-      "memberNextMilestoneNote": "In-app Realtime chat and direct contact links (Phone, WhatsApp, Viber, Email) are launching in the next milestone so you can coordinate handovers right here."
+      "memberTitle": "Connect with poster",
+      "memberDescription": "Send a message in dza.ba or reach out through any direct channels shared below.",
+      "messagePosterCta": "Message poster",
+      "openConversationCta": "Open conversation",
+      "checkingStatus": "Checking conversation...",
+      "closedNotice": "This listing is closed to new messages.",
+      "directContactsHeading": "Direct contact channels",
+      "channels": {
+        "phone": "Call",
+        "whatsapp": "WhatsApp",
+        "viber": "Viber",
+        "email": "Email"
+      }
     }
   },
   "edit": {

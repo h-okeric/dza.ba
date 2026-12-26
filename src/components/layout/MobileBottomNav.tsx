@@ -2,11 +2,13 @@ import { Building2, Home, LogIn, MessageSquare, Plus, Search, User } from 'lucid
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
+import { useUnreadMessages } from '@/hooks/useUnreadMessages';
 import { cn } from '@/lib/utils';
 
 export function MobileBottomNav() {
   const { t } = useTranslation();
   const { user, profile } = useAuth();
+  const { unreadCount } = useUnreadMessages();
 
   const isOrganization =
     profile?.account_type === 'organization' ||
@@ -63,8 +65,26 @@ export function MobileBottomNav() {
           )}
         </NavLink>
 
-        <NavLink to="/messages" className={itemClass}>
-          <MessageSquare className="size-5 shrink-0" aria-hidden="true" />
+        <NavLink
+          to="/messages"
+          className={itemClass}
+          aria-label={
+            user && unreadCount > 0
+              ? t('nav.messagesWithUnread', { count: unreadCount })
+              : undefined
+          }
+        >
+          <span className="relative inline-flex">
+            <MessageSquare className="size-5 shrink-0" aria-hidden="true" />
+            {user && unreadCount > 0 && (
+              <span
+                aria-hidden="true"
+                className="absolute -right-2.5 -top-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold leading-none text-primary-foreground ring-2 ring-background"
+              >
+                {unreadCount > 9 ? '9+' : unreadCount}
+              </span>
+            )}
+          </span>
           <span className="max-w-full truncate">{t('nav.messages')}</span>
         </NavLink>
 
