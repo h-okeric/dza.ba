@@ -269,7 +269,11 @@
     "locationNotSpecified": "Bosna i Hercegovina",
     "photoCount_one": "{{count}} fotografija",
     "photoCount_few": "{{count}} fotografije",
-    "photoCount_other": "{{count}} fotografija"
+    "photoCount_other": "{{count}} fotografija",
+    "saveListing": "Sačuvaj oglas",
+    "unsaveListing": "Ukloni iz sačuvanih oglasa",
+    "saved": "Sačuvano",
+    "save": "Sačuvaj"
   },
   "time": {
     "justNow": "Upravo sada",
@@ -351,7 +355,8 @@
       "unverifiedNotice": "Ova organizacija još nije verificirana. Neverificirane organizacije mogu slobodno učestvovati — molimo koristi uobičajenu pažnju prilikom dogovora.",
       "orgType": "Vrsta organizacije",
       "address": "Adresa",
-      "website": "Web stranica"
+      "website": "Web stranica",
+      "viewProfile": "Pogledaj profil"
     },
     "owner": {
       "heading": "Upravljaj oglasom",

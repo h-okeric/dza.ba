@@ -1,0 +1,165 @@
+{
+  "public": {
+    "backToBrowse": "Nazad na oglase",
+    "memberSince": "Član od {{date}}",
+    "editProfile": "Uredi profil",
+    "manageDashboard": "Upravljaj na kontrolnoj ploči",
+    "unverifiedNotice": "Ova organizacija još nije verificirana. Neverificirane organizacije mogu slobodno učestvovati — molimo koristi uobičajenu pažnju prilikom dogovora.",
+    "verifiedNotice": "Verificirana organizacija zajednice na dza.ba.",
+    "aboutHeading": "O članu",
+    "organizationDetailsHeading": "Podaci o organizaciji",
+    "orgType": "Vrsta organizacije",
+    "address": "Adresa",
+    "website": "Web stranica",
+    "stats": {
+      "heading": "Aktivnost u zajednici",
+      "activeListings": "Aktivni i rezervisani oglasi",
+      "fulfilledExchanges": "Ispunjene razmjene"
+    },
+    "contacts": {
+      "heading": "Direktni kanali kontakta",
+      "description": "Javi se direktno putem kanala koje je ovaj član odlučio podijeliti.",
+      "noneConfigured": "Ovaj član još nije dodao direktne kanale kontakta. Možeš mu se javiti putem poruka u aplikaciji na bilo kojem njegovom oglasu.",
+      "guestTitle": "Prijavi se za prikaz kontakata",
+      "guestDescription": "Direktni kontakti su vidljivi samo prijavljenim članovima zajednice radi zaštite privatnosti svih korisnika.",
+      "signInCta": "Prijavi se za prikaz kontakata",
+      "noAccountPrompt": "Novi si na dza.ba?",
+      "createAccountLink": "Kreiraj besplatan račun",
+      "channels": {
+        "phone": "Pozovi",
+        "whatsapp": "WhatsApp",
+        "viber": "Viber",
+        "email": "E-mail"
+      }
+    },
+    "listings": {
+      "heading": "Aktivni i rezervisani oglasi",
+      "count_zero": "0 otvorenih oglasa",
+      "count_one": "{{count}} otvoreni oglas",
+      "count_few": "{{count}} otvorena oglasa",
+      "count_other": "{{count}} otvorenih oglasa",
+      "emptyTitle": "Trenutno nema aktivnih oglasa",
+      "emptyDescription": "Ovaj član zajednice trenutno nema aktivnih ni rezervisanih oglasa.",
+      "browseAllCta": "Pregledaj sve oglase"
+    },
+    "notFound": {
+      "title": "Profil nije pronađen",
+      "description": "Nismo pronašli ovaj profil zajednice. Link je možda neispravan ili račun više ne postoji."
+    },
+    "error": {
+      "title": "Učitavanje profila nije uspjelo",
+      "description": "Došlo je do greške prilikom učitavanja ovog profila. Provjeri internetsku vezu i pokušaj ponovo.",
+      "retry": "Pokušaj ponovo"
+    },
+    "notConfigured": {
+      "title": "Demo način pregleda",
+      "description": "Supabase još nije konfigurisan u ovom okruženju, pa učitavanje profila trenutno nije dostupno."
+    }
+  },
+  "dashboard": {
+    "title": "Moj profil",
+    "subtitle": "Upravljaj svojim oglasima, sačuvanim oglasima i postavkama profila.",
+    "viewPublicProfile": "Pogledaj javni profil",
+    "postListing": "Objavi oglas",
+    "signOut": "Odjava",
+    "signingOut": "Odjavljivanje...",
+    "tabsLabel": "Sekcije profila",
+    "tabs": {
+      "listings": "Moji oglasi",
+      "saved": "Sačuvani oglasi",
+      "settings": "Postavke profila"
+    },
+    "notConfigured": {
+      "title": "Demo način pregleda",
+      "description": "Supabase još nije konfigurisan u ovom okruženju, pa radnje na kontrolnoj ploči trenutno nisu dostupne."
+    },
+    "myListings": {
+      "filterLabel": "Filtriraj svoje oglase po statusu",
+      "filters": {
+        "all": "Svi",
+        "active": "Aktivni",
+        "reserved": "Rezervisani",
+        "fulfilled": "Ispunjeni",
+        "expired": "Istekli"
+      },
+      "error": {
+        "title": "Učitavanje tvojih oglasa nije uspjelo",
+        "description": "Došlo je do greške prilikom dohvaćanja tvojih oglasa. Molimo pokušaj ponovo.",
+        "retry": "Pokušaj ponovo"
+      },
+      "emptyAll": {
+        "title": "Još nisi objavio/la nijedan oglas",
+        "description": "Podijeli stvari ili korisnu uslugu besplatno, ili javi zajednici šta ti je potrebno.",
+        "cta": "Objavi svoj prvi oglas"
+      },
+      "emptyFiltered": {
+        "title": "Nema oglasa u ovom statusu",
+        "description": "Trenutno nemaš oglasa koji odgovaraju ovom filteru.",
+        "showAll": "Prikaži sve oglase"
+      },
+      "expiresOn": "Aktivno do {{date}}",
+      "expiringSoon": "Uskoro ističe ({{date}})",
+      "expiredOn": "Isteklo {{date}}",
+      "actions": {
+        "edit": "Uredi",
+        "markActive": "Označi aktivnim",
+        "markReserved": "Označi rezervisanim",
+        "markFulfilled": "Označi ispunjenim",
+        "renew": "Obnovi na 30 dana",
+        "renewing": "Obnavljanje...",
+        "delete": "Obriši"
+      },
+      "feedback": {
+        "statusUpdated": "Status oglasa je promijenjen u {{status}}.",
+        "statusError": "Promjena statusa oglasa nije uspjela. Molimo pokušaj ponovo.",
+        "renewSuccess": "Oglas je obnovljen i aktivan narednih 30 dana.",
+        "renewError": "Obnavljanje oglasa trenutno nije uspjelo. Molimo pokušaj ponovo.",
+        "deleted": "Tvoj oglas i priložene fotografije su trajno obrisani."
+      }
+    },
+    "savedListings": {
+      "heading": "Sačuvani oglasi",
+      "error": {
+        "title": "Učitavanje sačuvanih oglasa nije uspjelo",
+        "description": "Došlo je do greške prilikom dohvaćanja tvojih sačuvanih oglasa. Molimo pokušaj ponovo.",
+        "retry": "Pokušaj ponovo"
+      },
+      "empty": {
+        "title": "Još nemaš sačuvanih oglasa",
+        "description": "Klikni na ikonu oznake na bilo kojem oglasu kako bi ga sačuvao/la za brzi pristup kasnije.",
+        "browseCta": "Pregledaj oglase"
+      },
+      "unavailable": {
+        "badge": "Nedostupno",
+        "title": "Oglas više nije dostupan",
+        "description": "Ovaj sačuvani oglas je istekao, ispunjen je ili ga je autor uklonio.",
+        "removeButton": "Ukloni iz sačuvanih",
+        "removing": "Uklanjanje..."
+      },
+      "removeError": "Uklanjanje ove oznake trenutno nije uspjelo. Molimo pokušaj ponovo."
+    },
+    "settings": {
+      "avatar": {
+        "title": "Profilna fotografija / Logo organizacije",
+        "description": "Otpremi jasnu fotografiju ili logo (JPG, PNG ili WebP). Slike se automatski smanjuju i kompresuju u tvom pregledniku.",
+        "uploadButton": "Dodaj fotografiju",
+        "changeButton": "Promijeni fotografiju",
+        "uploading": "Otpremanje...",
+        "removeButton": "Ukloni fotografiju",
+        "removing": "Uklanjanje...",
+        "uploadSuccess": "Tvoja profilna fotografija je uspješno ažurirana.",
+        "removeSuccess": "Tvoja profilna fotografija je uklonjena.",
+        "uploadError": "Otpremanje fotografije trenutno nije uspjelo. Molimo pokušaj ponovo.",
+        "removeError": "Uklanjanje fotografije trenutno nije uspjelo. Molimo pokušaj ponovo."
+      },
+      "verifiedWarning": {
+        "title": "Status verificirane organizacije će biti poništen",
+        "description": "Prelazak na račun pojedinca ili promjena registracijskog broja poništit će tvoju oznaku verificirane organizacije dok administrator ponovo ne izvrši verifikaciju."
+      },
+      "saveSuccess": "Postavke tvog profila su uspješno sačuvane.",
+      "saveError": "Čuvanje postavki profila trenutno nije uspjelo. Molimo pokušaj ponovo.",
+      "saveButton": "Sačuvaj izmjene",
+      "savingButton": "Čuvanje izmjena..."
+    }
+  }
+}

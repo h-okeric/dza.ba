@@ -49,9 +49,9 @@
   - **Scope:** Implement the hybrid communication flow agreed in Task 1: Supabase Realtime 1-to-1 text chat threads per listing (`conversations` & `messages` with strict RLS) plus logged-in-only direct contact links (Phone, WhatsApp, Viber, Email) and bilingual UI.
   - **Suggested commit:** `feat(chat): implement donor-recipient communication flow`
 
-- [ ] **Task 10: User/Organization Profiles & My Listings Dashboard**
-  - **Owners:** `frontend-dev`, `qa-reviewer`
-  - **Scope:** Build public profile pages (especially helpful for organizations/NGOs) and a private dashboard for managing active/fulfilled listings, saved items, and profile settings.
+- [x] **Task 10: User/Organization Profiles & My Listings Dashboard**
+  - **Owners:** `backend-dev`, `frontend-dev`, `qa-reviewer`
+  - **Scope:** Build public profile pages (especially helpful for organizations/NGOs) and a private dashboard for managing active/fulfilled/expired listings, saved items (`saved_listings` + RLS), and profile settings (including avatar/logo upload).
   - **Suggested commit:** `feat(profile): add public profiles and user dashboard`
 
 - [ ] **Task 11: Safety, Reporting, Accessibility & Full EN/BS Audit**

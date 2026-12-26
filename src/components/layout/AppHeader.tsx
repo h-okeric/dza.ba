@@ -122,8 +122,14 @@ export function AppHeader() {
                 size="sm"
                 className="min-h-9 max-w-28 px-2.5 lg:max-w-44 lg:px-3"
               >
-                <Link to="/onboarding" title={displayName}>
-                  {isOrganization ? (
+                <Link to="/dashboard" title={displayName}>
+                  {profile?.avatar_url ? (
+                    <img
+                      src={profile.avatar_url}
+                      alt=""
+                      className="size-5 shrink-0 rounded-full object-cover"
+                    />
+                  ) : isOrganization ? (
                     <Building2 className="size-4 shrink-0" aria-hidden="true" />
                   ) : (
                     <User className="size-4 shrink-0" aria-hidden="true" />

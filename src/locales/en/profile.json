@@ -1,0 +1,164 @@
+{
+  "public": {
+    "backToBrowse": "Back to listings",
+    "memberSince": "Member since {{date}}",
+    "editProfile": "Edit profile",
+    "manageDashboard": "Manage in Dashboard",
+    "unverifiedNotice": "This organization has not been verified yet. Unverified organizations can still participate freely — please use standard care when coordinating.",
+    "verifiedNotice": "Verified community organization on dza.ba.",
+    "aboutHeading": "About",
+    "organizationDetailsHeading": "Organization details",
+    "orgType": "Organization type",
+    "address": "Address",
+    "website": "Website",
+    "stats": {
+      "heading": "Community activity",
+      "activeListings": "Active & reserved listings",
+      "fulfilledExchanges": "Fulfilled exchanges"
+    },
+    "contacts": {
+      "heading": "Direct contact channels",
+      "description": "Reach out directly using the channels this member chose to share.",
+      "noneConfigured": "This member hasn't added direct contact channels yet. You can reach them via in-app messages on any of their listings.",
+      "guestTitle": "Sign in to view contact details",
+      "guestDescription": "Direct contact information is visible only to signed-in community members to protect everyone's privacy.",
+      "signInCta": "Sign in to view contacts",
+      "noAccountPrompt": "New to dza.ba?",
+      "createAccountLink": "Create a free account",
+      "channels": {
+        "phone": "Call",
+        "whatsapp": "WhatsApp",
+        "viber": "Viber",
+        "email": "Email"
+      }
+    },
+    "listings": {
+      "heading": "Active & reserved listings",
+      "count_zero": "0 open listings",
+      "count_one": "{{count}} open listing",
+      "count_other": "{{count}} open listings",
+      "emptyTitle": "No active listings right now",
+      "emptyDescription": "This community member doesn't have any active or reserved listings at the moment.",
+      "browseAllCta": "Browse all listings"
+    },
+    "notFound": {
+      "title": "Profile not found",
+      "description": "We couldn't find this community profile. The link may be incorrect or the account may no longer exist."
+    },
+    "error": {
+      "title": "Could not load profile",
+      "description": "Something went wrong while loading this profile. Please check your connection and try again.",
+      "retry": "Retry"
+    },
+    "notConfigured": {
+      "title": "Demo preview mode",
+      "description": "Supabase is not configured in this environment yet, so community profiles cannot be loaded right now."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Manage your listings, saved bookmarks, and profile settings.",
+    "viewPublicProfile": "View public profile",
+    "postListing": "Post listing",
+    "signOut": "Sign out",
+    "signingOut": "Signing out...",
+    "tabsLabel": "Dashboard sections",
+    "tabs": {
+      "listings": "My Listings",
+      "saved": "Saved Listings",
+      "settings": "Profile Settings"
+    },
+    "notConfigured": {
+      "title": "Demo preview mode",
+      "description": "Supabase is not configured in this environment yet, so dashboard actions are currently unavailable."
+    },
+    "myListings": {
+      "filterLabel": "Filter your listings by status",
+      "filters": {
+        "all": "All",
+        "active": "Active",
+        "reserved": "Reserved",
+        "fulfilled": "Fulfilled",
+        "expired": "Expired"
+      },
+      "error": {
+        "title": "Could not load your listings",
+        "description": "Something went wrong while fetching your listings. Please try again.",
+        "retry": "Retry"
+      },
+      "emptyAll": {
+        "title": "You haven't posted any listings yet",
+        "description": "Share goods or a helpful service for free, or let the community know what you need.",
+        "cta": "Post your first listing"
+      },
+      "emptyFiltered": {
+        "title": "No listings in this status",
+        "description": "You don't have any listings matching this filter right now.",
+        "showAll": "Show all listings"
+      },
+      "expiresOn": "Active until {{date}}",
+      "expiringSoon": "Expires soon ({{date}})",
+      "expiredOn": "Expired on {{date}}",
+      "actions": {
+        "edit": "Edit",
+        "markActive": "Mark Active",
+        "markReserved": "Mark Reserved",
+        "markFulfilled": "Mark Fulfilled",
+        "renew": "Renew for 30 days",
+        "renewing": "Renewing...",
+        "delete": "Delete"
+      },
+      "feedback": {
+        "statusUpdated": "Listing status updated to {{status}}.",
+        "statusError": "Could not update the listing status. Please try again.",
+        "renewSuccess": "Listing renewed and active for another 30 days.",
+        "renewError": "Could not renew this listing right now. Please try again.",
+        "deleted": "Your listing and its uploaded photos have been permanently deleted."
+      }
+    },
+    "savedListings": {
+      "heading": "Saved listings",
+      "error": {
+        "title": "Could not load saved listings",
+        "description": "Something went wrong while fetching your bookmarks. Please try again.",
+        "retry": "Retry"
+      },
+      "empty": {
+        "title": "No saved listings yet",
+        "description": "Tap the bookmark icon on any listing to save it here for quick access later.",
+        "browseCta": "Browse listings"
+      },
+      "unavailable": {
+        "badge": "Unavailable",
+        "title": "Listing no longer available",
+        "description": "This saved listing has expired, been fulfilled, or was removed by its poster.",
+        "removeButton": "Remove from saved",
+        "removing": "Removing..."
+      },
+      "removeError": "Could not remove this bookmark right now. Please try again."
+    },
+    "settings": {
+      "avatar": {
+        "title": "Profile photo / Organization logo",
+        "description": "Upload a clear photo or logo (JPG, PNG, or WebP). Images are automatically resized and compressed in your browser.",
+        "uploadButton": "Upload photo",
+        "changeButton": "Change photo",
+        "uploading": "Uploading...",
+        "removeButton": "Remove photo",
+        "removing": "Removing...",
+        "uploadSuccess": "Your profile photo has been updated.",
+        "removeSuccess": "Your profile photo has been removed.",
+        "uploadError": "Could not upload your photo right now. Please try again.",
+        "removeError": "Could not remove your photo right now. Please try again."
+      },
+      "verifiedWarning": {
+        "title": "Verified organization status will reset",
+        "description": "Switching to an Individual account or changing your registration number will reset your Verified Organization badge until an administrator re-verifies your organization."
+      },
+      "saveSuccess": "Your profile settings have been saved.",
+      "saveError": "Could not save your profile settings right now. Please try again.",
+      "saveButton": "Save changes",
+      "savingButton": "Saving changes..."
+    }
+  }
+}

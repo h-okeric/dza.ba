@@ -4,9 +4,11 @@ import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { AppShell } from '@/components/layout/AppShell';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AuthProvider } from '@/contexts/AuthContext';
+import { SavedListingsProvider } from '@/contexts/SavedListingsContext';
 import { UnreadMessagesProvider } from '@/contexts/UnreadMessagesContext';
 import { BrowsePage } from '@/pages/BrowsePage';
 import { CreateListingPage } from '@/pages/CreateListingPage';
+import { DashboardPage } from '@/pages/DashboardPage';
 import { EditListingPage } from '@/pages/EditListingPage';
 import { ForgotPasswordPage } from '@/pages/ForgotPasswordPage';
 import { HomePage } from '@/pages/HomePage';
@@ -15,6 +17,7 @@ import { LoginPage } from '@/pages/LoginPage';
 import { MessagesPage } from '@/pages/MessagesPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { OnboardingPage } from '@/pages/OnboardingPage';
+import { PublicProfilePage } from '@/pages/PublicProfilePage';
 import { ResetPasswordPage } from '@/pages/ResetPasswordPage';
 import { SignupPage } from '@/pages/SignupPage';
 
@@ -22,13 +25,23 @@ export function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <UnreadMessagesProvider>
-          <BrowserRouter>
-            <Routes>
-              <Route element={<AppShell />}>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/browse" element={<BrowsePage />} />
-                <Route path="/listings/:id" element={<ListingDetailPage />} />
+        <SavedListingsProvider>
+          <UnreadMessagesProvider>
+            <BrowserRouter>
+              <Routes>
+                <Route element={<AppShell />}>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/browse" element={<BrowsePage />} />
+                  <Route path="/listings/:id" element={<ListingDetailPage />} />
+                  <Route path="/profiles/:id" element={<PublicProfilePage />} />
+                  <Route
+                    path="/dashboard"
+                    element={
+                      <ProtectedRoute>
+                        <DashboardPage />
+                      </ProtectedRoute>
+                    }
+                  />
                 <Route
                   path="/listings/:id/edit"
                   element={
@@ -96,6 +109,7 @@ export function App() {
             </Routes>
           </BrowserRouter>
         </UnreadMessagesProvider>
+        </SavedListingsProvider>
       </AuthProvider>
     </ThemeProvider>
   );

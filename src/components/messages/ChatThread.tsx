@@ -214,7 +214,16 @@ export function ChatThread({
             {/* Other Participant Name + Verification/Account Badge */}
             <div className="flex flex-wrap items-center gap-1.5">
               <h2 className="truncate text-sm font-semibold text-foreground sm:text-base">
-                {otherName}
+                {otherParticipant?.id ? (
+                  <Link
+                    to={`/profiles/${otherParticipant.id}`}
+                    className="rounded-sm underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {otherName}
+                  </Link>
+                ) : (
+                  otherName
+                )}
               </h2>
 
               {isOrganization ? (

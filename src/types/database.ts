@@ -268,6 +268,26 @@ export type MessageUpdate = {
   created_at?: string;
 };
 
+export type SavedListing = {
+  user_id: string;
+  listing_id: string;
+  created_at: string;
+};
+
+export type SavedListingRow = SavedListing;
+
+export type SavedListingInsert = {
+  user_id: string;
+  listing_id: string;
+  created_at?: string;
+};
+
+export type SavedListingUpdate = {
+  user_id?: string;
+  listing_id?: string;
+  created_at?: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -350,6 +370,27 @@ export type Database = {
             columns: ['sender_id'];
             isOneToOne: false;
             referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      saved_listings: {
+        Row: SavedListing;
+        Insert: SavedListingInsert;
+        Update: SavedListingUpdate;
+        Relationships: [
+          {
+            foreignKeyName: 'saved_listings_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'saved_listings_listing_id_fkey';
+            columns: ['listing_id'];
+            isOneToOne: false;
+            referencedRelation: 'listings';
             referencedColumns: ['id'];
           },
         ];

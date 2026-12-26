@@ -35,6 +35,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { DeleteListingDialog } from '@/components/listings/DeleteListingDialog';
 import { ListingCategoryIcon } from '@/components/listings/ListingCategoryIcon';
 import { ListingPhotoGallery } from '@/components/listings/ListingPhotoGallery';
+import { SaveListingButton } from '@/components/listings/SaveListingButton';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -619,9 +620,18 @@ export function ListingDetailPage() {
               )}
             </div>
 
-            <h1 className="text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
-              {listing.title}
-            </h1>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <h1 className="min-w-0 text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
+                {listing.title}
+              </h1>
+              {!isOwner && (
+                <SaveListingButton
+                  listing={listing}
+                  variant="button"
+                  className="self-start"
+                />
+              )}
+            </div>
 
             {/* Structured metadata grid */}
             <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -750,25 +760,36 @@ export function ListingDetailPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-start gap-3">
-                {poster?.avatar_url ? (
-                  <img
-                    src={poster.avatar_url}
-                    alt={posterName}
-                    className="size-12 shrink-0 rounded-full border border-border object-cover"
-                  />
-                ) : (
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-secondary-foreground">
-                    {isOrganization ? (
-                      <Building2 className="size-5" aria-hidden="true" />
-                    ) : (
-                      <User className="size-5" aria-hidden="true" />
-                    )}
-                  </span>
-                )}
+                <Link
+                  to={`/profiles/${listing.user_id}`}
+                  aria-label={`${posterName} — ${t('listings:detail.poster.viewProfile')}`}
+                  className="shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                >
+                  {poster?.avatar_url ? (
+                    <img
+                      src={poster.avatar_url}
+                      alt={posterName}
+                      className="size-12 rounded-full border border-border object-cover transition-opacity hover:opacity-90"
+                    />
+                  ) : (
+                    <span className="flex size-12 items-center justify-center rounded-full border border-border bg-secondary text-secondary-foreground transition-colors hover:bg-secondary/80">
+                      {isOrganization ? (
+                        <Building2 className="size-5" aria-hidden="true" />
+                      ) : (
+                        <User className="size-5" aria-hidden="true" />
+                      )}
+                    </span>
+                  )}
+                </Link>
 
                 <div className="min-w-0 flex-1 space-y-1">
                   <p className="truncate text-base font-semibold text-foreground">
-                    {posterName}
+                    <Link
+                      to={`/profiles/${listing.user_id}`}
+                      className="rounded-sm underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {posterName}
+                    </Link>
                   </p>
 
                   {isOrganization ? (

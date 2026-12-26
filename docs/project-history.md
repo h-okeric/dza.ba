@@ -185,5 +185,24 @@
 
 ---
 
+### 2026-12-26 — Task 10: User/Organization Profiles & My Listings Dashboard
+- **Status:** Complete (`[x]` in `docs/roadmap.md`, ready to commit)
+- **Summary:** Implemented public Individual/Organization profile pages (`/profiles/:id`), saved/bookmarked listings (`saved_listings` table + strict RLS + app-wide `SavedListingsContext` + `SaveListingButton` on cards & detail view), and the protected `/dashboard` with URL-synced `?tab=listings|saved|settings` tabs (My Listings with effective-expiration grouping and inline Edit/Status/Renew/Delete actions, Saved Listings with stale-bookmark cleanup, and Profile Settings with client-side WebP avatar upload/removal + Verified Organization reset warning). Updated `AppHeader` and `MobileBottomNav` to route logged-in users to `/dashboard`, and linked poster/participant names on `ListingDetailPage` and `ChatThread` to `/profiles/:id`. Passed `qa-reviewer` audit (`PASS` — 0 Critical, 0 High, 0 Medium; 4 Low polish items applied and re-verified with `typecheck`, `lint`, and `build`).
+- **Key Decisions:**
+  - **Bookmarks (`saved_listings`) RLS & Stale Handling:** Added `202612260002_saved_listings.sql` with composite PK `(user_id, listing_id)`, `anon` revoked, no `UPDATE` policy, and `INSERT` restricted to `active`/`reserved` non-expired listings. `SavedListingsTab` handles expired/RLS-hidden joined `listings === null` rows gracefully with an idempotent `unsave(listingId)` removal action.
+  - **Public Profile Privacy & Safe External Links:** `/profiles/:id` displays `profile_contacts` (Phone/WhatsApp/Viber/Email via `contact-links.ts`) strictly to authenticated users (guests see a sign-in prompt), and validates organization `website_url` strictly to `http:`/`https:` before rendering clickable links.
+  - **Avatar Upload & Storage Cleanup:** Uses the existing `avatars` bucket and `AVATAR_IMAGE_COMPRESSION_OPTIONS` (`≤ 512px` WebP, under 512 KiB cap), validates `VITE_SUPABASE_URL` origin & path traversal on cleanup, clears rollback path after DB commit, and deletes the previous avatar after replacement or removal.
+  - **Verified Org Safeguard & Mobile Account UX:** `ProfileSettingsTab` strictly omits `is_verified` from all `profiles` writes, warns verified organizations before switching to `individual` or changing `registration_number`, and provides a dedicated Sign Out button in `/dashboard` so mobile users (`< 768px`) have full account management.
+- **Key Files:**
+  - `supabase/migrations/202612260002_saved_listings.sql`, `supabase/README.md`, `src/types/database.ts`
+  - `src/lib/{saved-listings,profiles}.ts`, `src/contexts/SavedListingsContext.tsx`, `src/hooks/useSavedListings.ts`
+  - `src/components/listings/{SaveListingButton,ListingCard}.tsx`
+  - `src/components/dashboard/{MyListingsTab,SavedListingsTab,ProfileSettingsTab}.tsx`
+  - `src/pages/{PublicProfilePage,DashboardPage,ListingDetailPage}.tsx`, `src/components/messages/ChatThread.tsx`
+  - `src/components/layout/{AppHeader,MobileBottomNav}.tsx`, `src/App.tsx`
+  - `src/locales/{en,bs}/profile.json`, `src/locales/{en,bs}/common.json`, `src/locales/{en,bs}/listings.json`, `src/lib/i18n.ts`
+
+---
+
 ## Upcoming
-- **Next Task:** Task 10 — User/Organization Profiles & My Listings Dashboard (`docs/roadmap.md`)
+- **Next Task:** Task 11 — Safety, Reporting, Accessibility & Full EN/BS Audit (`docs/roadmap.md`)

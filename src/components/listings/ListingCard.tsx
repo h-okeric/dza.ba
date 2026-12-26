@@ -14,6 +14,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ListingCategoryIcon } from '@/components/listings/ListingCategoryIcon';
+import { SaveListingButton } from '@/components/listings/SaveListingButton';
 import { Badge } from '@/components/ui/badge';
 import { formatRelativeTime } from '@/lib/format-relative-time';
 import type { FeedListing } from '@/lib/listings-feed';
@@ -21,9 +22,10 @@ import { cn } from '@/lib/utils';
 
 interface ListingCardProps {
   listing: FeedListing;
+  onSaveToggleSuccess?: (listingId: string, nextSaved: boolean) => void;
 }
 
-export function ListingCard({ listing }: ListingCardProps) {
+export function ListingCard({ listing, onSaveToggleSuccess }: ListingCardProps) {
   const { t, i18n } = useTranslation(['listings', 'common']);
 
   const isOffer = listing.type === 'offer';
@@ -54,195 +56,214 @@ export function ListingCard({ listing }: ListingCardProps) {
   const isVerifiedOrg = isOrganization && Boolean(profile?.is_verified);
 
   return (
-    <Link
-      to={`/listings/${listing.id}`}
+    <article
       className={cn(
-        'group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs transition-all',
+        'group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-xs transition-all',
         'hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+        'focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background',
       )}
     >
-      {/* 1. Visual header (16:10 aspect ratio) */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
-        {coverUrl ? (
-          <img
-            src={coverUrl}
-            alt={listing.title}
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-          />
-        ) : (
-          <div
-            className={cn(
-              'flex h-full w-full flex-col items-center justify-center gap-2.5 px-4 text-center',
-              isOffer
-                ? 'bg-offer-bg/65 text-offer-foreground'
-                : 'bg-need-bg/70 text-need-foreground',
-            )}
-          >
-            <span
+      {/* Sibling Bookmark Button (never nested inside <a>) */}
+      <SaveListingButton
+        listing={listing}
+        variant="icon"
+        onToggleSuccess={onSaveToggleSuccess}
+        className="absolute top-2.5 right-2.5 z-10"
+      />
+
+      <Link
+        to={`/listings/${listing.id}`}
+        className="flex h-full flex-1 flex-col focus-visible:outline-none"
+      >
+        {/* 1. Visual header (16:10 aspect ratio) */}
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+          {coverUrl ? (
+            <img
+              src={coverUrl}
+              alt={listing.title}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            />
+          ) : (
+            <div
               className={cn(
-                'flex size-12 items-center justify-center rounded-2xl border shadow-xs',
+                'flex h-full w-full flex-col items-center justify-center gap-2.5 px-4 text-center',
                 isOffer
-                  ? 'border-offer-border bg-background/85 text-offer'
-                  : 'border-need-border bg-background/85 text-need',
+                  ? 'bg-offer-bg/65 text-offer-foreground'
+                  : 'bg-need-bg/70 text-need-foreground',
               )}
             >
-              <ListingCategoryIcon category={listing.category} className="size-6" />
-            </span>
-            <span className="line-clamp-1 max-w-full text-xs font-medium opacity-90">
-              {categoryLabel}
-            </span>
-          </div>
-        )}
-
-        {photoCount > 1 && (
-          <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full bg-background/90 px-2 py-0.5 text-xs font-medium text-foreground shadow-xs backdrop-blur-xs">
-            <Camera className="size-3" aria-hidden="true" />
-            <span aria-hidden="true">{photoCount}</span>
-            <span className="sr-only">
-              {t('listings:card.photoCount', { count: photoCount })}
-            </span>
-          </span>
-        )}
-      </div>
-
-      {/* Card body */}
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        {/* 2. Badges row (Color + Icon + Text) */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          <Badge variant={isOffer ? 'offer' : 'need'}>
-            {isOffer ? (
-              <Gift aria-hidden="true" />
-            ) : (
-              <HandHeart aria-hidden="true" />
-            )}
-            <span>
-              {isOffer
-                ? t('common:listings.types.offer')
-                : t('common:listings.types.need')}
-            </span>
-          </Badge>
-
-          <Badge variant="secondary">
-            {isGoods ? (
-              <Package aria-hidden="true" />
-            ) : (
-              <Wrench aria-hidden="true" />
-            )}
-            <span>
-              {isGoods
-                ? t('common:listings.kinds.goods')
-                : t('common:listings.kinds.service')}
-            </span>
-          </Badge>
-
-          {listing.status === 'reserved' && (
-            <Badge variant="outline" className="border-muted-foreground/30 text-muted-foreground">
-              <Clock aria-hidden="true" />
-              <span>{t('common:listings.statuses.reserved')}</span>
-            </Badge>
-          )}
-
-          {listing.is_remote && (
-            <Badge variant="outline" className="border-primary/30 text-primary">
-              <Globe aria-hidden="true" />
-              <span>{t('common:listings.onlineRemote')}</span>
-            </Badge>
-          )}
-        </div>
-
-        {/* 3. Title, description snippet, and subtle category + condition */}
-        <div className="flex flex-1 flex-col gap-1.5">
-          <h3 className="line-clamp-2 text-base font-semibold leading-snug tracking-tight text-card-foreground transition-colors group-hover:text-primary">
-            {listing.title}
-          </h3>
-
-          {listing.description && (
-            <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-              {listing.description}
-            </p>
-          )}
-
-          <div className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-1 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1 font-medium text-foreground/80">
-              <ListingCategoryIcon
-                category={listing.category}
-                className="size-3.5 shrink-0 text-muted-foreground"
-              />
-              <span className="truncate">{categoryLabel}</span>
-            </span>
-            {conditionLabel && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
-                  {conditionLabel}
-                </span>
-              </>
-            )}
-          </div>
-        </div>
-
-        {/* 4. Meta footer: location, relative time, poster badge */}
-        <div className="flex flex-col gap-2 border-t border-border/80 pt-3 text-xs text-muted-foreground">
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex min-w-0 items-center gap-1.5">
-              {listing.is_remote && !regionLabel ? (
-                <Globe className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
-              ) : (
-                <MapPin className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-              )}
-              <span className="truncate">{locationText}</span>
-            </span>
-
-            {relativeTime && (
-              <time
-                dateTime={listing.created_at}
-                className="shrink-0 whitespace-nowrap text-muted-foreground"
+              <span
+                className={cn(
+                  'flex size-12 items-center justify-center rounded-2xl border shadow-xs',
+                  isOffer
+                    ? 'border-offer-border bg-background/85 text-offer'
+                    : 'border-need-border bg-background/85 text-need',
+                )}
               >
-                {relativeTime}
-              </time>
+                <ListingCategoryIcon category={listing.category} className="size-6" />
+              </span>
+              <span className="line-clamp-1 max-w-full text-xs font-medium opacity-90">
+                {categoryLabel}
+              </span>
+            </div>
+          )}
+
+          {photoCount > 1 && (
+            <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full bg-background/90 px-2 py-0.5 text-xs font-medium text-foreground shadow-xs backdrop-blur-xs">
+              <Camera className="size-3" aria-hidden="true" />
+              <span aria-hidden="true">{photoCount}</span>
+              <span className="sr-only">
+                {t('listings:card.photoCount', { count: photoCount })}
+              </span>
+            </span>
+          )}
+        </div>
+
+        {/* Card body */}
+        <div className="flex flex-1 flex-col gap-3 p-4">
+          {/* 2. Badges row (Color + Icon + Text) */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Badge variant={isOffer ? 'offer' : 'need'}>
+              {isOffer ? (
+                <Gift aria-hidden="true" />
+              ) : (
+                <HandHeart aria-hidden="true" />
+              )}
+              <span>
+                {isOffer
+                  ? t('common:listings.types.offer')
+                  : t('common:listings.types.need')}
+              </span>
+            </Badge>
+
+            <Badge variant="secondary">
+              {isGoods ? (
+                <Package aria-hidden="true" />
+              ) : (
+                <Wrench aria-hidden="true" />
+              )}
+              <span>
+                {isGoods
+                  ? t('common:listings.kinds.goods')
+                  : t('common:listings.kinds.service')}
+              </span>
+            </Badge>
+
+            {listing.status === 'reserved' && (
+              <Badge variant="outline" className="border-muted-foreground/30 text-muted-foreground">
+                <Clock aria-hidden="true" />
+                <span>{t('common:listings.statuses.reserved')}</span>
+              </Badge>
+            )}
+
+            {listing.status === 'fulfilled' && (
+              <Badge variant="outline" className="border-border bg-muted text-muted-foreground">
+                <Clock aria-hidden="true" />
+                <span>{t('common:listings.statuses.fulfilled')}</span>
+              </Badge>
+            )}
+
+            {listing.is_remote && (
+              <Badge variant="outline" className="border-primary/30 text-primary">
+                <Globe aria-hidden="true" />
+                <span>{t('common:listings.onlineRemote')}</span>
+              </Badge>
             )}
           </div>
 
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex min-w-0 items-center gap-1.5 text-foreground/85">
-              {isOrganization ? (
-                isVerifiedOrg ? (
-                  <BadgeCheck
-                    className="size-3.5 shrink-0 text-offer"
-                    aria-hidden="true"
-                  />
+          {/* 3. Title, description snippet, and subtle category + condition */}
+          <div className="flex flex-1 flex-col gap-1.5">
+            <h3 className="line-clamp-2 text-base font-semibold leading-snug tracking-tight text-card-foreground transition-colors group-hover:text-primary">
+              {listing.title}
+            </h3>
+
+            {listing.description && (
+              <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                {listing.description}
+              </p>
+            )}
+
+            <div className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-1 text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-1 font-medium text-foreground/80">
+                <ListingCategoryIcon
+                  category={listing.category}
+                  className="size-3.5 shrink-0 text-muted-foreground"
+                />
+                <span className="truncate">{categoryLabel}</span>
+              </span>
+              {conditionLabel && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                    {conditionLabel}
+                  </span>
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* 4. Meta footer: location, relative time, poster badge */}
+          <div className="flex flex-col gap-2 border-t border-border/80 pt-3 text-xs text-muted-foreground">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex min-w-0 items-center gap-1.5">
+                {listing.is_remote && !regionLabel ? (
+                  <Globe className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
                 ) : (
-                  <Info
+                  <MapPin className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                )}
+                <span className="truncate">{locationText}</span>
+              </span>
+
+              {relativeTime && (
+                <time
+                  dateTime={listing.created_at}
+                  className="shrink-0 whitespace-nowrap text-muted-foreground"
+                >
+                  {relativeTime}
+                </time>
+              )}
+            </div>
+
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex min-w-0 items-center gap-1.5 text-foreground/85">
+                {isOrganization ? (
+                  isVerifiedOrg ? (
+                    <BadgeCheck
+                      className="size-3.5 shrink-0 text-offer"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <Info
+                      className="size-3.5 shrink-0 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                  )
+                ) : (
+                  <User
                     className="size-3.5 shrink-0 text-muted-foreground"
                     aria-hidden="true"
                   />
-                )
-              ) : (
-                <User
-                  className="size-3.5 shrink-0 text-muted-foreground"
-                  aria-hidden="true"
-                />
-              )}
-              <span className="truncate font-medium">{posterName}</span>
-            </span>
+                )}
+                <span className="truncate font-medium">{posterName}</span>
+              </span>
 
-            <span
-              className={cn(
-                'shrink-0 whitespace-nowrap text-[11px] font-medium',
-                isVerifiedOrg ? 'text-offer' : 'text-muted-foreground',
-              )}
-            >
-              {isOrganization
-                ? isVerifiedOrg
-                  ? t('common:listings.verifiedOrg')
-                  : t('common:listings.unverifiedOrg')
-                : t('common:listings.accountTypes.individual')}
-            </span>
+              <span
+                className={cn(
+                  'shrink-0 whitespace-nowrap text-[11px] font-medium',
+                  isVerifiedOrg ? 'text-offer' : 'text-muted-foreground',
+                )}
+              >
+                {isOrganization
+                  ? isVerifiedOrg
+                    ? t('common:listings.verifiedOrg')
+                    : t('common:listings.unverifiedOrg')
+                  : t('common:listings.accountTypes.individual')}
+              </span>
+            </div>
           </div>
         </div>
-      </div>
-    </Link>
+      </Link>
+    </article>
   );
 }

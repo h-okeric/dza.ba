@@ -218,4 +218,29 @@
 
 ---
 
-*(Tasks 10–12 will be appended here automatically as each milestone is completed.)*
+---
+
+### Task 10: User/Organization Profiles & My Listings Dashboard
+- **Functionalities Built:**
+  - **Public Profile Pages (`/profiles/:id`, `PublicProfilePage`):** Accessible to both guests and logged-in users; displays avatar/logo (or Individual/Organization fallback), `display_name`, account type badge, Verified/Unverified Organization notice, localized member-since date, BiH region/city, bio, organization details (`org_type`, `address`, sanitized `website_url`), community stats (open listings + fulfilled exchanges), logged-in-only direct contact links (or guest sign-in prompt), and a responsive grid of the user/org's active & reserved listings. Poster links on `ListingDetailPage` and participant links in `ChatThread` navigate directly to `/profiles/:id`.
+  - **Saved Listings / Bookmarks (`saved_listings`):** Added bookmark toggle button (`SaveListingButton`) on `ListingCard` and `ListingDetailPage`, backed by `SavedListingsContext` (optimistic UI with rollback on error, guest redirect to `/login` preserving `state: { from: location }`).
+  - **Private Account Dashboard (`/dashboard`, `DashboardPage`):** Protected route with URL-synced `?tab=listings|saved|settings` tabs, full ARIA `tablist`/`tab`/`tabpanel` keyboard navigation (`ArrowLeft`, `ArrowRight`, `Home`, `End`), profile summary header, View Public Profile link, `+ Post` CTA, and Sign Out button (providing full mobile account sign-out).
+    - **My Listings (`MyListingsTab`):** Filter pills with counts (`All`, `Active`, `Reserved`, `Fulfilled`, `Expired`, grouping past-`expires_at` active listings under `Expired`), inline Edit, quick status transitions (Active/Reserved/Fulfilled), one-click **Renew for 30 days** (`renew_listing` RPC), and Delete with `DeleteListingDialog` + Storage cleanup.
+    - **Saved Listings (`SavedListingsTab`):** Displays bookmarked listings with immediate unsave removal, plus graceful "Listing no longer available" cards with idempotent `unsave(listingId)` cleanup when a saved listing later expires and is hidden by RLS.
+    - **Profile Settings (`ProfileSettingsTab`):** Client-side compressed avatar/logo upload (`≤ 512px` WebP) and removal with Storage cleanup, changeable `individual`/`organization` selector with Verified Organization reset warning, shared/org/contact fields, and strict `is_verified` omission.
+  - **Navigation Continuity:** Updated `AppHeader` (with avatar thumbnail) and `MobileBottomNav` to route logged-in users directly to `/dashboard` instead of `/onboarding`.
+- **Technologies & Engineering Methods:**
+  - **Bookmarks Schema & RLS (`202612260002_saved_listings.sql`):** Composite primary key `(user_id, listing_id)` prevents duplicate bookmarks; `ON DELETE CASCADE` cleans up bookmarks automatically if a listing or profile is deleted; `anon` privileges are revoked, `UPDATE` is revoked from `authenticated`, and `INSERT` RLS verifies via `EXISTS` that the referenced listing is `active` or `reserved` and `expires_at > now()`.
+  - **Safe Storage & External URL Handling (`src/lib/profiles.ts`):** `extractAvatarStoragePath()` validates `VITE_SUPABASE_URL` origin and rejects path traversal (`..`, `/`, `\`) before deleting old avatars; avatar upload rolls back the newly uploaded object if the DB `UPDATE` fails and clears the rollback path immediately after DB commit so post-commit errors cannot delete live avatars. `getSafeExternalUrl()` strictly allows `http:`/`https:` protocols for organization `website_url` links to prevent `javascript:` XSS.
+  - **Accessible Card Composition (`ListingCard.tsx`):** Refactored cards to `<article>` with `<SaveListingButton>` as a positioned sibling of `<Link>` rather than nesting a `<button>` inside an `<a>`, maintaining valid HTML semantics and `>= 44px` touch targets.
+- **Likely Technical Questions & Answers:**
+  - *Q: What happens in the Saved Listings tab if a listing the user bookmarked later expires or is deleted?*
+    - **A:** If the listing is deleted, `ON DELETE CASCADE` removes the `saved_listings` row automatically. If it expires (and the viewer isn't the owner), `listings` RLS returns `null` for the joined listing while keeping `saved_listings.listing_id` intact—our UI renders a calm "Listing no longer available" card with an idempotent **Remove from saved** button (`unsave(listingId)`).
+  - *Q: How do you prevent a user from accidentally losing their Verified Organization badge or forging `is_verified` from Profile Settings?*
+    - **A:** All client `profiles` updates use `Omit<ProfileUpdate, 'is_verified'>` so `is_verified` is never sent by the browser, while the PostgreSQL trigger (`guard_profile_verification()`) blocks unauthorized `is_verified` mutations and auto-resets `is_verified = false` if a verified org switches to `individual` or changes `registration_number`. The UI also displays a prominent warning banner whenever a verified org touches those fields before saving.
+  - *Q: Why is `SaveListingButton` placed as a sibling of `<Link>` inside `<article>` instead of inside the card link?*
+    - **A:** Nesting interactive elements (`<button>` inside `<a>`) violates HTML/WCAG accessibility standards and breaks screen readers and keyboard focus. Rendering the card as `<article>` with the bookmark button positioned as a sibling keeps both the card link and bookmark toggle independently keyboard-accessible.
+
+---
+
+*(Tasks 11–12 will be appended here automatically as each milestone is completed.)*

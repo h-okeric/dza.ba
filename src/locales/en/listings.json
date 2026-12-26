@@ -264,7 +264,11 @@
     "communityMember": "Community member",
     "locationNotSpecified": "Bosnia & Herzegovina",
     "photoCount_one": "{{count}} photo",
-    "photoCount_other": "{{count}} photos"
+    "photoCount_other": "{{count}} photos",
+    "saveListing": "Save listing",
+    "unsaveListing": "Remove from saved listings",
+    "saved": "Saved",
+    "save": "Save"
   },
   "time": {
     "justNow": "Just now",
@@ -340,7 +344,8 @@
       "unverifiedNotice": "This organization has not been verified yet. Unverified organizations can still participate freely — please use standard care when coordinating.",
       "orgType": "Organization type",
       "address": "Address",
-      "website": "Website"
+      "website": "Website",
+      "viewProfile": "View profile"
     },
     "owner": {
       "heading": "Manage your listing",

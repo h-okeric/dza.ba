@@ -14,8 +14,8 @@ export function MobileBottomNav() {
     profile?.account_type === 'organization' ||
     user?.user_metadata?.account_type === 'organization';
 
-  const accountTo = user ? '/onboarding' : '/login';
-  const accountLabel = user ? t('nav.profileSetup') : t('nav.login');
+  const accountTo = user ? '/dashboard' : '/login';
+  const accountLabel = user ? t('nav.dashboard') : t('nav.login');
 
   const itemClass = ({ isActive }: { isActive: boolean }) =>
     cn(
