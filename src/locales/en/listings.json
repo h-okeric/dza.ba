@@ -30,7 +30,7 @@
     "fullCount": "Quantity: {{count}}"
   },
   "create": {
-    "badge": "100% Free (Džaba)",
+    "badge": "100% Free",
     "title": "Post a listing",
     "subtitle": "Share goods or services you can offer, or ask the community for support you need — always completely free.",
     "ethos": {
@@ -203,9 +203,10 @@
     "quickFiltersLabel": "Quick filters",
     "resultsHeading": "Listings feed",
     "loadingCount": "Loading listings...",
-    "resultsCount_zero": "No listings found",
-    "resultsCount_one": "{{count}} listing found",
-    "resultsCount_other": "{{count}} listings found",
+    "resultsCount_zero": "No free listings found",
+    "resultsCount_one": "{{count}} free listing",
+    "resultsCount_other": "{{count}} free listings",
+    "activeLabel": "Active:",
     "removeFilter": "Remove filter: {{label}}",
     "activePills": {
       "search": "Search: \"{{query}}\""
@@ -320,7 +321,7 @@
     "error": "Could not delete this listing right now. Please try again."
   },
   "detail": {
-    "backToBrowse": "Back to listings",
+    "backToBrowse": "Back to Board",
     "updatedBanner": "Your listing changes have been saved.",
     "notConfigured": {
       "title": "Demo preview mode",
@@ -347,7 +348,7 @@
     "descriptionHeading": "Description",
     "noDescription": "No additional description was provided for this listing.",
     "freeReminder": {
-      "title": "100% Free (Džaba)",
+      "title": "Always 100% Free",
       "description": "Everything shared on dza.ba is completely free. Never pay for goods or services listed here, and arrange handovers in safe public places."
     },
     "poster": {
@@ -357,7 +358,7 @@
       "orgType": "Organization type",
       "address": "Address",
       "website": "Website",
-      "viewProfile": "View profile"
+      "viewProfile": "View public profile"
     },
     "owner": {
       "heading": "Manage your listing",
@@ -387,9 +388,10 @@
       "openConversationCta": "Open conversation",
       "checkingStatus": "Checking conversation...",
       "closedNotice": "This listing is closed to new messages.",
-      "directContactsHeading": "Direct contact channels",
+      "directContactsHeading": "Direct channels",
+      "signInToView": "Sign in to view",
       "channels": {
-        "phone": "Call",
+        "phone": "Phone",
         "whatsapp": "WhatsApp",
         "viber": "Viber",
         "email": "Email"

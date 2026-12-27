@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "dza.ba",
-    "tagline": "Pokloni kad možeš. Zatraži kad zatreba. Uvijek 100% džaba.",
+    "tagline": "Pokloni kad možeš. Zatraži kad zatreba. Uvijek 100% besplatno.",
     "ethosBadge": "100% besplatna razmjena u zajednici širom BiH"
   },
   "status": {
@@ -30,7 +30,10 @@
   },
   "footer": {
     "mission": "Zajednička platforma za besplatnu razmjenu stvari i usluga širom Bosne i Hercegovine. Zasnovana na dostojanstvu, povjerenju i solidarnosti.",
-    "freeEthos": "Uvijek 100% besplatno (džaba) — bez prodaje i naknada.",
+    "freeEthos": "Uvijek 100% besplatno — bez prodaje i naknada.",
+    "countryLabel": "Bosna i Hercegovina",
+    "fullMission": "Cijela misija",
+    "languageLabel": "Jezik:",
     "exploreHeading": "Istraži",
     "accountHeading": "Račun",
     "copyright": "© {{year}} dza.ba — Napravljeno za zajednice širom Bosne i Hercegovine."
@@ -96,10 +99,38 @@
     "accountDeletedTitle": "Tvoj račun je trajno obrisan",
     "accountDeletedDescription": "Tvoj profil, oglasi, poruke i otpremljene fotografije su uklonjeni. Hvala što si bio/la dio dza.ba zajednice.",
     "dismissNotice": "Zatvori obavijest",
-    "title": "Dijelimo stvari i usluge džaba širom Bosne i Hercegovine",
-    "subtitle": "dza.ba povezuje pojedince, komšije i lokalne organizacije za besplatnu razmjenu stvari i usluga — zasnovano na dostojanstvu, povjerenju i uzajamnoj solidarnosti.",
-    "browseCta": "Pregledaj oglase",
-    "postCta": "Objavi ponudu ili potražnju",
+    "title": "Pokloni ono što možeš. Zatraži ono što ti treba. Uvijek besplatno.",
+    "subtitle": "Komšijska oglasna ploča širom Bosne i Hercegovine za dijeljenje namještaja, zimske odjeće, školskog pribora i komšijske pomoći bez novca.",
+    "readFullMission": "Pročitaj našu misiju",
+    "browseCta": "Pregledaj sve",
+    "postCta": "Objavi oglas",
+    "searchBar": {
+      "label": "Pretraga i brzi filteri",
+      "placeholder": "Pretraži namještaj, kapute, instrukcije, Sarajevo...",
+      "regionLabel": "Regija u Bosni i Hercegovini",
+      "allRegions": "Cijela Bosna i Hercegovina",
+      "typeLabel": "Filter vrste oglasa",
+      "allTypes": "Sve",
+      "offerType": "Ponuda",
+      "needType": "Potražnja",
+      "submit": "Pretraži"
+    },
+    "categories": {
+      "label": "Kategorije",
+      "all": "Sve kategorije"
+    },
+    "latest": {
+      "heading": "Najnovije na ploči",
+      "viewAll": "Pogledaj sve oglase",
+      "showingCount_zero": "Još nema aktivnih oglasa",
+      "showingCount_one": "Prikazan {{count}} aktivan oglas",
+      "showingCount_few": "Prikazana {{count}} aktivna oglasa",
+      "showingCount_other": "Prikazano {{count}} aktivnih oglasa",
+      "emptyTitle": "Oglasna ploča čeka svoj prvi oglas",
+      "emptyDescription": "Budi prvi komšija ili lokalna organizacija koja će podijeliti stvari, ponuditi pomoć ili objaviti potražnju — uvijek 100% besplatno.",
+      "notConfiguredTitle": "Način pregleda",
+      "notConfiguredDescription": "Aktivni oglasi zajednice pojavit će se ovdje čim Supabase bude povezan."
+    },
     "previewHeading": "Jasne Ponude i Potražnje na prvi pogled",
     "previewDescription": "Svaki oglas spaja boju, ikonu i jasan tekst kako bi se Ponude i Potražnje odmah razlikovale na svakom ekranu.",
     "samples": {
@@ -116,7 +147,7 @@
       "steps": {
         "post": {
           "title": "Objavi ponudu ili potražnju",
-          "description": "Podijeli stvari ili ponudi korisnu uslugu — ili objavi šta je potrebno tebi ili tvojoj lokalnoj organizaciji. Uvijek 100% džaba."
+          "description": "Podijeli stvari ili ponudi korisnu uslugu — ili objavi šta je potrebno tebi ili tvojoj lokalnoj organizaciji. Uvijek 100% besplatno."
         },
         "filter": {
           "title": "Filtriraj po regiji u BiH ili online",
@@ -159,7 +190,7 @@
     }
   },
   "browse": {
-    "title": "Pregled oglasa zajednice",
+    "title": "Oglasna ploča",
     "description": "Pretražujte i filtrirajte Ponude i Potražnje širom svih regija Bosne i Hercegovine."
   },
   "comingSoon": {
@@ -186,7 +217,7 @@
     "backHome": "Vrati se na početnu"
   },
   "safety": {
-    "triggerLabel": "Savjeti za sigurnost",
+    "triggerLabel": "Savjeti za sigurnost zajednice",
     "dialogTitle": "Savjeti za sigurnost zajednice",
     "dialogSubtitle": "dza.ba počiva na povjerenju, dostojanstvu i solidarnosti. Imaj na umu ove jednostavne savjete prilikom dijeljenja ili preuzimanja.",
     "closeLabel": "Zatvori savjete za sigurnost",
@@ -194,7 +225,7 @@
     "tips": {
       "free": {
         "title": "100% besplatno — nikada ne plaćaj",
-        "description": "Sve na dza.ba je potpuno besplatno (džaba). Nikada ne šalji novac, depozite ili troškove dostave — prijavi svaki oglas koji traži novac."
+        "description": "Sve na dza.ba je potpuno besplatno. Nikada ne šalji novac, depozite ili troškove dostave — prijavi svaki oglas koji traži novac."
       },
       "publicPlaces": {
         "title": "Sastaj se na sigurnim javnim mjestima",
@@ -211,6 +242,30 @@
       "reportSuspicious": {
         "title": "Prijavi sumnjive aktivnosti",
         "description": "Ako oglas djeluje nesigurno, obmanjujuće ili traži novac, klikni na dugme Prijavi oglas kako bismo zajednicu održali sigurnom."
+      }
+    }
+  },
+  "mission": {
+    "dialogTitle": "Naša misija",
+    "dialogSubtitle": "dza.ba je besplatna komšijska oglasna ploča za Bosnu i Hercegovinu — zasnovana na dostojanstvu, povjerenju i praktičnoj solidarnosti.",
+    "closeLabel": "Zatvori prozor o misiji",
+    "gotIt": "Zatvori",
+    "pillars": {
+      "alwaysFree": {
+        "title": "Uvijek 100% besplatno",
+        "description": "Bez cijena, skrivenih naknada, reklama ili preprodaje. Svaka stvar i usluga na dza.ba dijeli se i prima potpuno besplatno."
+      },
+      "everyoneWelcome": {
+        "title": "Pojedinci i lokalne organizacije",
+        "description": "Komšije, studenti, volonteri, humanitarna udruženja i lokalne inicijative dijele jednu zajedničku ploču — svako može i darivati i zatražiti podršku."
+      },
+      "acrossBih": {
+        "title": "Za cijelu Bosnu i Hercegovinu",
+        "description": "Filtriraj po svih 12 regija i općina širom zemlje, ili ponudi i zatraži pomoć dostupnu online s bilo kojeg mjesta."
+      },
+      "privacyFirst": {
+        "title": "Privatnost i siguran dogovor",
+        "description": "Dogovaraj se sigurno putem poruka u aplikaciji. Direktni kontakti ostaju skriveni od gostiju i vidljivi su samo prijavljenim članovima."
       }
     }
   }

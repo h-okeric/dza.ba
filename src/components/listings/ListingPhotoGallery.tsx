@@ -24,7 +24,6 @@ interface ListingPhotoGalleryProps {
 export function ListingPhotoGallery({
   images,
   title,
-  type,
   category,
 }: ListingPhotoGalleryProps) {
   const { t } = useTranslation('listings');
@@ -37,7 +36,6 @@ export function ListingPhotoGallery({
 
   const total = images.length;
   const safeIndex = total > 0 ? Math.min(activeIndex, total - 1) : 0;
-  const isOffer = type === 'offer';
   const categoryLabel = t(`categories.${category}`);
 
   const goPrevious = React.useCallback(() => {
@@ -123,30 +121,18 @@ export function ListingPhotoGallery({
     };
   }, [lightboxOpen, goNext, goPrevious]);
 
-  // 0 photos: polished category-icon placeholder frame
+  // 0 photos: editorial Warm Stone category-icon placeholder frame
   if (total === 0) {
     return (
-      <div
-        className={cn(
-          'flex aspect-[16/10] w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-xl border px-6 text-center',
-          isOffer
-            ? 'border-offer-border/70 bg-offer-bg/65 text-offer-foreground'
-            : 'border-need-border/70 bg-need-bg/70 text-need-foreground',
-        )}
-      >
-        <span
-          className={cn(
-            'flex size-16 items-center justify-center rounded-2xl border shadow-xs',
-            isOffer
-              ? 'border-offer-border bg-background/85 text-offer'
-              : 'border-need-border bg-background/85 text-need',
-          )}
-        >
+      <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-[6px] border border-border bg-secondary px-6 text-center text-muted-foreground">
+        <span className="flex size-16 items-center justify-center rounded-[4px] border border-border bg-card text-foreground">
           <ListingCategoryIcon category={category} className="size-8" />
         </span>
         <div className="space-y-1">
-          <p className="text-sm font-semibold">{categoryLabel}</p>
-          <p className="text-xs opacity-80">{t('gallery.noPhotos')}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-foreground">
+            {categoryLabel}
+          </p>
+          <p className="text-xs text-muted-foreground">{t('gallery.noPhotos')}</p>
         </div>
       </div>
     );
@@ -157,7 +143,7 @@ export function ListingPhotoGallery({
   return (
     <section className="space-y-3" aria-label={t('gallery.regionLabel')}>
       {/* Main Photo Frame */}
-      <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-border bg-muted sm:aspect-[16/10]">
+      <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-[6px] border border-border bg-secondary">
         <button
           type="button"
           onClick={() => setLightboxOpen(true)}
@@ -174,14 +160,14 @@ export function ListingPhotoGallery({
               index: safeIndex + 1,
               total,
             })}
-            className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.01]"
+            className="size-full object-cover"
           />
         </button>
 
         {/* Fullscreen hint icon */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-3 right-3 inline-flex size-9 items-center justify-center rounded-full bg-background/85 text-foreground shadow-xs backdrop-blur-xs transition-opacity sm:opacity-0 sm:group-hover:opacity-100"
+          className="pointer-events-none absolute top-3 right-3 inline-flex size-9 items-center justify-center rounded-[4px] border border-border bg-card text-foreground transition-opacity duration-150 ease-out sm:opacity-0 sm:group-hover:opacity-100"
         >
           <Maximize2 className="size-4" />
         </span>
@@ -194,8 +180,8 @@ export function ListingPhotoGallery({
               onClick={goPrevious}
               aria-label={t('gallery.previousPhoto')}
               className={cn(
-                'absolute top-1/2 left-2.5 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-background/90 text-foreground shadow-sm backdrop-blur-xs transition-colors cursor-pointer',
-                'hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                'absolute top-1/2 left-2.5 flex size-11 -translate-y-1/2 items-center justify-center rounded-[4px] border border-border bg-card text-foreground transition-colors duration-150 ease-out cursor-pointer sm:size-10',
+                'hover:border-outline-hover hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
               )}
             >
               <ChevronLeft className="size-5" aria-hidden="true" />
@@ -206,8 +192,8 @@ export function ListingPhotoGallery({
               onClick={goNext}
               aria-label={t('gallery.nextPhoto')}
               className={cn(
-                'absolute top-1/2 right-2.5 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-background/90 text-foreground shadow-sm backdrop-blur-xs transition-colors cursor-pointer',
-                'hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                'absolute top-1/2 right-2.5 flex size-11 -translate-y-1/2 items-center justify-center rounded-[4px] border border-border bg-card text-foreground transition-colors duration-150 ease-out cursor-pointer sm:size-10',
+                'hover:border-outline-hover hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
               )}
             >
               <ChevronRight className="size-5" aria-hidden="true" />
@@ -219,7 +205,7 @@ export function ListingPhotoGallery({
         {total > 1 && (
           <span
             aria-live="polite"
-            className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-background/90 px-2.5 py-1 text-xs font-semibold text-foreground shadow-xs backdrop-blur-xs"
+            className="pointer-events-none absolute right-3 bottom-3 rounded-[4px] border border-border bg-card px-2.5 py-1 text-xs font-semibold tabular-nums text-foreground"
           >
             {t('gallery.counter', { current: safeIndex + 1, total })}
           </span>
@@ -243,11 +229,11 @@ export function ListingPhotoGallery({
                 aria-current={isActive ? 'true' : undefined}
                 aria-label={t('gallery.selectPhoto', { index: index + 1, total })}
                 className={cn(
-                  'relative min-h-11 aspect-[4/3] overflow-hidden rounded-lg border-2 bg-muted transition-all cursor-pointer',
+                  'relative min-h-11 aspect-[4/3] overflow-hidden rounded-[4px] bg-secondary transition-colors duration-150 ease-out cursor-pointer',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
                   isActive
-                    ? 'border-primary ring-1 ring-primary/30'
-                    : 'border-transparent opacity-75 hover:opacity-100',
+                    ? 'border-2 border-primary'
+                    : 'border border-border hover:border-outline-hover',
                 )}
               >
                 <img
@@ -273,7 +259,7 @@ export function ListingPhotoGallery({
             current: safeIndex + 1,
             total,
           })}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
           onClick={(event) => {
             if (event.target === event.currentTarget) {
               setLightboxOpen(false);
@@ -286,7 +272,7 @@ export function ListingPhotoGallery({
             type="button"
             onClick={() => setLightboxOpen(false)}
             aria-label={t('gallery.closeLightbox')}
-            className="absolute top-4 right-4 z-10 flex size-11 items-center justify-center rounded-full bg-background/90 text-foreground shadow-md transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+            className="absolute top-4 right-4 z-10 flex size-11 items-center justify-center rounded-[4px] border border-border bg-card text-foreground transition-colors duration-150 ease-out hover:border-outline-hover hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
           >
             <X className="size-5" aria-hidden="true" />
           </button>
@@ -298,7 +284,7 @@ export function ListingPhotoGallery({
                 type="button"
                 onClick={goPrevious}
                 aria-label={t('gallery.previousPhoto')}
-                className="absolute top-1/2 left-4 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-background/90 text-foreground shadow-md transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                className="absolute top-1/2 left-4 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-[4px] border border-border bg-card text-foreground transition-colors duration-150 ease-out hover:border-outline-hover hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
               >
                 <ChevronLeft className="size-5" aria-hidden="true" />
               </button>
@@ -307,7 +293,7 @@ export function ListingPhotoGallery({
                 type="button"
                 onClick={goNext}
                 aria-label={t('gallery.nextPhoto')}
-                className="absolute top-1/2 right-4 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-background/90 text-foreground shadow-md transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                className="absolute top-1/2 right-4 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-[4px] border border-border bg-card text-foreground transition-colors duration-150 ease-out hover:border-outline-hover hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
               >
                 <ChevronRight className="size-5" aria-hidden="true" />
               </button>
@@ -322,10 +308,10 @@ export function ListingPhotoGallery({
                 index: safeIndex + 1,
                 total,
               })}
-              className="max-h-[80vh] max-w-full rounded-lg object-contain shadow-2xl"
+              className="max-h-[80vh] max-w-full rounded-[4px] border border-border object-contain"
             />
             {total > 1 && (
-              <span className="rounded-full bg-background/90 px-3 py-1 text-xs font-semibold text-foreground shadow-sm">
+              <span className="rounded-[4px] border border-border bg-card px-3 py-1 text-xs font-semibold tabular-nums text-foreground">
                 {t('gallery.counter', { current: safeIndex + 1, total })}
               </span>
             )}

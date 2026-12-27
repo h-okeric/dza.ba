@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { HeartHandshake, LogOut, Plus } from 'lucide-react';
+import { LogOut, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { LanguageSwitcher } from '@/components/language-switcher';
@@ -39,36 +39,34 @@ export function AppHeader() {
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     cn(
-      'inline-flex min-h-9 items-center rounded-md px-3 py-1.5 md:px-2 lg:px-3 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
+      'inline-flex min-h-9 items-center rounded-[4px] px-2.5 py-1.5 text-sm font-semibold transition-colors duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring',
       isActive
-        ? 'bg-accent text-accent-foreground font-semibold'
-        : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
+        ? 'text-primary underline decoration-primary underline-offset-8'
+        : 'text-foreground hover:text-primary',
     );
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
-        <div className="flex min-w-0 items-center gap-4 md:gap-2 lg:gap-6">
-          <Link
-            to="/"
-            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md text-lg font-bold tracking-tight text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-9"
-          >
-            <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
-              <HeartHandshake className="size-4" aria-hidden="true" />
-            </span>
-            <span>{t('app.name')}</span>
-          </Link>
+    <header className="sticky top-0 z-30 border-b border-border bg-background">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 md:h-[72px] lg:px-8">
+        {/* dza.ba Rectangular Ink-Stamp Wordmark */}
+        <Link
+          to="/"
+          aria-label={t('app.name')}
+          className="inline-flex shrink-0 items-center rounded-[4px] border-[1.5px] border-primary bg-card px-2.5 py-1 font-heading text-xl font-bold leading-none tracking-tight text-foreground transition-colors duration-150 ease-out hover:bg-secondary outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {t('app.name')}
+        </Link>
 
+        {/* Right-Aligned Navigation & Utility Controls */}
+        <div className="flex shrink-0 items-center gap-2 md:gap-3 lg:gap-4">
           <nav
             aria-label={t('nav.primaryNavLabel')}
-            className="hidden items-center gap-1 md:flex"
+            className="hidden items-center gap-2 md:flex lg:gap-3"
           >
-            <NavLink to="/" end className={navLinkClass}>
-              {t('nav.home')}
-            </NavLink>
             <NavLink to="/browse" className={navLinkClass}>
               {t('nav.browse')}
             </NavLink>
+
             <NavLink
               to="/messages"
               className={navLinkClass}
@@ -83,36 +81,44 @@ export function AppHeader() {
                 {user && unreadCount > 0 && (
                   <span
                     aria-hidden="true"
-                    className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-semibold leading-none text-primary-foreground"
+                    className="inline-flex items-center gap-1"
                   >
-                    {unreadCount > 9 ? '9+' : unreadCount}
+                    <span className="inline-block size-2 rounded-full bg-primary" />
+                    <span className="text-xs font-semibold tabular-nums text-primary">
+                      {unreadCount > 9 ? '9+' : unreadCount}
+                    </span>
                   </span>
                 )}
               </span>
             </NavLink>
-          </nav>
-        </div>
 
-        <div className="flex shrink-0 items-center gap-2 md:gap-1.5 lg:gap-2">
-          <Button asChild size="sm" className="hidden min-h-9 px-3.5 font-semibold md:inline-flex">
-            <Link to="/post">
-              <Plus className="size-4" aria-hidden="true" />
-              <span>{t('nav.post')}</span>
-            </Link>
-          </Button>
+            <Button asChild size="sm" className="min-h-10 px-3.5 text-sm font-semibold">
+              <Link to="/post">
+                <Plus className="size-4" aria-hidden="true" />
+                <span>{t('nav.postListing')}</span>
+              </Link>
+            </Button>
+          </nav>
+
+          <div
+            className="hidden h-5 w-px bg-border md:block"
+            aria-hidden="true"
+          />
+
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher />
+            <ThemeToggle />
+          </div>
 
           {!loading && !user && (
-            <nav
-              aria-label={t('nav.accountNavLabel')}
-              className="hidden items-center gap-1.5 md:flex"
+            <Button
+              asChild
+              variant="outline"
+              size="sm"
+              className="hidden min-h-10 px-3.5 text-sm font-semibold md:inline-flex"
             >
-              <Button asChild variant="ghost" size="sm" className="min-h-9 px-3">
-                <Link to="/login">{t('nav.login')}</Link>
-              </Button>
-              <Button asChild variant="outline" size="sm" className="min-h-9 px-3">
-                <Link to="/signup">{t('nav.signup')}</Link>
-              </Button>
-            </nav>
+              <Link to="/login">{t('nav.login')}</Link>
+            </Button>
           )}
 
           {!loading && user && (
@@ -121,14 +127,14 @@ export function AppHeader() {
                 asChild
                 variant="outline"
                 size="sm"
-                className="min-h-9 max-w-28 px-2.5 lg:max-w-44 lg:px-3"
+                className="min-h-10 max-w-32 px-2.5 lg:max-w-44 lg:px-3"
               >
                 <Link to="/dashboard" title={displayName}>
                   <ProfileAvatar
                     src={profile?.avatar_url}
                     alt=""
                     isOrganization={isOrganization}
-                    className="size-5"
+                    className="size-5 rounded-[4px]"
                     iconClassName="size-4"
                     bareFallback
                   />
@@ -143,18 +149,13 @@ export function AppHeader() {
                 onClick={handleSignOut}
                 disabled={signingOut}
                 aria-label={t('nav.signOut')}
-                className="min-h-9 px-2.5 lg:px-3"
+                className="min-h-10 px-2.5 text-muted-foreground hover:text-foreground"
               >
                 <LogOut className="size-4 shrink-0" aria-hidden="true" />
                 <span className="hidden lg:inline">{t('nav.signOut')}</span>
               </Button>
             </div>
           )}
-
-          <div className="flex items-center gap-1.5">
-            <LanguageSwitcher />
-            <ThemeToggle />
-          </div>
         </div>
       </div>
     </header>

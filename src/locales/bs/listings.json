@@ -30,11 +30,11 @@
     "fullCount": "Količina: {{count}}"
   },
   "create": {
-    "badge": "100% besplatno (Džaba)",
+    "badge": "100% besplatno",
     "title": "Objavi oglas",
     "subtitle": "Podijeli stvari ili usluge koje možeš pokloniti, ili zatraži podršku zajednice — uvijek potpuno besplatno.",
     "ethos": {
-      "title": "Sve na dza.ba je 100% besplatno (džaba)",
+      "title": "Sve na dza.ba je 100% besplatno",
       "description": "Bez prodaje, naknada ili plaćenih usluga. Oglasi u kojima se traži novac mogu biti prijavljeni i uklonjeni kako bi zajednica ostala sigurna i dostojanstvena."
     },
     "notConfigured": {
@@ -205,10 +205,11 @@
     "quickFiltersLabel": "Brzi filteri",
     "resultsHeading": "Lista oglasa",
     "loadingCount": "Učitavanje oglasa...",
-    "resultsCount_zero": "Nije pronađen nijedan oglas",
-    "resultsCount_one": "Pronađen {{count}} oglas",
-    "resultsCount_few": "Pronađena {{count}} oglasa",
-    "resultsCount_other": "Pronađeno {{count}} oglasa",
+    "resultsCount_zero": "Nema pronađenih besplatnih oglasa",
+    "resultsCount_one": "{{count}} besplatan oglas",
+    "resultsCount_few": "{{count}} besplatna oglasa",
+    "resultsCount_other": "{{count}} besplatnih oglasa",
+    "activeLabel": "Aktivni filteri:",
     "removeFilter": "Ukloni filter: {{label}}",
     "activePills": {
       "search": "Pretraga: \"{{query}}\""
@@ -230,7 +231,7 @@
     },
     "emptyInitial": {
       "title": "Još nema objavljenih oglasa",
-      "description": "Budi prvi koji će pokloniti stvari ili ponuditi korisnu uslugu, ili javi zajednici šta ti je potrebno — uvijek 100% džaba.",
+      "description": "Budi prvi koji će pokloniti stvari ili ponuditi korisnu uslugu, ili javi zajednici šta ti je potrebno — uvijek 100% besplatno.",
       "postOffer": "Objavi ponudu",
       "postNeed": "Objavi potražnju"
     },
@@ -331,7 +332,7 @@
     "error": "Brisanje oglasa trenutno nije uspjelo. Molimo pokušaj ponovo."
   },
   "detail": {
-    "backToBrowse": "Nazad na oglase",
+    "backToBrowse": "Nazad na oglasnu ploču",
     "updatedBanner": "Izmjene na tvom oglasu su uspješno sačuvane.",
     "notConfigured": {
       "title": "Demo način pregleda",
@@ -358,7 +359,7 @@
     "descriptionHeading": "Opis",
     "noDescription": "Za ovaj oglas nije dodan dodatni opis.",
     "freeReminder": {
-      "title": "100% besplatno (Džaba)",
+      "title": "Uvijek 100% besplatno",
       "description": "Sve što se dijeli na dza.ba je potpuno besplatno. Nikada ne plaćaj stvari ili usluge objavljene ovdje i dogovaraj preuzimanje na sigurnim javnim mjestima."
     },
     "poster": {
@@ -368,7 +369,7 @@
       "orgType": "Vrsta organizacije",
       "address": "Adresa",
       "website": "Web stranica",
-      "viewProfile": "Pogledaj profil"
+      "viewProfile": "Pogledaj javni profil"
     },
     "owner": {
       "heading": "Upravljaj oglasom",
@@ -398,9 +399,10 @@
       "openConversationCta": "Otvori razgovor",
       "checkingStatus": "Provjera razgovora...",
       "closedNotice": "Ovaj oglas je zatvoren za nove poruke.",
-      "directContactsHeading": "Direktni kanali kontakta",
+      "directContactsHeading": "Direktni kanali",
+      "signInToView": "Prijavi se za prikaz",
       "channels": {
-        "phone": "Pozovi",
+        "phone": "Telefon",
         "whatsapp": "WhatsApp",
         "viber": "Viber",
         "email": "E-mail"

@@ -78,7 +78,8 @@ export function SaveListingButton({
         aria-label={label}
         className={cn(
           'min-h-11 shrink-0 gap-1.5 sm:min-h-9',
-          saved && 'border-primary/30 bg-primary/10 text-primary hover:bg-primary/15',
+          saved &&
+            'border-primary bg-primary/10 text-primary-hover hover:bg-primary/15 dark:text-primary',
           className,
         )}
       >
@@ -100,12 +101,12 @@ export function SaveListingButton({
       aria-label={label}
       title={label}
       className={cn(
-        'inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border shadow-xs backdrop-blur-xs transition-colors',
+        'inline-flex size-10 items-center justify-center rounded-[4px] border transition-colors duration-150 ease-out cursor-pointer',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
         'disabled:pointer-events-none disabled:opacity-60',
         saved
-          ? 'border-primary/35 bg-primary text-primary-foreground hover:bg-primary/90'
-          : 'border-border/80 bg-background/90 text-foreground hover:bg-background hover:text-primary',
+          ? 'border-primary bg-primary text-primary-foreground hover:border-primary-hover hover:bg-primary-hover'
+          : 'border-border bg-card text-foreground hover:border-outline-hover hover:bg-secondary hover:text-primary',
         className,
       )}
     >

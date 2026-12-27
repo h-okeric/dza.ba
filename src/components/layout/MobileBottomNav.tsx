@@ -19,16 +19,16 @@ export function MobileBottomNav() {
 
   const itemClass = ({ isActive }: { isActive: boolean }) =>
     cn(
-      'flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1 text-[11px] font-medium leading-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
-      isActive ? 'text-primary font-semibold' : 'text-muted-foreground hover:text-foreground',
+      'flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-[4px] px-1 py-1 text-[11px] font-semibold leading-tight transition-colors duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring',
+      isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
     );
 
   return (
     <nav
       aria-label={t('nav.mobileNavLabel')}
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 backdrop-blur-sm pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
     >
-      <div className="mx-auto grid max-w-md grid-cols-5 items-center gap-0.5 px-1 py-1">
+      <div className="mx-auto grid max-w-md grid-cols-5 items-center gap-0.5 px-1.5 py-1.5">
         <NavLink to="/" end className={itemClass}>
           <Home className="size-5 shrink-0" aria-hidden="true" />
           <span className="max-w-full truncate">{t('nav.home')}</span>
@@ -43,26 +43,15 @@ export function MobileBottomNav() {
           to="/post"
           className={({ isActive }) =>
             cn(
-              'flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-semibold leading-tight transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              'flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-[4px] border px-1 py-1 text-[11px] font-semibold leading-tight transition-colors duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring',
               isActive
-                ? 'bg-primary text-primary-foreground shadow-xs'
-                : 'bg-primary/12 text-primary hover:bg-primary/20',
+                ? 'border-primary bg-primary text-primary-foreground'
+                : 'border-primary bg-primary text-primary-foreground hover:bg-primary-hover',
             )
           }
         >
-          {({ isActive }) => (
-            <>
-              <span
-                className={cn(
-                  'flex size-6 items-center justify-center rounded-full',
-                  isActive ? 'bg-primary-foreground/20' : 'bg-primary text-primary-foreground',
-                )}
-              >
-                <Plus className="size-4 shrink-0" aria-hidden="true" />
-              </span>
-              <span className="max-w-full truncate">{t('nav.post')}</span>
-            </>
-          )}
+          <Plus className="size-5 shrink-0" aria-hidden="true" />
+          <span className="max-w-full truncate">{t('nav.post')}</span>
         </NavLink>
 
         <NavLink
@@ -79,10 +68,8 @@ export function MobileBottomNav() {
             {user && unreadCount > 0 && (
               <span
                 aria-hidden="true"
-                className="absolute -right-2.5 -top-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold leading-none text-primary-foreground ring-2 ring-background"
-              >
-                {unreadCount > 9 ? '9+' : unreadCount}
-              </span>
+                className="absolute -right-1.5 -top-1 inline-block size-2.5 rounded-full bg-primary ring-2 ring-card"
+              />
             )}
           </span>
           <span className="max-w-full truncate">{t('nav.messages')}</span>

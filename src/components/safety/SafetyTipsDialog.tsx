@@ -150,7 +150,7 @@ export function SafetyTipsDialog({ open, onClose }: SafetyTipsDialogProps) {
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-foreground/45 backdrop-blur-[2px] transition-opacity"
+        className="fixed inset-0 bg-foreground/50 transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -158,7 +158,7 @@ export function SafetyTipsDialog({ open, onClose }: SafetyTipsDialogProps) {
       {/* Modal panel */}
       <div
         ref={panelRef}
-        className="relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-border bg-card p-6 text-card-foreground shadow-2xl"
+        className="relative z-10 max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[6px] border border-border bg-card p-6 text-card-foreground"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -197,11 +197,11 @@ export function SafetyTipsDialog({ open, onClose }: SafetyTipsDialogProps) {
           {SAFETY_TIPS.map(({ key, icon: Icon, iconClasses }) => (
             <li
               key={key}
-              className="flex items-start gap-3 rounded-lg border border-border bg-background/70 p-3.5"
+              className="flex items-start gap-3 rounded-[6px] border border-border bg-background p-3.5"
             >
               <span
                 className={cn(
-                  'mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border',
+                  'mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[4px] border',
                   iconClasses,
                 )}
               >

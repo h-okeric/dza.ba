@@ -131,7 +131,7 @@ export function ListingsFilterSheet({
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-foreground/40 backdrop-blur-[2px] transition-opacity"
+        className="fixed inset-0 bg-foreground/50 transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -139,7 +139,7 @@ export function ListingsFilterSheet({
       {/* Slide-over panel */}
       <div
         ref={panelRef}
-        className="relative z-10 flex h-full w-full max-w-sm flex-col bg-background shadow-2xl"
+        className="relative z-10 flex h-full w-full max-w-sm flex-col border-l border-border bg-background"
       >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border px-4 py-3.5">

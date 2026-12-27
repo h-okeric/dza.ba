@@ -3,13 +3,13 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-heading: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 2px);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -19,6 +19,7 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -28,6 +29,7 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
+  --color-outline-hover: var(--outline-hover);
   --color-input: var(--input);
   --color-ring: var(--ring);
 
@@ -45,95 +47,98 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  /* Archival paper geometry: 6px default, 4px sm, 8px lg */
+  --radius: 0.375rem;
 
-  /* Warm light surface palette */
-  --background: oklch(0.99 0.004 85);
-  --foreground: oklch(0.18 0.015 260);
+  /* Light — Warm Limestone, Burnt Copper & Deep Espresso Ink */
+  --background: #FAF7F2;
+  --foreground: #1E1B18;
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.015 260);
+  --card: #FFFFFF;
+  --card-foreground: #1E1B18;
 
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.015 260);
+  --popover: #FFFFFF;
+  --popover-foreground: #1E1B18;
 
-  /* Community emerald/teal primary (WCAG AA on white) */
-  --primary: oklch(0.47 0.13 163);
-  --primary-foreground: oklch(0.99 0.005 163);
+  --primary: #B84A27;
+  --primary-foreground: #FFFFFF;
+  --primary-hover: #9E3C1D;
 
-  --secondary: oklch(0.95 0.01 85);
-  --secondary-foreground: oklch(0.24 0.015 260);
+  --secondary: #F2ECE1;
+  --secondary-foreground: #1E1B18;
 
-  --muted: oklch(0.95 0.008 85);
-  --muted-foreground: oklch(0.44 0.015 260);
+  --muted: #F2ECE1;
+  --muted-foreground: #645C54;
 
-  --accent: oklch(0.94 0.025 163);
-  --accent-foreground: oklch(0.26 0.08 163);
+  --accent: #E9E0D2;
+  --accent-foreground: #1E1B18;
 
-  --destructive: oklch(0.54 0.21 27);
-  --destructive-foreground: oklch(0.99 0.005 27);
+  --destructive: #B42318;
+  --destructive-foreground: #FFFFFF;
 
-  --border: oklch(0.89 0.01 85);
-  --input: oklch(0.89 0.01 85);
-  --ring: oklch(0.47 0.13 163);
+  --border: #DDD4C7;
+  --outline-hover: #B8ADA0;
+  --input: #DDD4C7;
+  --ring: #B84A27;
 
-  /* Offer (Ponuda): Warm emerald/teal */
-  --offer: oklch(0.45 0.13 163);
-  --offer-foreground: oklch(0.28 0.09 163);
-  --offer-bg: oklch(0.95 0.04 163);
-  --offer-border: oklch(0.82 0.08 163);
+  /* Offer (Ponuda): Deep River Slate-Teal */
+  --offer: #1E5B63;
+  --offer-foreground: #1E5B63;
+  --offer-bg: #E8F2F3;
+  --offer-border: #B5D3D7;
 
-  /* Need (Potražnja): Warm amber */
-  --need: oklch(0.56 0.16 65);
-  --need-foreground: oklch(0.35 0.11 55);
-  --need-solid-foreground: oklch(0.99 0.005 65);
-  --need-bg: oklch(0.96 0.05 80);
-  --need-border: oklch(0.84 0.1 75);
+  /* Need (Potražnja): Harvest Ochre */
+  --need: #986315;
+  --need-foreground: #986315;
+  --need-solid-foreground: #FFFFFF;
+  --need-bg: #FAF2E1;
+  --need-border: #E5CE9A;
 }
 
 .dark {
-  /* Comfortable warm charcoal dark surface palette */
-  --background: oklch(0.15 0.012 260);
-  --foreground: oklch(0.96 0.006 85);
+  /* Dark — Warm Charcoal Paper, Luminous Terracotta & Parchment Ink */
+  --background: #1A1714;
+  --foreground: #F4EFE6;
 
-  --card: oklch(0.19 0.014 260);
-  --card-foreground: oklch(0.96 0.006 85);
+  --card: #221E1A;
+  --card-foreground: #F4EFE6;
 
-  --popover: oklch(0.19 0.014 260);
-  --popover-foreground: oklch(0.96 0.006 85);
+  --popover: #221E1A;
+  --popover-foreground: #F4EFE6;
 
-  /* Brighter emerald/teal for crisp dark-mode contrast */
-  --primary: oklch(0.66 0.15 163);
-  --primary-foreground: oklch(0.13 0.03 163);
+  --primary: #E06B46;
+  --primary-foreground: #2B0D03;
+  --primary-hover: #EA815F;
 
-  --secondary: oklch(0.24 0.014 260);
-  --secondary-foreground: oklch(0.94 0.006 85);
+  --secondary: #2A2520;
+  --secondary-foreground: #F4EFE6;
 
-  --muted: oklch(0.24 0.014 260);
-  --muted-foreground: oklch(0.72 0.012 260);
+  --muted: #2A2520;
+  --muted-foreground: #B8ADA0;
 
-  --accent: oklch(0.26 0.045 163);
-  --accent-foreground: oklch(0.88 0.08 163);
+  --accent: #332D27;
+  --accent-foreground: #F4EFE6;
 
-  --destructive: oklch(0.63 0.2 25);
-  --destructive-foreground: oklch(0.99 0.005 25);
+  --destructive: #F26B6F;
+  --destructive-foreground: #1A1714;
 
-  --border: oklch(0.29 0.015 260);
-  --input: oklch(0.29 0.015 260);
-  --ring: oklch(0.66 0.15 163);
+  --border: #3D362F;
+  --outline-hover: #5C5248;
+  --input: #3D362F;
+  --ring: #E06B46;
 
   /* Offer (Ponuda) in dark mode */
-  --offer: oklch(0.68 0.15 163);
-  --offer-foreground: oklch(0.88 0.09 163);
-  --offer-bg: oklch(0.24 0.055 163);
-  --offer-border: oklch(0.38 0.09 163);
+  --offer: #7AC4CD;
+  --offer-foreground: #7AC4CD;
+  --offer-bg: #132B2E;
+  --offer-border: #265359;
 
   /* Need (Potražnja) in dark mode */
-  --need: oklch(0.76 0.15 72);
-  --need-foreground: oklch(0.92 0.09 78);
-  --need-solid-foreground: oklch(0.15 0.02 65);
-  --need-bg: oklch(0.26 0.06 65);
-  --need-border: oklch(0.42 0.1 68);
+  --need: #E8BA6B;
+  --need-foreground: #E8BA6B;
+  --need-solid-foreground: #1A1714;
+  --need-bg: #2E2311;
+  --need-border: #59431F;
 }
 
 @layer base {
@@ -143,7 +148,6 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   h1,

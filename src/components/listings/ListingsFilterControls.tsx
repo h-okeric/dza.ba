@@ -1,6 +1,5 @@
-import { Gift, Globe, HandHeart, Package, RotateCcw, Wrench } from 'lucide-react';
+import { Globe } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { BIH_REGIONS, getCitiesByRegion } from '@/data/bih-locations';
@@ -72,14 +71,14 @@ export function ListingsFilterControls({
   ];
 
   return (
-    <div className="flex flex-col gap-5">
-      {/* Listing Type */}
-      <fieldset className="space-y-2">
-        <legend className="text-sm font-medium text-foreground">
+    <div className="flex flex-col gap-4">
+      {/* Listing Type: Segmented Control */}
+      <fieldset className="space-y-1.5">
+        <legend className="text-xs font-semibold tracking-[0.03em] text-muted-foreground">
           {t('listings:filters.typeLabel')}
         </legend>
-        <div className="grid grid-cols-3 gap-1.5">
-          {typeOptions.map((option) => {
+        <div className="grid min-h-9 grid-cols-3 overflow-hidden rounded-[4px] border border-border bg-card">
+          {typeOptions.map((option, index) => {
             const isSelected = filters.type === option.value;
             return (
               <button
@@ -88,23 +87,14 @@ export function ListingsFilterControls({
                 aria-pressed={isSelected}
                 onClick={() => onUpdateFilters({ type: option.value })}
                 className={cn(
-                  'inline-flex min-h-11 items-center justify-center gap-1 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors sm:min-h-9 cursor-pointer',
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                  'inline-flex min-h-10 items-center justify-center px-2 py-1.5 text-xs font-semibold transition-colors duration-150 ease-out sm:min-h-9 cursor-pointer',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
+                  index > 0 && 'border-l border-border',
                   isSelected
-                    ? option.value === 'offer'
-                      ? 'border-offer-border bg-offer-bg text-offer-foreground'
-                      : option.value === 'need'
-                        ? 'border-need-border bg-need-bg text-need-foreground'
-                        : 'border-primary bg-primary text-primary-foreground'
-                    : 'border-input bg-background text-foreground hover:bg-accent hover:text-accent-foreground',
+                    ? 'bg-foreground text-background'
+                    : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
                 )}
               >
-                {option.value === 'offer' && (
-                  <Gift className="size-3.5 shrink-0" aria-hidden="true" />
-                )}
-                {option.value === 'need' && (
-                  <HandHeart className="size-3.5 shrink-0" aria-hidden="true" />
-                )}
                 <span className="truncate">{option.label}</span>
               </button>
             );
@@ -112,13 +102,13 @@ export function ListingsFilterControls({
         </div>
       </fieldset>
 
-      {/* Kind (Goods / Service) */}
-      <fieldset className="space-y-2">
-        <legend className="text-sm font-medium text-foreground">
+      {/* Kind (Goods / Service): Segmented Control */}
+      <fieldset className="space-y-1.5">
+        <legend className="text-xs font-semibold tracking-[0.03em] text-muted-foreground">
           {t('listings:filters.kindLabel')}
         </legend>
-        <div className="grid grid-cols-3 gap-1.5">
-          {kindOptions.map((option) => {
+        <div className="grid min-h-9 grid-cols-3 overflow-hidden rounded-[4px] border border-border bg-card">
+          {kindOptions.map((option, index) => {
             const isSelected = filters.kind === option.value;
             return (
               <button
@@ -127,19 +117,14 @@ export function ListingsFilterControls({
                 aria-pressed={isSelected}
                 onClick={() => onUpdateFilters({ kind: option.value })}
                 className={cn(
-                  'inline-flex min-h-11 items-center justify-center gap-1 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors sm:min-h-9 cursor-pointer',
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                  'inline-flex min-h-10 items-center justify-center px-2 py-1.5 text-xs font-semibold transition-colors duration-150 ease-out sm:min-h-9 cursor-pointer',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
+                  index > 0 && 'border-l border-border',
                   isSelected
-                    ? 'border-primary bg-primary text-primary-foreground'
-                    : 'border-input bg-background text-foreground hover:bg-accent hover:text-accent-foreground',
+                    ? 'bg-foreground text-background'
+                    : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
                 )}
               >
-                {option.value === 'goods' && (
-                  <Package className="size-3.5 shrink-0" aria-hidden="true" />
-                )}
-                {option.value === 'service' && (
-                  <Wrench className="size-3.5 shrink-0" aria-hidden="true" />
-                )}
                 <span className="truncate">{option.label}</span>
               </button>
             );
@@ -148,8 +133,13 @@ export function ListingsFilterControls({
       </fieldset>
 
       {/* Category */}
-      <div className="space-y-2">
-        <Label htmlFor={categoryId}>{t('listings:filters.categoryLabel')}</Label>
+      <div className="space-y-1.5">
+        <Label
+          htmlFor={categoryId}
+          className="text-xs font-semibold tracking-[0.03em] text-muted-foreground"
+        >
+          {t('listings:filters.categoryLabel')}
+        </Label>
         <Select
           id={categoryId}
           value={filters.category}
@@ -195,8 +185,11 @@ export function ListingsFilterControls({
 
       {/* Condition (Goods / All only) */}
       {showCondition && (
-        <div className="space-y-2">
-          <Label htmlFor={conditionId}>
+        <div className="space-y-1.5">
+          <Label
+            htmlFor={conditionId}
+            className="text-xs font-semibold tracking-[0.03em] text-muted-foreground"
+          >
             {t('listings:filters.conditionLabel')}
           </Label>
           <Select
@@ -218,132 +211,154 @@ export function ListingsFilterControls({
         </div>
       )}
 
-      {/* Region */}
-      <div className="space-y-2">
-        <Label htmlFor={regionId}>{t('listings:filters.regionLabel')}</Label>
-        <Select
-          id={regionId}
-          value={filters.region}
-          onChange={(event) =>
-            onUpdateFilters({
-              region: event.target.value as '' | BihRegion,
-              city: '',
-            })
-          }
-        >
-          <option value="">{t('listings:filters.allRegions')}</option>
-          {BIH_REGIONS.map((regionOption) => (
-            <option key={regionOption.key} value={regionOption.key}>
-              {t(`common:regions.${regionOption.key}`)}
+      {/* Location section */}
+      <div className="space-y-3 border-t border-border pt-3">
+        <div className="space-y-1.5">
+          <Label
+            htmlFor={regionId}
+            className="text-xs font-semibold tracking-[0.03em] text-muted-foreground"
+          >
+            {t('listings:filters.regionLabel')}
+          </Label>
+          <Select
+            id={regionId}
+            value={filters.region}
+            onChange={(event) =>
+              onUpdateFilters({
+                region: event.target.value as '' | BihRegion,
+                city: '',
+              })
+            }
+          >
+            <option value="">{t('listings:filters.allRegions')}</option>
+            {BIH_REGIONS.map((regionOption) => (
+              <option key={regionOption.key} value={regionOption.key}>
+                {t(`common:regions.${regionOption.key}`)}
+              </option>
+            ))}
+          </Select>
+        </div>
+
+        <div className="space-y-1.5">
+          <Label
+            htmlFor={cityId}
+            className="text-xs font-semibold tracking-[0.03em] text-muted-foreground"
+          >
+            {t('listings:filters.cityLabel')}
+          </Label>
+          <Select
+            id={cityId}
+            value={filters.city}
+            disabled={!filters.region}
+            onChange={(event) =>
+              onUpdateFilters({
+                city: event.target.value,
+              })
+            }
+          >
+            <option value="">
+              {filters.region
+                ? t('listings:filters.allCities')
+                : t('listings:filters.selectRegionFirst')}
             </option>
-          ))}
-        </Select>
+            {cities.map((cityName) => (
+              <option key={cityName} value={cityName}>
+                {cityName}
+              </option>
+            ))}
+          </Select>
+        </div>
+
+        {/* Online / Remote checkbox */}
+        <label
+          htmlFor={remoteId}
+          className={cn(
+            'flex min-h-10 cursor-pointer items-center gap-2.5 rounded-[4px] border px-3 py-2 text-sm transition-colors duration-150 ease-out',
+            filters.remote
+              ? 'border-primary bg-card text-foreground'
+              : 'border-border bg-card text-foreground hover:border-outline-hover',
+          )}
+        >
+          <input
+            id={remoteId}
+            type="checkbox"
+            checked={filters.remote}
+            onChange={(event) =>
+              onUpdateFilters({ remote: event.target.checked })
+            }
+            className="size-4 rounded-[2px] border-border accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          />
+          <Globe className="size-4 shrink-0 text-primary" aria-hidden="true" />
+          <span className="text-xs font-medium leading-snug">
+            {t('listings:filters.remoteOnly')}
+          </span>
+        </label>
       </div>
 
-      {/* City */}
-      <div className="space-y-2">
-        <Label htmlFor={cityId}>{t('listings:filters.cityLabel')}</Label>
-        <Select
-          id={cityId}
-          value={filters.city}
-          disabled={!filters.region}
-          onChange={(event) =>
-            onUpdateFilters({
-              city: event.target.value,
-            })
-          }
-        >
-          <option value="">
-            {filters.region
-              ? t('listings:filters.allCities')
-              : t('listings:filters.selectRegionFirst')}
-          </option>
-          {cities.map((cityName) => (
-            <option key={cityName} value={cityName}>
-              {cityName}
+      {/* Account Type & Availability */}
+      <div className="space-y-3 border-t border-border pt-3">
+        <div className="space-y-1.5">
+          <Label
+            htmlFor={accountId}
+            className="text-xs font-semibold tracking-[0.03em] text-muted-foreground"
+          >
+            {t('listings:filters.accountLabel')}
+          </Label>
+          <Select
+            id={accountId}
+            value={filters.account}
+            onChange={(event) =>
+              onUpdateFilters({
+                account: event.target.value as FeedAccountFilter,
+              })
+            }
+          >
+            <option value="">{t('listings:filters.allAccounts')}</option>
+            <option value="individual">
+              {t('common:listings.accountTypes.individual')}
             </option>
-          ))}
-        </Select>
+            <option value="organization">
+              {t('common:listings.accountTypes.organization')}
+            </option>
+          </Select>
+        </div>
+
+        <div className="space-y-1.5">
+          <Label
+            htmlFor={statusId}
+            className="text-xs font-semibold tracking-[0.03em] text-muted-foreground"
+          >
+            {t('listings:filters.statusLabel')}
+          </Label>
+          <Select
+            id={statusId}
+            value={filters.status}
+            onChange={(event) =>
+              onUpdateFilters({
+                status: event.target.value as FeedStatusFilter,
+              })
+            }
+          >
+            <option value="">{t('listings:filters.statusAllOpen')}</option>
+            <option value="active">{t('common:listings.statuses.active')}</option>
+            <option value="reserved">
+              {t('common:listings.statuses.reserved')}
+            </option>
+          </Select>
+        </div>
       </div>
 
-      {/* Online / Remote toggle */}
-      <label
-        htmlFor={remoteId}
-        className={cn(
-          'flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border px-3 py-2.5 text-sm transition-colors sm:min-h-10',
-          filters.remote
-            ? 'border-primary/50 bg-accent/60 text-accent-foreground'
-            : 'border-input bg-background text-foreground hover:bg-accent/40',
-        )}
-      >
-        <input
-          id={remoteId}
-          type="checkbox"
-          checked={filters.remote}
-          onChange={(event) =>
-            onUpdateFilters({ remote: event.target.checked })
-          }
-          className="size-4 rounded border-input accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        />
-        <Globe className="size-4 shrink-0 text-primary" aria-hidden="true" />
-        <span className="font-medium leading-snug">
-          {t('listings:filters.remoteOnly')}
-        </span>
-      </label>
-
-      {/* Account Type */}
-      <div className="space-y-2">
-        <Label htmlFor={accountId}>{t('listings:filters.accountLabel')}</Label>
-        <Select
-          id={accountId}
-          value={filters.account}
-          onChange={(event) =>
-            onUpdateFilters({
-              account: event.target.value as FeedAccountFilter,
-            })
-          }
-        >
-          <option value="">{t('listings:filters.allAccounts')}</option>
-          <option value="individual">
-            {t('common:listings.accountTypes.individual')}
-          </option>
-          <option value="organization">
-            {t('common:listings.accountTypes.organization')}
-          </option>
-        </Select>
-      </div>
-
-      {/* Status */}
-      <div className="space-y-2">
-        <Label htmlFor={statusId}>{t('listings:filters.statusLabel')}</Label>
-        <Select
-          id={statusId}
-          value={filters.status}
-          onChange={(event) =>
-            onUpdateFilters({
-              status: event.target.value as FeedStatusFilter,
-            })
-          }
-        >
-          <option value="">{t('listings:filters.statusAllOpen')}</option>
-          <option value="active">{t('common:listings.statuses.active')}</option>
-          <option value="reserved">
-            {t('common:listings.statuses.reserved')}
-          </option>
-        </Select>
-      </div>
-
-      {/* Clear all button (sidebar mode) */}
+      {/* Clear all link (optional) */}
       {showClearButton && hasActiveFilters && (
-        <Button
-          type="button"
-          variant="outline"
-          onClick={onClearAll}
-          className="w-full"
-        >
-          <RotateCcw aria-hidden="true" />
-          <span>{t('listings:filters.clearAll')}</span>
-        </Button>
+        <div className="border-t border-border pt-3">
+          <button
+            type="button"
+            onClick={onClearAll}
+            className="cursor-pointer text-xs font-semibold text-foreground underline decoration-primary underline-offset-4 transition-colors duration-150 ease-out hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {t('listings:filters.clearAll')}
+          </button>
+        </div>
       )}
     </div>
   );

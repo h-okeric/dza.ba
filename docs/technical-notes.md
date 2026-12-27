@@ -318,4 +318,21 @@
 
 ---
 
+## Task 15b — Warm Editorial Neighborhood Board UI Redesign & Brand Copy Cleanup
+- **Functionalities & Visual System Delivered:**
+  - **Design System Overhaul (`src/index.css`, `index.html`, `src/lib/badge-styles.ts`):** Replaced the default Tailwind emerald/Inter look with a custom **Warm Editorial Neighborhood Board** visual language prototyped in Google Labs Stitch: **Limestone, Burnt Copper, River Slate-Teal & Harvest Ochre** semantic Light/Dark tokens (all WCAG AA verified, including Dark Mode `--destructive: #F26B6F` on `#1A1714` at 6.04:1), **Newsreader** editorial serif headings + **Public Sans** UI typography (both with full Bosnian Latin Extended `č, ć, đ, š, ž`), flat paper `1px` hairline borders, archival `4px`/`6px` corners, and `dza.ba` ink-stamp wordmark.
+  - **Use-First Home Page & Mission Dialog (`HomePage.tsx`, `MissionDialog.tsx`):** Rebuilt the landing page into an immediately actionable community board featuring a compact hero + underlined *"Read our full mission →"* accessible modal (`MissionDialog`, also linked in `AppFooter`), a Warm Stone quick-search/region/Offer-Need bar navigating directly to URL-filtered `/browse`, scrollable category chips, and a live 6-card **"Latest on the Board"** feed powered by `fetchListingsFeed`.
+  - **Signature Feed & Detail Craft (`BrowsePage.tsx`, `ListingCard.tsx`, `ListingDetailPage.tsx`, `ListingPhotoGallery.tsx`):** Unified `ListingCard` (`4:3` photo or Warm Stone category placeholder, square `SaveListingButton`, serif title, hairline metadata footer), Warm Stone sticky filter sidebar, editorial pagination, crisp-bordered gallery/lightbox, and sticky Poster + Warm Stone *"Connect with Poster"* sidebar.
+  - **Brand Copy Alignment:** Removed all `džaba` pun text across `index.html` and `src/locales/{en,bs}/*.json` (0 occurrences), preserving `dza.ba` strictly as the brand name with 100% EN/BS key parity.
+- **Technologies & Engineering Methods:**
+  - **Semantic CSS Token Propagation (Tailwind v4 `@theme inline`):** Updating `:root` and `.dark` CSS custom properties in `src/index.css` re-themed all 14 routes coherently without duplicating color classes or breaking Supabase/i18n logic.
+  - **Controlled Design-to-Code Translation:** Used Google Stitch solely for art direction and token exploration rather than pasting raw AI HTML, preserving strict TypeScript types, `react-i18next` keys, RLS-aware interactions, focus-trapped modals, and `>= 44px` mobile touch targets.
+- **Likely Defense Q&A:**
+  - *Q: How did you redesign the entire 14-page application without breaking authentication, filters, or translations?*
+    - **A:** Because our UI primitives and pages consume semantic CSS tokens (`bg-background`, `bg-card`, `text-primary`, `bg-offer-bg`, etc.) defined in `src/index.css`, updating the central token layer and typography immediately re-skinned the whole app. We then selectively upgraded the layout and surface craft of the App Shell, Home, Browse, and Listing Detail views while keeping all existing hooks (`useListingsFeed`, `useAuth`, `useSavedListings`) and `react-i18next` keys untouched.
+  - *Q: How did you ensure the new editorial typography and color palette remained accessible in both English and Bosnian, Light and Dark mode?*
+    - **A:** We selected `Newsreader` and `Public Sans` specifically for full Latin Extended support (`č, ć, đ, š, ž`), verified WCAG AA (`>= 4.5:1`) contrast ratios across all Light and Dark token pairs (including catching and fixing Dark Mode `--destructive` contrast during QA), and enforced `>= 44px` (`min-h-11` / `size-11`) mobile touch targets.
+
+---
+
 *(Tasks 16–18 will be appended here automatically as each milestone is completed.)*

@@ -29,7 +29,10 @@
   },
   "footer": {
     "mission": "Community-driven free exchange of goods and services across Bosnia and Herzegovina. Built on dignity, trust, and solidarity.",
-    "freeEthos": "Always 100% free (džaba) — no selling, no fees.",
+    "freeEthos": "Always 100% free — no selling, no fees.",
+    "countryLabel": "Bosnia & Herzegovina",
+    "fullMission": "Full Mission",
+    "languageLabel": "Language:",
     "exploreHeading": "Explore",
     "accountHeading": "Account",
     "copyright": "© {{year}} dza.ba — Built for communities across Bosnia & Herzegovina."
@@ -95,10 +98,37 @@
     "accountDeletedTitle": "Your account has been permanently deleted",
     "accountDeletedDescription": "Your profile, listings, messages, and uploaded photos have been removed. Thank you for being part of the dza.ba community.",
     "dismissNotice": "Dismiss notice",
-    "title": "Share goods and services freely across Bosnia & Herzegovina",
-    "subtitle": "dza.ba connects individuals, neighbors, and local organizations to give and receive goods or services at zero cost — built on dignity, trust, and mutual solidarity.",
-    "browseCta": "Browse Listings",
-    "postCta": "Post a Need or Offer",
+    "title": "Give what you can. Ask for what you need. Always free.",
+    "subtitle": "A neighborhood bulletin board across Bosnia and Herzegovina for passing along furniture, winter clothing, school supplies, and neighborly help without money.",
+    "readFullMission": "Read our full mission",
+    "browseCta": "Browse All",
+    "postCta": "Post a Listing",
+    "searchBar": {
+      "label": "Search and quick filters",
+      "placeholder": "Search furniture, coats, tutoring, Sarajevo...",
+      "regionLabel": "Bosnia and Herzegovina region",
+      "allRegions": "All Bosnia & Herzegovina",
+      "typeLabel": "Listing type filter",
+      "allTypes": "All",
+      "offerType": "Offer",
+      "needType": "Need",
+      "submit": "Search"
+    },
+    "categories": {
+      "label": "Categories",
+      "all": "All Categories"
+    },
+    "latest": {
+      "heading": "Latest on the Board",
+      "viewAll": "View all listings",
+      "showingCount_zero": "No active notices yet",
+      "showingCount_one": "Showing {{count}} active notice",
+      "showingCount_other": "Showing {{count}} active notices",
+      "emptyTitle": "The board is ready for its first notice",
+      "emptyDescription": "Be the first neighbor or local organization to share an item, offer a helping hand, or ask for what you need — always 100% free.",
+      "notConfiguredTitle": "Preview mode",
+      "notConfiguredDescription": "Live community notices will appear here once Supabase is connected."
+    },
     "previewHeading": "Clear Offers & Needs at a glance",
     "previewDescription": "Every listing pairs semantic color, an icon, and bilingual text so Offers and Needs are immediately recognizable on any screen.",
     "samples": {
@@ -158,7 +188,7 @@
     }
   },
   "browse": {
-    "title": "Browse community listings",
+    "title": "Community Board",
     "description": "Search and filter Offers and Needs across all regions of Bosnia and Herzegovina."
   },
   "comingSoon": {
@@ -185,7 +215,7 @@
     "backHome": "Return to Home"
   },
   "safety": {
-    "triggerLabel": "Safety tips",
+    "triggerLabel": "Community Safety Tips",
     "dialogTitle": "Community safety tips",
     "dialogSubtitle": "dza.ba is built on trust, dignity, and solidarity. Keep these simple tips in mind when sharing or receiving.",
     "closeLabel": "Close safety tips",
@@ -210,6 +240,30 @@
       "reportSuspicious": {
         "title": "Report Suspicious Activity",
         "description": "If a listing seems unsafe, misleading, or asks for money, use the Report listing button so we can keep the community safe."
+      }
+    }
+  },
+  "mission": {
+    "dialogTitle": "Our Mission",
+    "dialogSubtitle": "dza.ba is a free neighborhood bulletin board for Bosnia and Herzegovina — built on dignity, trust, and practical solidarity.",
+    "closeLabel": "Close mission dialog",
+    "gotIt": "Close",
+    "pillars": {
+      "alwaysFree": {
+        "title": "Always 100% Free",
+        "description": "No prices, no hidden fees, no ads, and no resale. Every good and service shared on dza.ba is given and received completely free."
+      },
+      "everyoneWelcome": {
+        "title": "Individuals & Local Organizations",
+        "description": "Neighbors, students, volunteers, charities, and community initiatives all share one respectful board — everyone can both give and ask."
+      },
+      "acrossBih": {
+        "title": "Built for All of Bosnia & Herzegovina",
+        "description": "Filter by all 12 regions and municipalities across the country, or offer and request remote support available online from anywhere."
+      },
+      "privacyFirst": {
+        "title": "Privacy & Safe Coordination",
+        "description": "Coordinate safely through in-app messages. Direct contact details stay hidden from guests and are only visible to signed-in community members."
       }
     }
   }

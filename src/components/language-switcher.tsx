@@ -16,9 +16,9 @@ export function LanguageSwitcher() {
     <div
       role="group"
       aria-label={t('nav.languageLabel')}
-      className="inline-flex items-center rounded-lg border border-border bg-secondary/60 p-0.5"
+      className="inline-flex items-center overflow-hidden rounded-[4px] border border-border bg-card"
     >
-      {SUPPORTED_LANGUAGES.map((lang) => {
+      {SUPPORTED_LANGUAGES.map((lang, index) => {
         const isActive = currentLang === lang;
         return (
           <button
@@ -28,10 +28,11 @@ export function LanguageSwitcher() {
             aria-pressed={isActive}
             aria-label={t(`language.${lang}Full`)}
             className={cn(
-              'min-h-11 min-w-11 sm:min-h-9 sm:min-w-10 rounded-md px-2.5 text-xs font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer',
+              'min-h-11 min-w-11 px-2.5 text-xs font-semibold tracking-[0.03em] transition-colors duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset cursor-pointer sm:min-h-9 sm:min-w-9',
+              index > 0 && 'border-l border-border',
               isActive
-                ? 'bg-background text-foreground shadow-xs'
-                : 'text-muted-foreground hover:text-foreground',
+                ? 'bg-foreground text-background'
+                : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
             )}
           >
             {t(`language.${lang}`)}

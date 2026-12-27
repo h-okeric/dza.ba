@@ -2,20 +2,14 @@ import { useCallback, useId, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Gift,
-  Globe,
   HandHeart,
   Info,
-  Package,
-  PlusCircle,
   RefreshCw,
   RotateCcw,
   Search,
   SlidersHorizontal,
   Sparkles,
-  Wrench,
   X,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -38,10 +32,32 @@ interface BrowseLocationState {
 interface ActiveFilterPill {
   key: string;
   label: string;
+  tone?: 'offer' | 'need' | 'default';
   onRemove: () => void;
 }
 
 const SKELETON_COUNT = 6;
+
+function buildPaginationPages(current: number, total: number): Array<number | 'ellipsis'> {
+  if (total <= 5) {
+    return Array.from({ length: total }, (_, i) => i + 1);
+  }
+  const pages: Array<number | 'ellipsis'> = [1];
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+
+  if (start > 2) {
+    pages.push('ellipsis');
+  }
+  for (let p = start; p <= end; p += 1) {
+    pages.push(p);
+  }
+  if (end < total - 1) {
+    pages.push('ellipsis');
+  }
+  pages.push(total);
+  return pages;
+}
 
 export function BrowsePage() {
   const { t } = useTranslation(['listings', 'common', 'auth']);
@@ -67,7 +83,8 @@ export function BrowsePage() {
   } = useListingsFeed();
 
   const [isFilterSheetOpen, setIsFilterSheetOpen] = useState(false);
-  const searchInputId = useId();
+  const mobileSearchInputId = useId();
+  const sidebarSearchInputId = useId();
   const feedTopRef = useRef<HTMLDivElement | null>(null);
 
   const handleCloseFilterSheet = useCallback(() => {
@@ -97,6 +114,7 @@ export function BrowsePage() {
       pills.push({
         key: 'type',
         label: t(`common:listings.types.${filters.type}`),
+        tone: filters.type === 'offer' ? 'offer' : 'need',
         onRemove: () => updateFilters({ type: '' }),
       });
     }
@@ -168,10 +186,15 @@ export function BrowsePage() {
     return pills;
   }, [filters, t, updateFilters]);
 
+  const paginationPages = useMemo(
+    () => buildPaginationPages(filters.page, totalPages),
+    [filters.page, totalPages],
+  );
+
   return (
     <div
       ref={feedTopRef}
-      className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-10"
+      className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8"
     >
       {/* Preserved onboarding success alert */}
       {state?.onboardingSaved && (
@@ -202,230 +225,190 @@ export function BrowsePage() {
         </Alert>
       )}
 
-      {/* Page Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-1.5">
-          <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            {t('common:browse.title')}
-          </h1>
-          <p className="text-sm text-muted-foreground sm:text-base">
-            {t('common:browse.description')}
-          </p>
+      {/* Top Editorial Board Header + Active Filter Chips */}
+      <section
+        aria-labelledby="board-title"
+        className="flex flex-col gap-3 border-b border-border pb-5"
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <div className="flex flex-wrap items-baseline gap-3">
+            <h1
+              id="board-title"
+              className="font-heading text-2xl font-semibold tracking-[-0.015em] text-foreground sm:text-[28px]"
+            >
+              {t('common:browse.title')}
+            </h1>
+            <p
+              aria-live="polite"
+              aria-atomic="true"
+              className="text-sm tabular-nums text-muted-foreground"
+            >
+              {isLoading
+                ? t('listings:browse.loadingCount')
+                : t('listings:browse.resultsCount', { count: totalCount })}
+            </p>
+          </div>
+
+          {hasAnyActiveCriteria && (
+            <button
+              type="button"
+              onClick={clearAllFilters}
+              className="cursor-pointer text-xs font-semibold text-foreground underline decoration-primary underline-offset-4 transition-colors duration-150 ease-out hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+            >
+              {t('listings:filters.clearAll')}
+            </button>
+          )}
         </div>
 
-        <Button asChild className="hidden sm:inline-flex shrink-0">
-          <Link to="/post">
-            <PlusCircle aria-hidden="true" />
-            <span>{t('common:nav.postListing')}</span>
-          </Link>
+        {/* Active Filter Chips */}
+        {activeFilterPills.length > 0 && (
+          <div
+            className="flex flex-wrap items-center gap-2"
+            aria-label={t('listings:browse.quickFiltersLabel')}
+          >
+            <span className="text-xs font-semibold tracking-[0.03em] text-muted-foreground">
+              {t('listings:browse.activeLabel')}
+            </span>
+            {activeFilterPills.map((pill) => (
+              <button
+                key={pill.key}
+                type="button"
+                onClick={pill.onRemove}
+                aria-label={t('listings:browse.removeFilter', {
+                  label: pill.label,
+                })}
+                className={cn(
+                  'inline-flex min-h-11 items-center gap-1.5 rounded-[4px] border px-2.5 py-1 text-xs font-semibold transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-8 cursor-pointer',
+                  pill.tone === 'offer'
+                    ? 'border-offer-border bg-offer-bg text-offer-foreground hover:opacity-90'
+                    : pill.tone === 'need'
+                      ? 'border-need-border bg-need-bg text-need-foreground hover:opacity-90'
+                      : 'border-border bg-secondary text-foreground hover:border-outline-hover',
+                )}
+              >
+                <span className="max-w-[200px] truncate">{pill.label}</span>
+                <X className="size-3.5 shrink-0" aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Mobile / Tablet Search + Filters Drawer Bar (< 1024px) */}
+      <div className="flex items-center gap-2.5 rounded-[6px] border border-border bg-secondary p-3 lg:hidden">
+        <div className="relative min-w-0 flex-1">
+          <label htmlFor={mobileSearchInputId} className="sr-only">
+            {t('listings:browse.searchLabel')}
+          </label>
+          <Search
+            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+            aria-hidden="true"
+          />
+          <Input
+            id={mobileSearchInputId}
+            type="search"
+            value={searchInput}
+            onChange={(event) => setSearchInput(event.target.value)}
+            placeholder={t('listings:browse.searchPlaceholder')}
+            className="min-h-11 pr-10 pl-9"
+            autoComplete="off"
+          />
+          {searchInput && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchInput('');
+                if (filters.q) {
+                  updateFilters({ q: '' });
+                }
+              }}
+              aria-label={t('listings:browse.clearSearch')}
+              className="absolute top-1/2 right-1 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-[4px] text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+            >
+              <X className="size-4" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => setIsFilterSheetOpen(true)}
+          className="min-h-11 shrink-0"
+          aria-haspopup="dialog"
+          aria-expanded={isFilterSheetOpen}
+        >
+          <SlidersHorizontal aria-hidden="true" />
+          <span>{t('listings:filters.buttonLabel')}</span>
+          {activeFilterCount > 0 && (
+            <span className="inline-flex min-w-5 items-center justify-center rounded-[4px] bg-primary px-1.5 py-0.5 text-xs font-semibold tabular-nums text-primary-foreground">
+              {activeFilterCount}
+            </span>
+          )}
         </Button>
       </div>
 
-      {/* Top Search & Quick-Filter Bar (All Viewports) */}
-      <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-3.5 shadow-xs sm:p-4">
-        <div className="flex items-center gap-2.5">
-          <div className="relative min-w-0 flex-1">
-            <label htmlFor={searchInputId} className="sr-only">
-              {t('listings:browse.searchLabel')}
-            </label>
-            <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
-              aria-hidden="true"
-            />
-            <Input
-              id={searchInputId}
-              type="search"
-              value={searchInput}
-              onChange={(event) => setSearchInput(event.target.value)}
-              placeholder={t('listings:browse.searchPlaceholder')}
-              className="min-h-11 pr-12 pl-10 sm:pr-10"
-              autoComplete="off"
-            />
-            {searchInput && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchInput('');
-                  if (filters.q) {
-                    updateFilters({ q: '' });
-                  }
-                }}
-                aria-label={t('listings:browse.clearSearch')}
-                className="absolute top-1/2 right-0.5 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:right-1.5 sm:size-8 cursor-pointer"
-              >
-                <X className="size-4" aria-hidden="true" />
-              </button>
-            )}
-          </div>
-
-          {/* Mobile / Tablet Filters Drawer Trigger (< 1024px) */}
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => setIsFilterSheetOpen(true)}
-            className="min-h-11 shrink-0 lg:hidden"
-            aria-haspopup="dialog"
-            aria-expanded={isFilterSheetOpen}
-          >
-            <SlidersHorizontal aria-hidden="true" />
-            <span>{t('listings:filters.buttonLabel')}</span>
-            {activeFilterCount > 0 && (
-              <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 py-0.5 text-xs font-semibold text-primary-foreground">
-                {activeFilterCount}
-              </span>
-            )}
-          </Button>
-        </div>
-
-        {/* Horizontal scrollable quick-filter chips */}
-        <div
-          className="-mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-0.5"
-          role="group"
-          aria-label={t('listings:browse.quickFiltersLabel')}
-        >
-          {/* All / Offers / Needs */}
-          <button
-            type="button"
-            aria-pressed={filters.type === ''}
-            onClick={() => updateFilters({ type: '' })}
-            className={cn(
-              'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium whitespace-nowrap transition-colors sm:min-h-9 cursor-pointer',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-              filters.type === ''
-                ? 'border-primary bg-primary text-primary-foreground'
-                : 'border-border bg-background text-foreground hover:bg-accent hover:text-accent-foreground',
-            )}
-          >
-            <span>{t('listings:filters.all')}</span>
-          </button>
-
-          <button
-            type="button"
-            aria-pressed={filters.type === 'offer'}
-            onClick={() =>
-              updateFilters({ type: filters.type === 'offer' ? '' : 'offer' })
-            }
-            className={cn(
-              'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium whitespace-nowrap transition-colors sm:min-h-9 cursor-pointer',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-              filters.type === 'offer'
-                ? 'border-offer-border bg-offer-bg text-offer-foreground'
-                : 'border-border bg-background text-foreground hover:bg-accent hover:text-accent-foreground',
-            )}
-          >
-            <Gift className="size-3.5 shrink-0" aria-hidden="true" />
-            <span>{t('listings:filters.offers')}</span>
-          </button>
-
-          <button
-            type="button"
-            aria-pressed={filters.type === 'need'}
-            onClick={() =>
-              updateFilters({ type: filters.type === 'need' ? '' : 'need' })
-            }
-            className={cn(
-              'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium whitespace-nowrap transition-colors sm:min-h-9 cursor-pointer',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-              filters.type === 'need'
-                ? 'border-need-border bg-need-bg text-need-foreground'
-                : 'border-border bg-background text-foreground hover:bg-accent hover:text-accent-foreground',
-            )}
-          >
-            <HandHeart className="size-3.5 shrink-0" aria-hidden="true" />
-            <span>{t('listings:filters.needs')}</span>
-          </button>
-
-          <span
-            className="mx-0.5 h-5 w-px shrink-0 bg-border"
-            aria-hidden="true"
-          />
-
-          {/* Goods / Services */}
-          <button
-            type="button"
-            aria-pressed={filters.kind === 'goods'}
-            onClick={() =>
-              updateFilters({ kind: filters.kind === 'goods' ? '' : 'goods' })
-            }
-            className={cn(
-              'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium whitespace-nowrap transition-colors sm:min-h-9 cursor-pointer',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-              filters.kind === 'goods'
-                ? 'border-primary bg-primary text-primary-foreground'
-                : 'border-border bg-background text-foreground hover:bg-accent hover:text-accent-foreground',
-            )}
-          >
-            <Package className="size-3.5 shrink-0" aria-hidden="true" />
-            <span>{t('common:listings.kinds.goods')}</span>
-          </button>
-
-          <button
-            type="button"
-            aria-pressed={filters.kind === 'service'}
-            onClick={() =>
-              updateFilters({
-                kind: filters.kind === 'service' ? '' : 'service',
-              })
-            }
-            className={cn(
-              'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium whitespace-nowrap transition-colors sm:min-h-9 cursor-pointer',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-              filters.kind === 'service'
-                ? 'border-primary bg-primary text-primary-foreground'
-                : 'border-border bg-background text-foreground hover:bg-accent hover:text-accent-foreground',
-            )}
-          >
-            <Wrench className="size-3.5 shrink-0" aria-hidden="true" />
-            <span>{t('listings:filters.services')}</span>
-          </button>
-
-          <span
-            className="mx-0.5 h-5 w-px shrink-0 bg-border"
-            aria-hidden="true"
-          />
-
-          {/* Online / Remote */}
-          <button
-            type="button"
-            aria-pressed={filters.remote}
-            onClick={() => updateFilters({ remote: !filters.remote })}
-            className={cn(
-              'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium whitespace-nowrap transition-colors sm:min-h-9 cursor-pointer',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-              filters.remote
-                ? 'border-primary bg-accent text-accent-foreground'
-                : 'border-border bg-background text-foreground hover:bg-accent hover:text-accent-foreground',
-            )}
-          >
-            <Globe className="size-3.5 shrink-0" aria-hidden="true" />
-            <span>{t('common:listings.onlineRemote')}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Main Responsive Layout: Sticky Sidebar (>= 1024px) + Feed */}
+      {/* Main Responsive Workspace: Sticky 272px Warm Stone Sidebar (>= 1024px) + 3-Column Feed */}
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
         {/* Desktop Persistent Sticky Filter Sidebar */}
         <aside
           aria-label={t('listings:filters.sidebarLabel')}
-          className="hidden lg:sticky lg:top-20 lg:block lg:w-72 lg:shrink-0"
+          className="hidden lg:sticky lg:top-24 lg:block lg:w-[272px] lg:shrink-0"
         >
-          <div className="rounded-xl border border-border bg-card p-5 shadow-xs">
-            <div className="mb-4 flex items-center justify-between gap-2 border-b border-border pb-3">
-              <div className="flex items-center gap-2">
-                <SlidersHorizontal
-                  className="size-4 text-primary"
+          <div className="flex flex-col gap-4 rounded-[6px] border border-border bg-secondary p-5">
+            <div className="flex items-center justify-between gap-2 border-b border-border pb-3">
+              <h2 className="font-sans text-base font-semibold text-foreground">
+                {t('listings:filters.sidebarTitle')}
+              </h2>
+              {hasAnyActiveCriteria && (
+                <button
+                  type="button"
+                  onClick={clearAllFilters}
+                  className="cursor-pointer text-xs font-semibold text-foreground underline decoration-primary underline-offset-4 transition-colors duration-150 ease-out hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {t('listings:filters.clearAll')}
+                </button>
+              )}
+            </div>
+
+            {/* Sidebar Keyword Search */}
+            <div className="space-y-1.5">
+              <label
+                htmlFor={sidebarSearchInputId}
+                className="text-xs font-semibold tracking-[0.03em] text-muted-foreground"
+              >
+                {t('listings:browse.searchLabel')}
+              </label>
+              <div className="relative flex items-center">
+                <Search
+                  className="pointer-events-none absolute left-3 size-4 text-muted-foreground"
                   aria-hidden="true"
                 />
-                <h2 className="text-base font-semibold tracking-tight text-foreground">
-                  {t('listings:filters.sidebarTitle')}
-                </h2>
+                <Input
+                  id={sidebarSearchInputId}
+                  type="search"
+                  value={searchInput}
+                  onChange={(event) => setSearchInput(event.target.value)}
+                  placeholder={t('listings:browse.searchPlaceholder')}
+                  className="pr-8 pl-9"
+                  autoComplete="off"
+                />
+                {searchInput && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchInput('');
+                      if (filters.q) {
+                        updateFilters({ q: '' });
+                      }
+                    }}
+                    aria-label={t('listings:browse.clearSearch')}
+                    className="absolute right-1.5 inline-flex size-7 items-center justify-center rounded-[4px] text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                  >
+                    <X className="size-3.5" aria-hidden="true" />
+                  </button>
+                )}
               </div>
-              {activeFilterCount > 0 && (
-                <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-primary/15 px-2 py-0.5 text-xs font-semibold text-primary">
-                  {activeFilterCount}
-                </span>
-              )}
             </div>
 
             <ListingsFilterControls
@@ -434,63 +417,19 @@ export function BrowsePage() {
               onClearAll={clearAllFilters}
               hasActiveFilters={hasAnyActiveCriteria}
               idPrefix="sidebar"
-              showClearButton
+              showClearButton={false}
             />
           </div>
         </aside>
 
         {/* Feed Content Area */}
-        <section aria-labelledby="browse-results-heading" className="min-w-0 flex-1 space-y-5">
+        <section
+          aria-labelledby="browse-results-heading"
+          className="min-w-0 flex-1 space-y-6"
+        >
           <h2 id="browse-results-heading" className="sr-only">
             {t('listings:browse.resultsHeading')}
           </h2>
-
-          {/* Result Count (aria-live) & Active Filter Pills */}
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p
-                aria-live="polite"
-                aria-atomic="true"
-                className="text-sm font-medium text-muted-foreground"
-              >
-                {isLoading
-                  ? t('listings:browse.loadingCount')
-                  : t('listings:browse.resultsCount', { count: totalCount })}
-              </p>
-
-              {hasAnyActiveCriteria && (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  onClick={clearAllFilters}
-                  className="min-h-11 px-3 py-1 text-xs text-muted-foreground hover:text-foreground sm:min-h-8 sm:px-2"
-                >
-                  <RotateCcw className="size-3.5" aria-hidden="true" />
-                  <span>{t('listings:filters.clearAll')}</span>
-                </Button>
-              )}
-            </div>
-
-            {activeFilterPills.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2">
-                {activeFilterPills.map((pill) => (
-                  <button
-                    key={pill.key}
-                    type="button"
-                    onClick={pill.onRemove}
-                    aria-label={t('listings:browse.removeFilter', {
-                      label: pill.label,
-                    })}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-secondary/70 px-3.5 py-1 text-xs font-medium text-secondary-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-8 sm:px-3 cursor-pointer"
-                  >
-                    <span className="max-w-[200px] truncate">{pill.label}</span>
-                    <X className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
 
           {/* Error State */}
           {error && (
@@ -520,7 +459,7 @@ export function BrowsePage() {
           {/* Loading State: 6-Card Skeleton Grid */}
           {isLoading && (
             <div
-              className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3"
+              className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3"
               aria-busy="true"
               aria-label={t('listings:browse.loadingCount')}
             >
@@ -532,16 +471,16 @@ export function BrowsePage() {
 
           {/* Actionable Empty State */}
           {!isLoading && !error && items.length === 0 && (
-            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card px-6 py-12 text-center shadow-xs sm:py-16">
-              <span className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
+            <div className="flex flex-col items-center justify-center rounded-[6px] border border-dashed border-border bg-card px-6 py-12 text-center sm:py-16">
+              <span className="mb-4 flex size-12 items-center justify-center rounded-[4px] border border-border bg-secondary text-primary">
                 {hasAnyActiveCriteria ? (
-                  <Search className="size-7" aria-hidden="true" />
+                  <Search className="size-6" aria-hidden="true" />
                 ) : (
-                  <Sparkles className="size-7" aria-hidden="true" />
+                  <Sparkles className="size-6" aria-hidden="true" />
                 )}
               </span>
 
-              <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+              <h3 className="font-heading text-xl font-semibold tracking-tight text-foreground">
                 {hasAnyActiveCriteria
                   ? t('listings:browse.emptyFiltered.title')
                   : t('listings:browse.emptyInitial.title')}
@@ -602,13 +541,13 @@ export function BrowsePage() {
           {/* Listings Card Grid */}
           {!isLoading && !error && items.length > 0 && (
             <>
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
                 {items.map((listing) => (
                   <ListingCard key={listing.id} listing={listing} />
                 ))}
               </div>
 
-              {/* Pagination */}
+              {/* Editorial Pagination */}
               {totalPages > 1 && (
                 <nav
                   aria-label={t('listings:browse.pagination.navLabel')}
@@ -619,28 +558,50 @@ export function BrowsePage() {
                     variant="outline"
                     disabled={filters.page <= 1}
                     onClick={() => handlePageChange(filters.page - 1)}
-                    className="min-h-11 sm:min-h-10"
+                    className="min-h-11 sm:min-h-9"
                   >
-                    <ChevronLeft aria-hidden="true" />
+                    <span aria-hidden="true">←</span>
                     <span>{t('listings:browse.pagination.previous')}</span>
                   </Button>
 
-                  <span className="text-sm font-medium text-muted-foreground">
-                    {t('listings:browse.pagination.pageOf', {
-                      page: filters.page,
-                      total: totalPages,
-                    })}
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    {paginationPages.map((entry, index) =>
+                      entry === 'ellipsis' ? (
+                        <span
+                          key={`ellipsis-${index}`}
+                          className="px-2 text-sm text-muted-foreground"
+                          aria-hidden="true"
+                        >
+                          …
+                        </span>
+                      ) : (
+                        <button
+                          key={entry}
+                          type="button"
+                          onClick={() => handlePageChange(entry)}
+                          aria-current={filters.page === entry ? 'page' : undefined}
+                          className={cn(
+                            'inline-flex size-11 items-center justify-center rounded-[4px] border text-sm font-semibold tabular-nums transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:size-9',
+                            filters.page === entry
+                              ? 'border-foreground bg-foreground text-background'
+                              : 'border-border bg-card text-foreground hover:border-outline-hover hover:bg-secondary',
+                          )}
+                        >
+                          {entry}
+                        </button>
+                      ),
+                    )}
+                  </div>
 
                   <Button
                     type="button"
                     variant="outline"
                     disabled={filters.page >= totalPages}
                     onClick={() => handlePageChange(filters.page + 1)}
-                    className="min-h-11 sm:min-h-10"
+                    className="min-h-11 sm:min-h-9"
                   >
                     <span>{t('listings:browse.pagination.next')}</span>
-                    <ChevronRight aria-hidden="true" />
+                    <span aria-hidden="true">→</span>
                   </Button>
                 </nav>
               )}

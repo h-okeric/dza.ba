@@ -285,6 +285,24 @@
 
 ---
 
+### 2026-12-27 — Task 15b: Editorial UI Redesign & Brand Copy Cleanup
+- **Status:** Complete (`[x]` in `docs/roadmap.md`, ready to commit)
+- **Summary:** Prototyped a distinctive **Warm Editorial Neighborhood Board** visual identity in Google Labs Stitch (`ui_template/`, gitignored) and translated it cleanly into `dza.ba`'s React + Tailwind v4 + i18n + Supabase codebase without breaking any existing logic. Replaced the generic emerald/Inter aesthetic with the **Limestone, Copper, River Slate & Harvest Ochre** Light/Dark palette, **Newsreader** + **Public Sans** typography, flat paper `1px` hairline borders, `dza.ba` ink-stamp wordmark, accessible `MissionDialog`, use-first `HomePage` with live "Latest on the Board" listings, and redesigned `BrowsePage`, `ListingCard`, and `ListingDetailPage`. Removed all `džaba` pun copy from user-facing EN/BS text (keeping `dza.ba` strictly as the brand name). Passed `qa-reviewer` re-verification (`PASS` — 0 Critical, 0 High, 0 Medium, 0 blocking Low; `typecheck`, `lint`, `build`, WCAG AA Light/Dark contrast, `>= 44px` mobile targets, and 100% EN/BS parity all verified).
+- **Key Decisions:**
+  - **Stitch as Visual Direction, Not Code Drop-In:** Exported Stitch design tokens and reference screens (`Desktop 1440px` + `Mobile 390px`) and mapped them into semantic CSS variables in `src/index.css`, UI primitives, and signature pages so all 14 routes inherited the new design system while preserving Supabase Auth/RLS/Realtime, URL-synced filters, and accessibility.
+  - **Palette & Typography:** Adopted Warm Limestone (`#FAF7F2`) / Deep Charcoal (`#1A1714`) surfaces, Burnt Copper (`#B84A27` / `#E06B46`) primary CTAs & ink-stamp border, River Slate-Teal (`#1E5B63` / `#7AC4CD`) for Offers, Harvest Ochre (`#986315` / `#E8BA6B`) for Needs, and `Newsreader` (editorial serif with full Bosnian `č, ć, đ, š, ž` Latin Extended support) paired with `Public Sans`.
+  - **Brand Copy Cleanup:** Removed all `džaba` pun explanations from `index.html` and `src/locales/{en,bs}/*.json`, keeping `dza.ba` strictly as the brand name with dignified *"Always free"* / *"Uvijek besplatno"* copy.
+  - **Use-First Home Page + Full Mission Modal:** Kept the landing hero compact with an inline *"Read our full mission →"* trigger (`MissionDialog`, also reachable from `AppFooter`), placing quick search, BiH region filter, Offer/Need switch, category chips, and a live 6-card *"Latest on the Board"* feed immediately accessible.
+- **Key Files:**
+  - `index.html`, `src/index.css`, `src/lib/badge-styles.ts`, `.gitignore`
+  - `src/components/ui/{button,card,badge,input,select,textarea}.tsx`
+  - `src/components/safety/{MissionDialog,SafetyTipsDialog}.tsx`
+  - `src/components/layout/{AppHeader,MobileBottomNav,AppFooter}.tsx`, `src/components/{language-switcher,theme-toggle}.tsx`
+  - `src/pages/{HomePage,BrowsePage,ListingDetailPage}.tsx`
+  - `src/components/listings/{ListingCard,ListingCardSkeleton,ListingPhotoGallery,ListingsFilterControls,ListingsFilterSheet,SaveListingButton}.tsx`
+  - `src/locales/{en,bs}/{common,listings}.json`
+
+---
+
 ## Upcoming
-- **Next Discussion:** Complete UI Recoloring (user-requested before Task 16)
 - **Next Roadmap Task:** Task 16 — Live Chaos & Adversarial Testing (User-Conducted) (`docs/roadmap.md`)

@@ -79,6 +79,11 @@
   - **Scope:** Resolve all bugs, UX friction points, and approved enhancements discovered during Task 14 live functional testing (wider auth card, `email_address_invalid` mapping, live EN/BS warning re-translation, removing `"(optional)"` suffixes, `ProfileAvatar` fallback & chat refresh, high-contrast badges, WhatsApp/Viber icons + auto phone formatting, mandatory `New`/`Used` Goods condition, optional `quantity` + `"No fixed limit"`, and self-service Account Deletion), and re-verify builds and checks.
   - **Suggested commit:** `fix(qa): resolve live functional test findings and add account deletion`
 
+- [x] **Task 15b: Editorial UI Redesign & Brand Copy Cleanup**
+  - **Owners:** `frontend-dev`, `qa-reviewer`, `project-manager`
+  - **Scope:** Translate the Google Stitch **Warm Editorial Neighborhood Board** design system (Limestone, Burnt Copper, River Slate-Teal & Harvest Ochre Light/Dark tokens, `Newsreader` + `Public Sans` typography, flat paper `1px` borders, archival radii, `dza.ba` ink-stamp wordmark) into `src/index.css`, UI primitives, App Shell, `MissionDialog`, use-first `HomePage` (live "Latest on the Board" feed + quick search & category strip), `BrowsePage`/`ListingCard`, and `ListingDetailPage`; remove all `džaba` pun text from EN/BS locales and `index.html`; verify WCAG AA Light/Dark contrast and mobile/desktop parity.
+  - **Suggested commit:** `feat(ui): apply Warm Editorial Neighborhood Board redesign and clean brand copy`
+
 - [ ] **Task 16: Live Chaos & Adversarial Testing (User-Conducted)**
   - **Owners:** User (guided by `project-manager` & `qa-reviewer`)
   - **Scope:** Prepare an intentional disruption / chaos test playbook (RLS bypass attempts via DevTools/API, malformed URLs/IDs, double-submit/rapid-click races, oversized/corrupt image uploads, expired/fulfilled listing edge cases, multi-tab auth & chat sync, offline/network drops, XSS/injection strings). User conducts the chaos test and logs any breaks.
