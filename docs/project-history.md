@@ -239,4 +239,4 @@
 ---
 
 ## Upcoming
-- **Next Task:** Task 13 — Supabase & Cloudflare Workers Hosting Setup (`docs/roadmap.md`)
+- **Next Task:** Task 13 — Supabase & Vercel Hosting Setup (`docs/roadmap.md`)

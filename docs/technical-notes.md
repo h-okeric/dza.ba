@@ -12,10 +12,10 @@
 | :--- | :--- | :--- |
 | **Frontend** | React 19 + Vite + TypeScript (strict) | Fast HMR/builds, strong static type safety across UI and database types, industry-standard SPA architecture. |
 | **Styling & UI** | Tailwind CSS v4 + `shadcn/ui` | Utility-first responsive styling with accessible, owned-source Radix-based primitives (no bloated black-box UI library) and clean Light/Dark CSS custom properties. |
-| **Routing** | `react-router-dom` (v7) | Client-side SPA routing paired with Cloudflare Workers `single-page-application` fallback so deep links never 404. |
+| **Routing** | `react-router-dom` (v7) | Client-side SPA routing paired with Vercel `vercel.json` SPA rewrites so deep links never 404. |
 | **Internationalization** | `react-i18next` (`en` & `bs`) | Complete separation of UI copy from components; canonical keys in the DB translated client-side, supporting full Bosnian Latin diacritics (`č, ć, đ, š, ž`). |
 | **Backend / BaaS** | Supabase (EU Central – Frankfurt) | Managed PostgreSQL + Auth + Row Level Security (RLS) + Storage + Realtime WebSockets in one platform, hosted in the EU for low latency in BiH and GDPR alignment. |
-| **Hosting** | Cloudflare Workers (Static Assets) | Global edge delivery (fast in BiH), unlimited free static asset requests, built-in SPA fallback via `wrangler.jsonc`, and optional future edge Worker extensibility. |
+| **Hosting** | Vercel (Static SPA) | Zero-config Vite builds, instant GitHub auto-deploys + PR preview URLs, clean `*.vercel.app` URL, free SSL, and SPA rewrite + security header support via `vercel.json`. *(Switched from Cloudflare Workers in Task 13.)* |
 
 ---
 

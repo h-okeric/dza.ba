@@ -155,4 +155,4 @@ For `kind = 'goods'`, listings support an **optional** `condition` field:
 - **Mobile-First & Accessible:** Responsive layouts across phone, tablet, and desktop; semantic HTML, keyboard navigation, visible focus states, and proper ARIA labels.
 - **Security & Privacy:** RLS enabled on every table (`profiles`, `profile_contacts`, `listings`, `conversations`, `messages`, `listing_reports`, etc.); zero secrets in frontend code or Git.
 - **Performance:** Client-side WebP compression, paginated feeds, indexed queries (`status`, `type`, `kind`, `category`, `region`, `city`, `expires_at`).
-- **Hosting:** Static SPA hosted on Cloudflare Workers Static Assets (`wrangler.jsonc`) with Supabase hosted in **EU Central (Frankfurt)**.
+- **Hosting:** Static SPA hosted on Vercel (`vercel.json` SPA rewrites) with Supabase hosted in **EU Central (Frankfurt)**.

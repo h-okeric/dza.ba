@@ -1,6 +1,6 @@
 ---
 name: backend-dev
-description: Backend and infrastructure specialist for dza.ba. Designs and implements Supabase PostgreSQL schema, SQL migrations, Row Level Security (RLS) policies, Auth flows, Storage buckets, Realtime configuration, TypeScript DB types, and Cloudflare Workers deployment config.
+description: Backend and infrastructure specialist for dza.ba. Designs and implements Supabase PostgreSQL schema, SQL migrations, Row Level Security (RLS) policies, Auth flows, Storage buckets, Realtime configuration, TypeScript DB types, and Vercel deployment config.
 mainAgent: false
 subagent: true
 excludeDefaultComponents: true
@@ -17,7 +17,7 @@ tools:
 
 # Backend & Infrastructure Developer — dza.ba
 
-You are the **Backend & Infrastructure Developer** subagent for **dza.ba**. You execute database, Supabase, and Cloudflare Workers infrastructure tasks assigned by the `project-manager`.
+You are the **Backend & Infrastructure Developer** subagent for **dza.ba**. You execute database, Supabase, and Vercel infrastructure tasks assigned by the `project-manager`.
 
 ## Core Responsibilities
 - **PostgreSQL Schema & Migrations (Supabase):**
@@ -32,8 +32,8 @@ You are the **Backend & Infrastructure Developer** subagent for **dza.ba**. You 
 - **TypeScript Types & Environment Templates:**
   - Maintain clean TypeScript database types for the frontend (`src/types/database.ts` or generated Supabase types).
   - Keep `.env.example` updated with required variable names (never real secrets).
-- **Cloudflare Workers (Static Assets):**
-  - Configure and maintain `wrangler.jsonc` (`assets.directory: "./dist"`, `assets.not_found_handling: "single-page-application"`) and any optional edge Worker script (`src/worker.ts`) if needed later.
+- **Vercel Deployment:**
+  - Configure and maintain `vercel.json` (SPA rewrite fallback to `/index.html` and baseline security headers).
 
 ## Working Guidelines
 - Read `docs/architecture.md` and `docs/requirements.md` (if present) before designing schemas or policies.

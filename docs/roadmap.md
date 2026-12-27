@@ -64,10 +64,10 @@
   - **Scope:** Perform a comprehensive static & code audit across the entire codebase: EN/BS key & interpolation parity across all namespaces, Bosnian diacritics/grammar check, hardcoded string scan, WCAG accessibility & mobile/desktop responsiveness sweep, TypeScript strictness, and full SQL/RLS/Storage security review. Fix all discovered issues.
   - **Suggested commit:** `fix(qa): complete full code, accessibility, RLS, and EN/BS audit`
 
-- [ ] **Task 13: Supabase & Cloudflare Workers Hosting Setup**
+- [ ] **Task 13: Supabase & Vercel Hosting Setup**
   - **Owners:** `backend-dev`, `frontend-dev`, `project-manager`
-  - **Scope:** Provision the Supabase project in EU Central (Frankfurt), apply all SQL migrations in order, configure Auth redirect URLs & Storage buckets, connect environment variables, wire up Cloudflare Workers Static Assets deployment (`wrangler.jsonc`), and verify initial live build & SPA routing.
-  - **Suggested commit:** `chore(deploy): wire up Supabase Frankfurt and Cloudflare Workers hosting`
+  - **Scope:** Provision the Supabase project in EU Central (Frankfurt), apply all SQL migrations in order, configure Auth redirect URLs & Storage buckets, connect environment variables, configure Vercel SPA deployment (`vercel.json`) and remove legacy Cloudflare Wrangler config, and verify initial live build & SPA routing.
+  - **Suggested commit:** `chore(deploy): wire up Supabase Frankfurt and Vercel hosting`
 
 - [ ] **Task 14: Step-by-Step Live Functional Testing (User-Conducted)**
   - **Owners:** User (guided by `project-manager` & `qa-reviewer`)
@@ -91,5 +91,5 @@
 
 - [ ] **Task 18: Final Production Deployment & Documentation Polish**
   - **Owners:** `backend-dev`, `frontend-dev`, `qa-reviewer`, `project-manager`
-  - **Scope:** Deploy the finalized application to Cloudflare Workers production, perform a quick post-deploy smoke test, polish `README.md` with complete setup/architecture/deployment instructions, and finalize `docs/technical-notes.md` for project presentation/defense.
+  - **Scope:** Deploy the finalized application to Vercel production, perform a quick post-deploy smoke test, polish `README.md` with complete setup/architecture/deployment instructions, and finalize `docs/technical-notes.md` for project presentation/defense.
   - **Suggested commit:** `chore(deploy): finalize production deployment and project documentation`

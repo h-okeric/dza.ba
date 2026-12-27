@@ -18,7 +18,7 @@ trigger: always_on
 - **Styling & UI:** Tailwind CSS + `shadcn/ui` (accessible, mobile-first).
 - **Internationalization (i18n):** `react-i18next` with complete `en` and `bs` locales.
 - **Backend / BaaS:** Supabase (PostgreSQL, Auth, Row Level Security, Storage, Realtime) hosted in **EU Central (Frankfurt)**.
-- **Hosting:** Cloudflare Workers (Static Assets via `wrangler.jsonc` with `single-page-application` fallback).
+- **Hosting:** Vercel (`vercel.json` with SPA rewrite fallback and baseline security headers).
 - **Media:** Client-side image compression (WebP/resized) before uploading to Supabase Storage.
 
 ## 3. Universal Engineering Standards
@@ -35,7 +35,7 @@ trigger: always_on
 ## 5. On-Demand Documentation
 Read these files in `docs/` when relevant to your task:
 - `docs/requirements.md` — Finalized v1 functional requirements, categories, BiH regions, communication, and lifecycle rules.
-- `docs/architecture.md` — Stack details, Cloudflare Workers + Supabase setup, image compression, and folder structure.
+- `docs/architecture.md` — Stack details, Vercel + Supabase setup, image compression, and folder structure.
 - `docs/roadmap.md` — The ~12-task project roadmap and commit milestones.
 - `docs/project-history.md` — Chronological log of completed tasks, settled decisions, and key files (check to avoid repeating work).
 - `docs/technical-notes.md` — Running technical breakdown (functionalities, technologies, methods, and Q&A prep) updated after each task for final project defense/documentation.

@@ -1,12 +1,12 @@
 # dza.ba — System Architecture
 
 ## 1. Overview
-**dza.ba** is a bilingual (Bosnian & English) Single Page Application (SPA) backed by Supabase and served globally via Cloudflare Workers (Static Assets).
+**dza.ba** is a bilingual (Bosnian & English) Single Page Application (SPA) backed by Supabase and hosted globally on Vercel.
 
 ```
 Browser (React + Vite + TS + Tailwind + shadcn/ui + react-i18next)
    │
-   ├── Static Assets (HTML/JS/CSS) ──► Cloudflare Workers (Static Assets, SPA fallback)
+   ├── Static Assets (HTML/JS/CSS) ──► Vercel Edge Network (SPA rewrite fallback)
    │
    └── Data, Auth, Storage, Realtime ──► Supabase Cloud (EU Central – Frankfurt)
                                            ├── PostgreSQL + Row Level Security (RLS)
@@ -22,25 +22,31 @@ Browser (React + Vite + TS + Tailwind + shadcn/ui + react-i18next)
 - **Internationalization:** `react-i18next` (`en` and `bs` locales)
 - **Client-Side Image Compression:** `browser-image-compression` (or Canvas-to-WebP pipeline)
 - **Backend / BaaS:** Supabase (PostgreSQL, Auth, Storage, Realtime) — **EU Central (Frankfurt)**
-- **Hosting / Deployment:** Cloudflare Workers with Static Assets (`wrangler.jsonc`)
+- **Hosting / Deployment:** Vercel (`vercel.json` SPA rewrites & baseline security headers)
 
-## 3. Hosting & Deployment (Cloudflare Workers Static Assets)
-Vite builds the production bundle into `dist/`. Cloudflare Workers serves `dist/` directly from the edge using `wrangler.jsonc`:
+## 3. Hosting & Deployment (Vercel)
+Vite builds the production bundle into `dist/`. Vercel auto-detects Vite (`npm run build` → `dist/`) and serves static assets from its global CDN, using `vercel.json` for SPA deep-link rewrites and security headers:
 
-```jsonc
+```json
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "dza-ba",
-  "compatibility_date": "2026-12-23",
-  "assets": {
-    "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
+  ]
 }
 ```
 
-- **Why Workers Static Assets:** Free unlimited static asset requests, fast edge delivery in Bosnia & Herzegovina, automatic GitHub builds + PR previews, free SSL, and easy custom domain setup (`dza.ba`) via Cloudflare DNS.
-- **Future Edge Extension:** If dynamic OpenGraph previews (for Viber/WhatsApp/Facebook link sharing) or Cloudflare Turnstile verification are needed later, a lightweight `src/worker.ts` can be attached via `"main"` + `"binding": "ASSETS"`.
+- **Why Vercel:** Zero-config Vite detection, instant GitHub-connected deployments with automatic PR preview URLs, clean `*.vercel.app` production URL, free SSL, and straightforward custom domain support (`dza.ba`) if needed later.
 
 ## 4. Client-Side Image Compression Strategy
 To keep mobile uploads fast and stay comfortably within Supabase's free 1 GB Storage tier:
@@ -77,7 +83,7 @@ dza.ba/
 │   └── migrations/              # SQL schema & RLS migrations
 ├── .env.example
 ├── .gitignore
-└── wrangler.jsonc
+└── vercel.json
 ```
 
 ## 6. Security & Privacy Principles

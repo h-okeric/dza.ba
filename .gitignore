@@ -15,8 +15,8 @@ build/
 !.env.example
 .dev.vars
 
-# Cloudflare Wrangler
-.wrangler/
+# Vercel
+.vercel/
 
 # Supabase local temp files
 supabase/.temp/
