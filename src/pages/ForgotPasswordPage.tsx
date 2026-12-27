@@ -15,7 +15,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/hooks/useAuth';
-import { mapAuthErrorToKey } from '@/lib/auth-errors';
+import { mapAuthErrorToKey, type AuthErrorKey } from '@/lib/auth-errors';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -25,7 +25,7 @@ export function ForgotPasswordPage() {
 
   const [email, setEmail] = React.useState('');
   const [emailError, setEmailError] = React.useState<string | undefined>();
-  const [formError, setFormError] = React.useState<string | null>(null);
+  const [formError, setFormError] = React.useState<AuthErrorKey | null>(null);
   const [submitting, setSubmitting] = React.useState(false);
   const [sentToEmail, setSentToEmail] = React.useState<string | null>(null);
 
@@ -35,11 +35,11 @@ export function ForgotPasswordPage() {
 
     const trimmedEmail = email.trim();
     if (!trimmedEmail) {
-      setEmailError(t('validation.emailRequired'));
+      setEmailError('validation.emailRequired');
       return;
     }
     if (!EMAIL_PATTERN.test(trimmedEmail)) {
-      setEmailError(t('validation.emailInvalid'));
+      setEmailError('validation.emailInvalid');
       return;
     }
 
@@ -48,7 +48,7 @@ export function ForgotPasswordPage() {
     try {
       const { error } = await resetPasswordForEmail(trimmedEmail);
       if (error) {
-        setFormError(t(`errors.${mapAuthErrorToKey(error)}`));
+        setFormError(mapAuthErrorToKey(error));
         return;
       }
       setSentToEmail(trimmedEmail);
@@ -59,7 +59,7 @@ export function ForgotPasswordPage() {
 
   if (sentToEmail) {
     return (
-      <AuthLayout maxWidth="md">
+      <AuthLayout maxWidth="2xl">
         <Card>
           <CardHeader className="items-center text-center">
             <span className="mb-2 flex size-12 items-center justify-center rounded-full bg-offer-bg text-offer">
@@ -88,7 +88,7 @@ export function ForgotPasswordPage() {
   }
 
   return (
-    <AuthLayout maxWidth="md">
+    <AuthLayout maxWidth="2xl">
       <Card>
         <CardHeader>
           <h1 className="text-2xl leading-tight font-bold tracking-tight text-foreground">
@@ -101,7 +101,7 @@ export function ForgotPasswordPage() {
           {formError && (
             <Alert variant="destructive">
               <AlertCircle aria-hidden="true" />
-              <AlertDescription>{formError}</AlertDescription>
+              <AlertDescription>{t(`errors.${formError}`)}</AlertDescription>
             </Alert>
           )}
 
@@ -127,7 +127,7 @@ export function ForgotPasswordPage() {
               />
               {emailError && (
                 <p id="forgot-email-error" role="alert" className="text-xs text-destructive">
-                  {emailError}
+                  {t(emailError)}
                 </p>
               )}
             </div>

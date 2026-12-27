@@ -159,7 +159,31 @@
       "saveSuccess": "Postavke tvog profila su uspješno sačuvane.",
       "saveError": "Čuvanje postavki profila trenutno nije uspjelo. Molimo pokušaj ponovo.",
       "saveButton": "Sačuvaj izmjene",
-      "savingButton": "Čuvanje izmjena..."
+      "savingButton": "Čuvanje izmjena...",
+      "dangerZone": {
+        "title": "Opasna zona",
+        "description": "Trajno obriši svoj dza.ba račun i sve povezane podatke. Ova radnja se ne može poništiti.",
+        "deleteButton": "Obriši račun"
+      },
+      "deleteAccount": {
+        "dialogTitle": "Trajno obrisati račun?",
+        "closeLabel": "Zatvori prozor za brisanje računa",
+        "dialogDescription": "Ova radnja je trajna i ne može se poništiti. Brisanjem računa odmah i trajno će biti uklonjeno:",
+        "consequences": {
+          "profile": "Tvoj profil, opis i direktni kontakt podaci",
+          "listings": "Svi tvoji objavljeni oglasi i otpremljene fotografije oglasa",
+          "saved": "Svi tvoji sačuvani oglasi",
+          "messages": "Svi tvoji razgovori i poruke",
+          "avatar": "Tvoja profilna fotografija ili logo organizacije"
+        },
+        "confirmKeyword": "OBRIŠI",
+        "confirmLabel": "Upiši {{keyword}} za potvrdu",
+        "confirmPlaceholder": "Upiši {{keyword}}",
+        "cancel": "Otkaži",
+        "confirmButton": "Trajno obriši račun",
+        "deleting": "Brisanje računa...",
+        "error": "Brisanje računa trenutno nije uspjelo. Molimo pokušaj ponovo."
+      }
     }
   }
 }

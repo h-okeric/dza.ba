@@ -16,6 +16,10 @@ import { Link } from 'react-router-dom';
 import { ListingCategoryIcon } from '@/components/listings/ListingCategoryIcon';
 import { SaveListingButton } from '@/components/listings/SaveListingButton';
 import { Badge } from '@/components/ui/badge';
+import {
+  getListingStatusBadgeClasses,
+  UNVERIFIED_ORG_BADGE_CLASSES,
+} from '@/lib/badge-styles';
 import { formatRelativeTime } from '@/lib/format-relative-time';
 import type { FeedListing } from '@/lib/listings-feed';
 import { cn } from '@/lib/utils';
@@ -37,6 +41,11 @@ export function ListingCard({ listing, onSaveToggleSuccess }: ListingCardProps) 
   const conditionLabel = listing.condition
     ? t(`listings:conditions.${listing.condition}`)
     : null;
+  const quantityLabel = listing.is_unlimited
+    ? t('listings:quantity.unlimited')
+    : listing.quantity !== null
+      ? t('listings:quantity.shortCount', { count: listing.quantity })
+      : null;
 
   const regionLabel = listing.region ? t(`common:regions.${listing.region}`) : null;
   const locationText =
@@ -151,14 +160,20 @@ export function ListingCard({ listing, onSaveToggleSuccess }: ListingCardProps) 
             </Badge>
 
             {listing.status === 'reserved' && (
-              <Badge variant="outline" className="border-muted-foreground/30 text-muted-foreground">
+              <Badge
+                variant="outline"
+                className={getListingStatusBadgeClasses('reserved')}
+              >
                 <Clock aria-hidden="true" />
                 <span>{t('common:listings.statuses.reserved')}</span>
               </Badge>
             )}
 
             {listing.status === 'fulfilled' && (
-              <Badge variant="outline" className="border-border bg-muted text-muted-foreground">
+              <Badge
+                variant="outline"
+                className={getListingStatusBadgeClasses('fulfilled')}
+              >
                 <Clock aria-hidden="true" />
                 <span>{t('common:listings.statuses.fulfilled')}</span>
               </Badge>
@@ -200,6 +215,14 @@ export function ListingCard({ listing, onSaveToggleSuccess }: ListingCardProps) 
                   </span>
                 </>
               )}
+              {quantityLabel && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="rounded bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                    {quantityLabel}
+                  </span>
+                </>
+              )}
             </div>
           </div>
 
@@ -235,7 +258,7 @@ export function ListingCard({ listing, onSaveToggleSuccess }: ListingCardProps) 
                     />
                   ) : (
                     <Info
-                      className="size-3.5 shrink-0 text-muted-foreground"
+                      className="size-3.5 shrink-0 text-amber-600 dark:text-amber-400"
                       aria-hidden="true"
                     />
                   )
@@ -248,18 +271,28 @@ export function ListingCard({ listing, onSaveToggleSuccess }: ListingCardProps) 
                 <span className="truncate font-medium">{posterName}</span>
               </span>
 
-              <span
-                className={cn(
-                  'shrink-0 whitespace-nowrap text-[11px] font-medium',
-                  isVerifiedOrg ? 'text-offer' : 'text-muted-foreground',
-                )}
-              >
-                {isOrganization
-                  ? isVerifiedOrg
+              {isOrganization && !isVerifiedOrg ? (
+                <Badge
+                  variant="outline"
+                  className={cn(
+                    'shrink-0 whitespace-nowrap px-1.5 py-0 text-[10px]',
+                    UNVERIFIED_ORG_BADGE_CLASSES,
+                  )}
+                >
+                  {t('common:listings.unverifiedOrg')}
+                </Badge>
+              ) : (
+                <span
+                  className={cn(
+                    'shrink-0 whitespace-nowrap text-[11px] font-medium',
+                    isVerifiedOrg ? 'text-offer' : 'text-muted-foreground',
+                  )}
+                >
+                  {isVerifiedOrg
                     ? t('common:listings.verifiedOrg')
-                    : t('common:listings.unverifiedOrg')
-                  : t('common:listings.accountTypes.individual')}
-              </span>
+                    : t('common:listings.accountTypes.individual')}
+                </span>
+              )}
             </div>
           </div>
         </div>

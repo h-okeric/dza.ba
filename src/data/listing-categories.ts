@@ -37,9 +37,7 @@ export const SERVICE_CATEGORIES: readonly ServiceCategory[] = [
 
 export const GOODS_CONDITIONS: readonly GoodsCondition[] = [
   'new',
-  'like_new',
   'used',
-  'needs_minor_repair',
 ] as const;
 
 export function getCategoriesByKind(kind: ListingKind): readonly ListingCategory[] {

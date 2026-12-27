@@ -30,6 +30,7 @@ import {
   CardHeader,
 } from '@/components/ui/card';
 import { useAuth } from '@/hooks/useAuth';
+import { getListingStatusBadgeClasses } from '@/lib/badge-styles';
 import {
   canRenewListing,
   getEffectiveStatus,
@@ -72,19 +73,6 @@ function formatCalendarDate(isoDate: string, language: string): string {
   }
 }
 
-function getStatusBadgeClasses(status: ListingStatus): string {
-  switch (status) {
-    case 'active':
-      return 'border-offer-border bg-offer-bg/70 text-offer-foreground';
-    case 'reserved':
-      return 'border-need-border bg-need-bg/75 text-need-foreground';
-    case 'fulfilled':
-      return 'border-border bg-muted text-muted-foreground';
-    case 'expired':
-      return 'border-destructive/30 bg-destructive/10 text-destructive';
-  }
-}
-
 export function MyListingsTab() {
   const { t, i18n } = useTranslation(['profile', 'listings', 'common']);
   const { user } = useAuth();
@@ -101,12 +89,13 @@ export function MyListingsTab() {
   const [renewingId, setRenewingId] = React.useState<string | null>(null);
   const [feedback, setFeedback] = React.useState<{
     variant: 'success' | 'destructive';
-    message: string;
+    key: string;
+    statusValue?: ManageableStatus;
   } | null>(null);
 
   const [deleteTarget, setDeleteTarget] = React.useState<Listing | null>(null);
   const [isDeleting, setIsDeleting] = React.useState(false);
-  const [deleteError, setDeleteError] = React.useState<string | null>(null);
+  const [deleteErrorKey, setDeleteErrorKey] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     if (!user || !isSupabaseConfigured) {
@@ -188,7 +177,7 @@ export function MyListingsTab() {
       if (error || !data) {
         setFeedback({
           variant: 'destructive',
-          message: t('profile:dashboard.myListings.feedback.statusError'),
+          key: 'profile:dashboard.myListings.feedback.statusError',
         });
         return;
       }
@@ -198,14 +187,13 @@ export function MyListingsTab() {
       );
       setFeedback({
         variant: 'success',
-        message: t('profile:dashboard.myListings.feedback.statusUpdated', {
-          status: t(`common:listings.statuses.${nextStatus}`),
-        }),
+        key: 'profile:dashboard.myListings.feedback.statusUpdated',
+        statusValue: nextStatus,
       });
     } catch {
       setFeedback({
         variant: 'destructive',
-        message: t('profile:dashboard.myListings.feedback.statusError'),
+        key: 'profile:dashboard.myListings.feedback.statusError',
       });
     } finally {
       setBusyListingId(null);
@@ -229,7 +217,7 @@ export function MyListingsTab() {
       if (error || !data) {
         setFeedback({
           variant: 'destructive',
-          message: t('profile:dashboard.myListings.feedback.renewError'),
+          key: 'profile:dashboard.myListings.feedback.renewError',
         });
         return;
       }
@@ -239,12 +227,12 @@ export function MyListingsTab() {
       );
       setFeedback({
         variant: 'success',
-        message: t('profile:dashboard.myListings.feedback.renewSuccess'),
+        key: 'profile:dashboard.myListings.feedback.renewSuccess',
       });
     } catch {
       setFeedback({
         variant: 'destructive',
-        message: t('profile:dashboard.myListings.feedback.renewError'),
+        key: 'profile:dashboard.myListings.feedback.renewError',
       });
     } finally {
       setRenewingId(null);
@@ -257,7 +245,7 @@ export function MyListingsTab() {
       return;
     }
 
-    setDeleteError(null);
+    setDeleteErrorKey(null);
     setIsDeleting(true);
 
     try {
@@ -268,7 +256,7 @@ export function MyListingsTab() {
         .eq('user_id', user.id);
 
       if (error) {
-        setDeleteError(t('listings:deleteDialog.error'));
+        setDeleteErrorKey('listings:deleteDialog.error');
         return;
       }
 
@@ -280,10 +268,10 @@ export function MyListingsTab() {
       setDeleteTarget(null);
       setFeedback({
         variant: 'success',
-        message: t('profile:dashboard.myListings.feedback.deleted'),
+        key: 'profile:dashboard.myListings.feedback.deleted',
       });
     } catch {
-      setDeleteError(t('listings:deleteDialog.error'));
+      setDeleteErrorKey('listings:deleteDialog.error');
     } finally {
       setIsDeleting(false);
     }
@@ -348,7 +336,13 @@ export function MyListingsTab() {
           ) : (
             <AlertCircle aria-hidden="true" />
           )}
-          <AlertDescription>{feedback.message}</AlertDescription>
+          <AlertDescription>
+            {feedback.statusValue
+              ? t(feedback.key, {
+                  status: t(`common:listings.statuses.${feedback.statusValue}`),
+                })
+              : t(feedback.key)}
+          </AlertDescription>
         </Alert>
       )}
 
@@ -520,7 +514,7 @@ export function MyListingsTab() {
 
                         <Badge
                           variant="outline"
-                          className={getStatusBadgeClasses(effectiveStatus)}
+                          className={getListingStatusBadgeClasses(effectiveStatus)}
                         >
                           <Clock aria-hidden="true" />
                           <span>
@@ -683,7 +677,7 @@ export function MyListingsTab() {
                           variant="ghost"
                           disabled={isBusy}
                           onClick={() => {
-                            setDeleteError(null);
+                            setDeleteErrorKey(null);
                             setDeleteTarget(listing);
                           }}
                           className="min-h-11 text-destructive hover:bg-destructive/10 hover:text-destructive sm:min-h-9"
@@ -713,7 +707,7 @@ export function MyListingsTab() {
         onConfirm={() => void handleConfirmDelete()}
         listingTitle={deleteTarget?.title ?? ''}
         isDeleting={isDeleting}
-        error={deleteError}
+        error={deleteErrorKey ? t(deleteErrorKey) : null}
       />
     </div>
   );

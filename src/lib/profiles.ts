@@ -1,5 +1,6 @@
 import {
   formatMailtoHref,
+  formatPhoneNumberDisplay,
   formatTelHref,
   formatViberHref,
   formatWhatsAppHref,
@@ -307,7 +308,7 @@ export function buildProfileContactLinks(
       links.push({
         channel: 'phone',
         href,
-        displayValue: contacts.phone.trim(),
+        displayValue: formatPhoneNumberDisplay(contacts.phone),
         isExternalHttp: false,
       });
     }
@@ -319,7 +320,7 @@ export function buildProfileContactLinks(
       links.push({
         channel: 'whatsapp',
         href,
-        displayValue: contacts.whatsapp.trim(),
+        displayValue: formatPhoneNumberDisplay(contacts.whatsapp),
         isExternalHttp: true,
       });
     }
@@ -331,7 +332,7 @@ export function buildProfileContactLinks(
       links.push({
         channel: 'viber',
         href,
-        displayValue: contacts.viber.trim(),
+        displayValue: formatPhoneNumberDisplay(contacts.viber),
         isExternalHttp: false,
       });
     }

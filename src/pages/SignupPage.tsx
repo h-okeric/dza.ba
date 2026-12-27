@@ -17,7 +17,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/hooks/useAuth';
-import { mapAuthErrorToKey } from '@/lib/auth-errors';
+import { mapAuthErrorToKey, type AuthErrorKey } from '@/lib/auth-errors';
 import type { AccountType } from '@/types/database';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -56,7 +56,7 @@ export function SignupPage() {
   const [password, setPassword] = React.useState('');
   const [confirmPassword, setConfirmPassword] = React.useState('');
   const [fieldErrors, setFieldErrors] = React.useState<SignupFieldErrors>({});
-  const [formError, setFormError] = React.useState<string | null>(null);
+  const [formError, setFormError] = React.useState<AuthErrorKey | null>(null);
   const [submitting, setSubmitting] = React.useState(false);
   const [signupComplete, setSignupComplete] = React.useState(false);
   const [confirmationEmail, setConfirmationEmail] = React.useState<string | null>(null);
@@ -69,29 +69,29 @@ export function SignupPage() {
     const trimmedEmail = email.trim();
 
     if (!trimmedName) {
-      nextErrors.displayName = t('validation.displayNameRequired');
+      nextErrors.displayName = 'validation.displayNameRequired';
     } else if (trimmedName.length < 2) {
-      nextErrors.displayName = t('validation.displayNameMinLength');
+      nextErrors.displayName = 'validation.displayNameMinLength';
     } else if (trimmedName.length > 100) {
-      nextErrors.displayName = t('validation.displayNameMaxLength');
+      nextErrors.displayName = 'validation.displayNameMaxLength';
     }
 
     if (!trimmedEmail) {
-      nextErrors.email = t('validation.emailRequired');
+      nextErrors.email = 'validation.emailRequired';
     } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
-      nextErrors.email = t('validation.emailInvalid');
+      nextErrors.email = 'validation.emailInvalid';
     }
 
     if (!password) {
-      nextErrors.password = t('validation.passwordRequired');
+      nextErrors.password = 'validation.passwordRequired';
     } else if (password.length < 8) {
-      nextErrors.password = t('validation.passwordMinLength');
+      nextErrors.password = 'validation.passwordMinLength';
     }
 
     if (!confirmPassword) {
-      nextErrors.confirmPassword = t('validation.confirmPasswordRequired');
+      nextErrors.confirmPassword = 'validation.confirmPasswordRequired';
     } else if (password !== confirmPassword) {
-      nextErrors.confirmPassword = t('validation.passwordsMismatch');
+      nextErrors.confirmPassword = 'validation.passwordsMismatch';
     }
 
     setFieldErrors(nextErrors);
@@ -116,7 +116,7 @@ export function SignupPage() {
       });
 
       if (error) {
-        setFormError(t(`errors.${mapAuthErrorToKey(error)}`));
+        setFormError(mapAuthErrorToKey(error));
         return;
       }
 
@@ -151,7 +151,7 @@ export function SignupPage() {
 
   if (confirmationEmail) {
     return (
-      <AuthLayout maxWidth="md">
+      <AuthLayout maxWidth="2xl">
         <Card>
           <CardHeader className="items-center text-center">
             <span className="mb-2 flex size-12 items-center justify-center rounded-full bg-offer-bg text-offer">
@@ -177,7 +177,7 @@ export function SignupPage() {
   }
 
   return (
-    <AuthLayout maxWidth="md">
+    <AuthLayout maxWidth="2xl">
       <Card>
         <CardHeader>
           <h1 className="text-2xl leading-tight font-bold tracking-tight text-foreground">
@@ -190,7 +190,7 @@ export function SignupPage() {
           {formError && (
             <Alert variant="destructive">
               <AlertCircle aria-hidden="true" />
-              <AlertDescription>{formError}</AlertDescription>
+              <AlertDescription>{t(`errors.${formError}`)}</AlertDescription>
             </Alert>
           )}
 
@@ -230,7 +230,7 @@ export function SignupPage() {
               />
               {fieldErrors.displayName && (
                 <p id="signup-display-name-error" role="alert" className="text-xs text-destructive">
-                  {fieldErrors.displayName}
+                  {t(fieldErrors.displayName)}
                 </p>
               )}
             </div>
@@ -256,7 +256,7 @@ export function SignupPage() {
               />
               {fieldErrors.email && (
                 <p id="signup-email-error" role="alert" className="text-xs text-destructive">
-                  {fieldErrors.email}
+                  {t(fieldErrors.email)}
                 </p>
               )}
             </div>
@@ -282,7 +282,7 @@ export function SignupPage() {
               />
               {fieldErrors.password ? (
                 <p id="signup-password-error" role="alert" className="text-xs text-destructive">
-                  {fieldErrors.password}
+                  {t(fieldErrors.password)}
                 </p>
               ) : (
                 <p id="signup-password-hint" className="text-xs text-muted-foreground">
@@ -316,7 +316,7 @@ export function SignupPage() {
                   role="alert"
                   className="text-xs text-destructive"
                 >
-                  {fieldErrors.confirmPassword}
+                  {t(fieldErrors.confirmPassword)}
                 </p>
               )}
             </div>

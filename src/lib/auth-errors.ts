@@ -3,6 +3,7 @@ import type { AuthError } from '@supabase/supabase-js';
 export type AuthErrorKey =
   | 'notConfigured'
   | 'invalidCredentials'
+  | 'invalidEmail'
   | 'emailNotConfirmed'
   | 'userAlreadyRegistered'
   | 'weakPassword'
@@ -30,6 +31,13 @@ export function mapAuthErrorToKey(error: AuthError | Error | null | undefined): 
     message.includes('invalid email or password')
   ) {
     return 'invalidCredentials';
+  }
+
+  if (
+    code === 'email_address_invalid' ||
+    (message.includes('email address') && message.includes('invalid'))
+  ) {
+    return 'invalidEmail';
   }
 
   if (code === 'email_not_confirmed' || message.includes('email not confirmed')) {

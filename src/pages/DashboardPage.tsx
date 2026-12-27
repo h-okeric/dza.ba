@@ -21,7 +21,9 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { ProfileAvatar } from '@/components/ui/profile-avatar';
 import { useAuth } from '@/hooks/useAuth';
+import { UNVERIFIED_ORG_BADGE_CLASSES } from '@/lib/badge-styles';
 import { isSupabaseConfigured } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
 
@@ -120,21 +122,13 @@ export function DashboardPage() {
         <CardContent className="p-5 sm:p-6">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-center gap-4">
-              {profile?.avatar_url ? (
-                <img
-                  src={profile.avatar_url}
-                  alt={displayName}
-                  className="size-16 shrink-0 rounded-full border border-border object-cover shadow-xs"
-                />
-              ) : (
-                <span className="flex size-16 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-secondary-foreground">
-                  {isOrganization ? (
-                    <Building2 className="size-7" aria-hidden="true" />
-                  ) : (
-                    <User className="size-7" aria-hidden="true" />
-                  )}
-                </span>
-              )}
+              <ProfileAvatar
+                src={profile?.avatar_url}
+                alt={displayName}
+                isOrganization={isOrganization}
+                className="size-16 border border-border shadow-xs"
+                iconClassName="size-7"
+              />
 
               <div className="min-w-0 space-y-1.5">
                 <h1 className="truncate text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
@@ -162,7 +156,7 @@ export function DashboardPage() {
                     ) : (
                       <Badge
                         variant="outline"
-                        className="border-border bg-muted/60 text-muted-foreground"
+                        className={UNVERIFIED_ORG_BADGE_CLASSES}
                       >
                         <Info aria-hidden="true" />
                         <span>{t('common:listings.unverifiedOrg')}</span>

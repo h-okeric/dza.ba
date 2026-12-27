@@ -158,7 +158,31 @@
       "saveSuccess": "Your profile settings have been saved.",
       "saveError": "Could not save your profile settings right now. Please try again.",
       "saveButton": "Save changes",
-      "savingButton": "Saving changes..."
+      "savingButton": "Saving changes...",
+      "dangerZone": {
+        "title": "Danger Zone",
+        "description": "Permanently delete your dza.ba account and all associated data. This action cannot be undone.",
+        "deleteButton": "Delete account"
+      },
+      "deleteAccount": {
+        "dialogTitle": "Permanently delete your account?",
+        "closeLabel": "Close delete account dialog",
+        "dialogDescription": "This action is permanent and cannot be undone. Deleting your account will immediately and permanently remove:",
+        "consequences": {
+          "profile": "Your profile, bio, and direct contact details",
+          "listings": "All of your posted listings and uploaded listing photos",
+          "saved": "All of your saved bookmarks",
+          "messages": "All of your conversations and messages",
+          "avatar": "Your uploaded profile photo or organization logo"
+        },
+        "confirmKeyword": "DELETE",
+        "confirmLabel": "Type {{keyword}} to confirm",
+        "confirmPlaceholder": "Type {{keyword}}",
+        "cancel": "Cancel",
+        "confirmButton": "Delete account permanently",
+        "deleting": "Deleting account...",
+        "error": "Could not delete your account right now. Please try again."
+      }
     }
   }
 }

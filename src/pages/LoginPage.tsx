@@ -16,7 +16,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/hooks/useAuth';
-import { mapAuthErrorToKey } from '@/lib/auth-errors';
+import { mapAuthErrorToKey, type AuthErrorKey } from '@/lib/auth-errors';
 
 interface LoginLocationState {
   from?: Location;
@@ -35,7 +35,7 @@ export function LoginPage() {
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
   const [fieldErrors, setFieldErrors] = React.useState<{ email?: string; password?: string }>({});
-  const [formError, setFormError] = React.useState<string | null>(null);
+  const [formError, setFormError] = React.useState<AuthErrorKey | null>(null);
   const [submitting, setSubmitting] = React.useState(false);
 
   const validate = (): boolean => {
@@ -43,13 +43,13 @@ export function LoginPage() {
     const trimmedEmail = email.trim();
 
     if (!trimmedEmail) {
-      nextErrors.email = t('validation.emailRequired');
+      nextErrors.email = 'validation.emailRequired';
     } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
-      nextErrors.email = t('validation.emailInvalid');
+      nextErrors.email = 'validation.emailInvalid';
     }
 
     if (!password) {
-      nextErrors.password = t('validation.passwordRequired');
+      nextErrors.password = 'validation.passwordRequired';
     }
 
     setFieldErrors(nextErrors);
@@ -68,7 +68,7 @@ export function LoginPage() {
     try {
       const { error } = await signIn(email, password);
       if (error) {
-        setFormError(t(`errors.${mapAuthErrorToKey(error)}`));
+        setFormError(mapAuthErrorToKey(error));
         return;
       }
 
@@ -84,7 +84,7 @@ export function LoginPage() {
   };
 
   return (
-    <AuthLayout maxWidth="md">
+    <AuthLayout maxWidth="2xl">
       <Card>
         <CardHeader>
           <h1 className="text-2xl leading-tight font-bold tracking-tight text-foreground">
@@ -104,7 +104,7 @@ export function LoginPage() {
           {formError && (
             <Alert variant="destructive">
               <AlertCircle aria-hidden="true" />
-              <AlertDescription>{formError}</AlertDescription>
+              <AlertDescription>{t(`errors.${formError}`)}</AlertDescription>
             </Alert>
           )}
 
@@ -130,7 +130,7 @@ export function LoginPage() {
               />
               {fieldErrors.email && (
                 <p id="login-email-error" role="alert" className="text-xs text-destructive">
-                  {fieldErrors.email}
+                  {t(fieldErrors.email)}
                 </p>
               )}
             </div>
@@ -162,7 +162,7 @@ export function LoginPage() {
               />
               {fieldErrors.password && (
                 <p id="login-password-error" role="alert" className="text-xs text-destructive">
-                  {fieldErrors.password}
+                  {t(fieldErrors.password)}
                 </p>
               )}
             </div>

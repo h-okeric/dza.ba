@@ -15,7 +15,6 @@ import {
   LogIn,
   Mail,
   MapPin,
-  MessageCircle,
   Pencil,
   Phone,
   RefreshCw,
@@ -23,6 +22,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useParams } from 'react-router-dom';
+import { ViberIcon, WhatsAppIcon } from '@/components/icons/SocialContactIcons';
 import { ListingCard } from '@/components/listings/ListingCard';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -33,7 +33,9 @@ import {
   CardDescription,
   CardHeader,
 } from '@/components/ui/card';
+import { ProfileAvatar } from '@/components/ui/profile-avatar';
 import { useAuth } from '@/hooks/useAuth';
+import { UNVERIFIED_ORG_BADGE_CLASSES } from '@/lib/badge-styles';
 import type { DirectContactChannel } from '@/lib/contact-links';
 import { getSafeExternalUrl } from '@/lib/listing-detail';
 import type { FeedListing } from '@/lib/listings-feed';
@@ -67,8 +69,9 @@ function getContactChannelIcon(channel: DirectContactChannel) {
     case 'phone':
       return <Phone className="size-4 shrink-0" aria-hidden="true" />;
     case 'whatsapp':
+      return <WhatsAppIcon className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />;
     case 'viber':
-      return <MessageCircle className="size-4 shrink-0" aria-hidden="true" />;
+      return <ViberIcon className="size-4 shrink-0 text-purple-600 dark:text-purple-400" />;
     case 'email':
       return <Mail className="size-4 shrink-0" aria-hidden="true" />;
   }
@@ -311,21 +314,13 @@ export function PublicProfilePage() {
         <CardContent className="p-5 sm:p-6">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-              {profile.avatar_url ? (
-                <img
-                  src={profile.avatar_url}
-                  alt={profile.display_name}
-                  className="size-20 shrink-0 rounded-full border border-border object-cover shadow-xs"
-                />
-              ) : (
-                <span className="flex size-20 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-secondary-foreground shadow-xs">
-                  {isOrganization ? (
-                    <Building2 className="size-9" aria-hidden="true" />
-                  ) : (
-                    <User className="size-9" aria-hidden="true" />
-                  )}
-                </span>
-              )}
+              <ProfileAvatar
+                src={profile.avatar_url}
+                alt={profile.display_name}
+                isOrganization={isOrganization}
+                className="size-20 border border-border shadow-xs"
+                iconClassName="size-9"
+              />
 
               <div className="min-w-0 space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
@@ -355,7 +350,7 @@ export function PublicProfilePage() {
                     ) : (
                       <Badge
                         variant="outline"
-                        className="border-border bg-muted/60 text-muted-foreground"
+                        className={UNVERIFIED_ORG_BADGE_CLASSES}
                       >
                         <Info aria-hidden="true" />
                         <span>{t('common:listings.unverifiedOrg')}</span>

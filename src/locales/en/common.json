@@ -92,6 +92,9 @@
     "unverifiedOrg": "Unverified organization"
   },
   "home": {
+    "accountDeletedTitle": "Your account has been permanently deleted",
+    "accountDeletedDescription": "Your profile, listings, messages, and uploaded photos have been removed. Thank you for being part of the dza.ba community.",
+    "dismissNotice": "Dismiss notice",
     "title": "Share goods and services freely across Bosnia & Herzegovina",
     "subtitle": "dza.ba connects individuals, neighbors, and local organizations to give and receive goods or services at zero cost — built on dignity, trust, and mutual solidarity.",
     "browseCta": "Browse Listings",

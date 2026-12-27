@@ -1,7 +1,9 @@
+import * as React from 'react';
 import {
   ArrowRight,
   BadgeCheck,
   Building2,
+  CheckCircle2,
   Gift,
   Globe,
   HandHelping,
@@ -15,9 +17,11 @@ import {
   User,
   Users,
   Wrench,
+  X,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -29,10 +33,28 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { useAuth } from '@/hooks/useAuth';
+import { getListingStatusBadgeClasses } from '@/lib/badge-styles';
+
+interface HomeLocationState {
+  accountDeleted?: boolean;
+}
 
 export function HomePage() {
   const { t } = useTranslation();
   const { user } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const locationState = (location.state as HomeLocationState | null) ?? null;
+  const [showAccountDeleted, setShowAccountDeleted] = React.useState<boolean>(() =>
+    Boolean(locationState?.accountDeleted),
+  );
+
+  React.useEffect(() => {
+    if (locationState?.accountDeleted) {
+      navigate(location.pathname, { replace: true, state: null });
+    }
+  }, [locationState?.accountDeleted, location.pathname, navigate]);
 
   const steps = [
     {
@@ -80,6 +102,28 @@ export function HomePage() {
 
   return (
     <div className="flex flex-col">
+      {showAccountDeleted && (
+        <div className="mx-auto w-full max-w-6xl px-4 pt-5 sm:px-6">
+          <Alert variant="success" role="status" className="items-start">
+            <CheckCircle2 aria-hidden="true" />
+            <div className="flex-1">
+              <AlertTitle>{t('home.accountDeletedTitle')}</AlertTitle>
+              <AlertDescription>{t('home.accountDeletedDescription')}</AlertDescription>
+            </div>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={() => setShowAccountDeleted(false)}
+              aria-label={t('home.dismissNotice')}
+              className="-mt-1 -mr-1 min-h-11 min-w-11 shrink-0 sm:min-h-8 sm:min-w-8"
+            >
+              <X className="size-4" aria-hidden="true" />
+            </Button>
+          </Alert>
+        </div>
+      )}
+
       {/* Hero Section */}
       <section className="border-b border-border bg-gradient-to-b from-accent/40 via-background to-background">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
@@ -139,7 +183,12 @@ export function HomePage() {
                       <Package aria-hidden="true" />
                       <span>{t('listings.kinds.goods')}</span>
                     </Badge>
-                    <Badge variant="outline">{t('listings.statuses.active')}</Badge>
+                    <Badge
+                      variant="outline"
+                      className={getListingStatusBadgeClasses('active')}
+                    >
+                      {t('listings.statuses.active')}
+                    </Badge>
                   </div>
                   <CardTitle className="text-base">{t('home.samples.offerTitle')}</CardTitle>
                 </CardHeader>

@@ -4,7 +4,9 @@ import {
   Building2,
   Info,
   Loader2,
+  Mail,
   MapPin,
+  Phone,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
@@ -12,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { AccountTypeSelector } from '@/components/auth/AccountTypeSelector';
 import { AuthLayout } from '@/components/auth/AuthLayout';
+import { ViberIcon, WhatsAppIcon } from '@/components/icons/SocialContactIcons';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -28,6 +31,7 @@ import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { BIH_REGIONS, getCitiesByRegion, isValidBihRegion } from '@/data/bih-locations';
 import { useAuth } from '@/hooks/useAuth';
+import { normalizePhoneInput } from '@/lib/contact-links';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 import type {
   AccountType,
@@ -170,23 +174,23 @@ export function OnboardingPage() {
     const trimmedContactEmail = contactEmail.trim();
 
     if (!trimmedName) {
-      nextErrors.displayName = t('auth:validation.displayNameRequired');
+      nextErrors.displayName = 'auth:validation.displayNameRequired';
     } else if (trimmedName.length < 2) {
-      nextErrors.displayName = t('auth:validation.displayNameMinLength');
+      nextErrors.displayName = 'auth:validation.displayNameMinLength';
     } else if (trimmedName.length > 100) {
-      nextErrors.displayName = t('auth:validation.displayNameMaxLength');
+      nextErrors.displayName = 'auth:validation.displayNameMaxLength';
     }
 
     if (bio.length > BIO_MAX_LENGTH) {
-      nextErrors.bio = t('auth:validation.bioMaxLength');
+      nextErrors.bio = 'auth:validation.bioMaxLength';
     }
 
     if (isOrganization && trimmedWebsite && !isValidHttpUrl(trimmedWebsite)) {
-      nextErrors.websiteUrl = t('auth:validation.websiteInvalid');
+      nextErrors.websiteUrl = 'auth:validation.websiteInvalid';
     }
 
     if (trimmedContactEmail && !EMAIL_PATTERN.test(trimmedContactEmail)) {
-      nextErrors.contactEmail = t('auth:validation.contactEmailInvalid');
+      nextErrors.contactEmail = 'auth:validation.contactEmailInvalid';
     }
 
     setFieldErrors(nextErrors);
@@ -202,7 +206,7 @@ export function OnboardingPage() {
     }
 
     if (!isSupabaseConfigured || !user) {
-      setFormError(t('auth:errors.notConfigured'));
+      setFormError('auth:errors.notConfigured');
       return;
     }
 
@@ -231,7 +235,7 @@ export function OnboardingPage() {
           .eq('id', user.id);
 
         if (updateError) {
-          setFormError(t('auth:errors.profileSaveFailed'));
+          setFormError('auth:errors.profileSaveFailed');
           return;
         }
       } else {
@@ -245,16 +249,20 @@ export function OnboardingPage() {
           .upsert(insertPayload, { onConflict: 'id' });
 
         if (upsertError) {
-          setFormError(t('auth:errors.profileSaveFailed'));
+          setFormError('auth:errors.profileSaveFailed');
           return;
         }
       }
 
+      const formattedPhone = normalizePhoneInput(phone);
+      const formattedWhatsapp = normalizePhoneInput(whatsapp);
+      const formattedViber = normalizePhoneInput(viber);
+
       const normalizedContacts: ProfileContactsInsert = {
         profile_id: user.id,
-        phone: toNullIfEmpty(phone),
-        whatsapp: toNullIfEmpty(whatsapp),
-        viber: toNullIfEmpty(viber),
+        phone: toNullIfEmpty(formattedPhone),
+        whatsapp: toNullIfEmpty(formattedWhatsapp),
+        viber: toNullIfEmpty(formattedViber),
         contact_email: toNullIfEmpty(contactEmail),
       };
 
@@ -271,7 +279,7 @@ export function OnboardingPage() {
           .upsert(normalizedContacts, { onConflict: 'profile_id' });
 
         if (contactsError) {
-          setFormError(t('auth:errors.profileSaveFailed'));
+          setFormError('auth:errors.profileSaveFailed');
           return;
         }
       }
@@ -313,7 +321,7 @@ export function OnboardingPage() {
       {formError && (
         <Alert variant="destructive">
           <AlertCircle aria-hidden="true" />
-          <AlertDescription>{formError}</AlertDescription>
+          <AlertDescription>{t(formError)}</AlertDescription>
         </Alert>
       )}
 
@@ -360,7 +368,7 @@ export function OnboardingPage() {
                   role="alert"
                   className="text-xs text-destructive"
                 >
-                  {fieldErrors.displayName}
+                  {t(fieldErrors.displayName)}
                 </p>
               )}
             </div>
@@ -465,7 +473,7 @@ export function OnboardingPage() {
             />
             {fieldErrors.bio && (
               <p id="onboarding-bio-error" role="alert" className="text-xs text-destructive">
-                {fieldErrors.bio}
+                {t(fieldErrors.bio)}
               </p>
             )}
           </CardContent>
@@ -558,7 +566,7 @@ export function OnboardingPage() {
                 />
                 {fieldErrors.websiteUrl && (
                   <p id="onboarding-website-error" role="alert" className="text-xs text-destructive">
-                    {fieldErrors.websiteUrl}
+                    {t(fieldErrors.websiteUrl)}
                   </p>
                 )}
               </div>
@@ -598,7 +606,10 @@ export function OnboardingPage() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="onboarding-phone">{t('auth:onboarding.fields.phone')}</Label>
+                <Label htmlFor="onboarding-phone" className="inline-flex items-center gap-1.5">
+                  <Phone className="size-3.5 text-muted-foreground" aria-hidden="true" />
+                  <span>{t('auth:onboarding.fields.phone')}</span>
+                </Label>
                 <Input
                   id="onboarding-phone"
                   type="tel"
@@ -608,12 +619,16 @@ export function OnboardingPage() {
                   placeholder={t('auth:onboarding.fields.phonePlaceholder')}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
+                  onBlur={() => setPhone((prev) => normalizePhoneInput(prev))}
                   disabled={saving}
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="onboarding-whatsapp">{t('auth:onboarding.fields.whatsapp')}</Label>
+                <Label htmlFor="onboarding-whatsapp" className="inline-flex items-center gap-1.5">
+                  <WhatsAppIcon className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <span>{t('auth:onboarding.fields.whatsapp')}</span>
+                </Label>
                 <Input
                   id="onboarding-whatsapp"
                   type="tel"
@@ -622,12 +637,16 @@ export function OnboardingPage() {
                   placeholder={t('auth:onboarding.fields.whatsappPlaceholder')}
                   value={whatsapp}
                   onChange={(e) => setWhatsapp(e.target.value)}
+                  onBlur={() => setWhatsapp((prev) => normalizePhoneInput(prev))}
                   disabled={saving}
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="onboarding-viber">{t('auth:onboarding.fields.viber')}</Label>
+                <Label htmlFor="onboarding-viber" className="inline-flex items-center gap-1.5">
+                  <ViberIcon className="size-3.5 text-purple-600 dark:text-purple-400" />
+                  <span>{t('auth:onboarding.fields.viber')}</span>
+                </Label>
                 <Input
                   id="onboarding-viber"
                   type="tel"
@@ -636,13 +655,15 @@ export function OnboardingPage() {
                   placeholder={t('auth:onboarding.fields.viberPlaceholder')}
                   value={viber}
                   onChange={(e) => setViber(e.target.value)}
+                  onBlur={() => setViber((prev) => normalizePhoneInput(prev))}
                   disabled={saving}
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="onboarding-contact-email">
-                  {t('auth:onboarding.fields.contactEmail')}
+                <Label htmlFor="onboarding-contact-email" className="inline-flex items-center gap-1.5">
+                  <Mail className="size-3.5 text-muted-foreground" aria-hidden="true" />
+                  <span>{t('auth:onboarding.fields.contactEmail')}</span>
                 </Label>
                 <Input
                   id="onboarding-contact-email"
@@ -670,7 +691,7 @@ export function OnboardingPage() {
                     role="alert"
                     className="text-xs text-destructive"
                   >
-                    {fieldErrors.contactEmail}
+                    {t(fieldErrors.contactEmail)}
                   </p>
                 )}
               </div>

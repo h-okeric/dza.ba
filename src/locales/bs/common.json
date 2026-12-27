@@ -93,6 +93,9 @@
     "unverifiedOrg": "Neverificirana organizacija"
   },
   "home": {
+    "accountDeletedTitle": "Tvoj račun je trajno obrisan",
+    "accountDeletedDescription": "Tvoj profil, oglasi, poruke i otpremljene fotografije su uklonjeni. Hvala što si bio/la dio dza.ba zajednice.",
+    "dismissNotice": "Zatvori obavijest",
     "title": "Dijelimo stvari i usluge džaba širom Bosne i Hercegovine",
     "subtitle": "dza.ba povezuje pojedince, komšije i lokalne organizacije za besplatnu razmjenu stvari i usluga — zasnovano na dostojanstvu, povjerenju i uzajamnoj solidarnosti.",
     "browseCta": "Pregledaj oglase",

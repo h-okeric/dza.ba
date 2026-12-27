@@ -16,6 +16,10 @@ import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
 import { useUnreadMessages } from '@/hooks/useUnreadMessages';
 import {
+  translateMessage,
+  type TranslatableMessage,
+} from '@/lib/i18n-message';
+import {
   fetchConversationDetail,
   fetchConversationsForUser,
   fetchDraftListingContext,
@@ -117,7 +121,7 @@ export function MessagesPage({ isDraftRoute = false }: MessagesPageProps) {
   const [composerState, setComposerState] = React.useState<{
     key: string;
     value: string;
-    error: string | null;
+    error: TranslatableMessage | null;
   }>({
     key: activeComposerKey,
     value: '',
@@ -138,7 +142,7 @@ export function MessagesPage({ isDraftRoute = false }: MessagesPageProps) {
     });
   };
 
-  const setSendError = (nextError: string | null) => {
+  const setSendError = (nextError: TranslatableMessage | null) => {
     setComposerState((prev) => ({
       key: activeComposerKey,
       value: prev.key === activeComposerKey ? prev.value : '',
@@ -256,6 +260,41 @@ export function MessagesPage({ isDraftRoute = false }: MessagesPageProps) {
     };
   }, [user, refreshInboxSilently]);
 
+  // Refresh inbox & active conversation participant metadata when tab regains focus
+  React.useEffect(() => {
+    if (!user || !isSupabaseConfigured) {
+      return;
+    }
+
+    const handleVisibilityOrFocus = () => {
+      if (document.visibilityState === 'hidden') {
+        return;
+      }
+      void refreshInboxSilently();
+      const activeId = !isDraftRouteRef.current ? conversationIdRef.current : undefined;
+      if (activeId) {
+        void fetchConversationDetail(activeId).then((detailRes) => {
+          if (!detailRes.error && detailRes.conversation) {
+            const freshConversation = detailRes.conversation;
+            setThreadState((prev) =>
+              prev.conversation?.id === freshConversation.id
+                ? { ...prev, conversation: freshConversation }
+                : prev,
+            );
+          }
+        });
+      }
+    };
+
+    window.addEventListener('focus', handleVisibilityOrFocus);
+    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
+
+    return () => {
+      window.removeEventListener('focus', handleVisibilityOrFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
+    };
+  }, [user, refreshInboxSilently]);
+
   // Load active conversation thread
   React.useEffect(() => {
     if (!threadTargetKey || !conversationId || !user) {
@@ -304,6 +343,9 @@ export function MessagesPage({ isDraftRoute = false }: MessagesPageProps) {
         error: null,
       });
 
+      // Keep inbox participant metadata in sync when opening a conversation
+      void refreshInboxSilently();
+
       const readRes = await markConversationRead(conversationId);
       if (!isMounted) {
         return;
@@ -325,7 +367,7 @@ export function MessagesPage({ isDraftRoute = false }: MessagesPageProps) {
     return () => {
       isMounted = false;
     };
-  }, [threadTargetKey, conversationId, user, refreshUnreadCount]);
+  }, [threadTargetKey, conversationId, user, refreshUnreadCount, refreshInboxSilently]);
 
   // Realtime subscription for messages inside active conversation
   React.useEffect(() => {
@@ -509,14 +551,15 @@ export function MessagesPage({ isDraftRoute = false }: MessagesPageProps) {
 
     const trimmed = composerValue.trim();
     if (!trimmed) {
-      setSendError(t('messages:composer.errorEmpty'));
+      setSendError({ key: 'messages:composer.errorEmpty' });
       return;
     }
 
     if (trimmed.length > MAX_MESSAGE_LENGTH) {
-      setSendError(
-        t('messages:composer.errorTooLong', { max: MAX_MESSAGE_LENGTH }),
-      );
+      setSendError({
+        key: 'messages:composer.errorTooLong',
+        params: { max: MAX_MESSAGE_LENGTH },
+      });
       return;
     }
 
@@ -526,11 +569,12 @@ export function MessagesPage({ isDraftRoute = false }: MessagesPageProps) {
     try {
       const result = await sendMessage(conversationId, user.id, trimmed);
       if (result.error || !result.message) {
-        setSendError(
-          result.errorCode === '42501' || result.errorCode === 'P0001'
-            ? t('messages:composer.errorClosed')
-            : t('messages:composer.errorSendFailed'),
-        );
+        setSendError({
+          key:
+            result.errorCode === '42501' || result.errorCode === 'P0001'
+              ? 'messages:composer.errorClosed'
+              : 'messages:composer.errorSendFailed',
+        });
         return;
       }
 
@@ -557,14 +601,15 @@ export function MessagesPage({ isDraftRoute = false }: MessagesPageProps) {
 
     const trimmed = composerValue.trim();
     if (!trimmed) {
-      setSendError(t('messages:composer.errorEmpty'));
+      setSendError({ key: 'messages:composer.errorEmpty' });
       return;
     }
 
     if (trimmed.length > MAX_MESSAGE_LENGTH) {
-      setSendError(
-        t('messages:composer.errorTooLong', { max: MAX_MESSAGE_LENGTH }),
-      );
+      setSendError({
+        key: 'messages:composer.errorTooLong',
+        params: { max: MAX_MESSAGE_LENGTH },
+      });
       return;
     }
 
@@ -580,11 +625,12 @@ export function MessagesPage({ isDraftRoute = false }: MessagesPageProps) {
       });
 
       if (result.error || !result.conversationId) {
-        setSendError(
-          result.errorCode === '42501' || result.errorCode === 'P0001'
-            ? t('messages:composer.errorClosed')
-            : t('messages:composer.errorSendFailed'),
-        );
+        setSendError({
+          key:
+            result.errorCode === '42501' || result.errorCode === 'P0001'
+              ? 'messages:composer.errorClosed'
+              : 'messages:composer.errorSendFailed',
+        });
         return;
       }
 
@@ -735,7 +781,7 @@ export function MessagesPage({ isDraftRoute = false }: MessagesPageProps) {
           onComposerChange={setComposerValue}
           onSendMessage={handleSendInDraft}
           isSending={isSending}
-          sendError={sendError}
+          sendError={sendError ? translateMessage(t, sendError) : null}
         />
       );
     }
@@ -832,7 +878,7 @@ export function MessagesPage({ isDraftRoute = false }: MessagesPageProps) {
           onComposerChange={setComposerValue}
           onSendMessage={handleSendInThread}
           isSending={isSending}
-          sendError={sendError}
+          sendError={sendError ? translateMessage(t, sendError) : null}
         />
       );
     }

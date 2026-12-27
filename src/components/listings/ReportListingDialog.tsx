@@ -6,6 +6,10 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import {
+  translateMessage,
+  type TranslatableMessage,
+} from '@/lib/i18n-message';
+import {
   LISTING_REPORT_REASONS,
   REPORT_DETAILS_MAX_LENGTH,
   REPORT_OTHER_MIN_LENGTH,
@@ -58,9 +62,9 @@ function ReportListingDialogContent({
   const [reason, setReason] = React.useState<ListingReportReason | null>(null);
   const [details, setDetails] = React.useState('');
   const [isSubmitting, setIsSubmitting] = React.useState(false);
-  const [reasonError, setReasonError] = React.useState<string | null>(null);
-  const [detailsError, setDetailsError] = React.useState<string | null>(null);
-  const [submitError, setSubmitError] = React.useState<string | null>(null);
+  const [reasonError, setReasonError] = React.useState<TranslatableMessage | null>(null);
+  const [detailsError, setDetailsError] = React.useState<TranslatableMessage | null>(null);
+  const [submitError, setSubmitError] = React.useState<TranslatableMessage | null>(null);
 
   const panelRef = React.useRef<HTMLDivElement | null>(null);
   const closeButtonRef = React.useRef<HTMLButtonElement | null>(null);
@@ -147,26 +151,24 @@ function ReportListingDialogContent({
     setSubmitError(null);
 
     if (!reason) {
-      setReasonError(t('report.validation.reasonRequired'));
+      setReasonError({ key: 'report.validation.reasonRequired' });
       return;
     }
 
     const trimmedDetails = details.trim();
     if (trimmedDetails.length > REPORT_DETAILS_MAX_LENGTH) {
-      setDetailsError(
-        t('report.validation.detailsMaxLength', {
-          max: REPORT_DETAILS_MAX_LENGTH,
-        }),
-      );
+      setDetailsError({
+        key: 'report.validation.detailsMaxLength',
+        params: { max: REPORT_DETAILS_MAX_LENGTH },
+      });
       return;
     }
 
     if (reason === 'other' && trimmedDetails.length < REPORT_OTHER_MIN_LENGTH) {
-      setDetailsError(
-        t('report.validation.otherDetailsMinLength', {
-          min: REPORT_OTHER_MIN_LENGTH,
-        }),
-      );
+      setDetailsError({
+        key: 'report.validation.otherDetailsMinLength',
+        params: { min: REPORT_OTHER_MIN_LENGTH },
+      });
       return;
     }
 
@@ -194,29 +196,27 @@ function ReportListingDialogContent({
       }
 
       if (result.code === 'details_required_for_other') {
-        setDetailsError(
-          t('report.validation.otherDetailsMinLength', {
-            min: REPORT_OTHER_MIN_LENGTH,
-          }),
-        );
+        setDetailsError({
+          key: 'report.validation.otherDetailsMinLength',
+          params: { min: REPORT_OTHER_MIN_LENGTH },
+        });
         return;
       }
 
       if (result.code === 'details_too_long') {
-        setDetailsError(
-          t('report.validation.detailsMaxLength', {
-            max: REPORT_DETAILS_MAX_LENGTH,
-          }),
-        );
+        setDetailsError({
+          key: 'report.validation.detailsMaxLength',
+          params: { max: REPORT_DETAILS_MAX_LENGTH },
+        });
         return;
       }
 
       if (result.code === 'not_configured') {
-        setSubmitError(t('report.errors.notConfigured'));
+        setSubmitError({ key: 'report.errors.notConfigured' });
         return;
       }
 
-      setSubmitError(t('report.errors.submitFailed'));
+      setSubmitError({ key: 'report.errors.submitFailed' });
     } finally {
       isSubmittingRef.current = false;
       setIsSubmitting(false);
@@ -336,7 +336,7 @@ function ReportListingDialogContent({
                 className="flex items-center gap-1.5 text-xs font-medium text-destructive"
               >
                 <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
-                <span>{reasonError}</span>
+                <span>{translateMessage(t, reasonError)}</span>
               </p>
             )}
           </fieldset>
@@ -348,6 +348,11 @@ function ReportListingDialogContent({
                 {isOtherSelected
                   ? t('report.detailsLabelRequired')
                   : t('report.detailsLabelOptional')}
+                {isOtherSelected && (
+                  <span className="ml-0.5 text-destructive" aria-hidden="true">
+                    *
+                  </span>
+                )}
               </Label>
               <span
                 className={cn(
@@ -409,7 +414,7 @@ function ReportListingDialogContent({
                 className="flex items-center gap-1.5 text-xs font-medium text-destructive"
               >
                 <AlertCircle className="size-3.5 shrink-0" aria-hidden="true" />
-                <span>{detailsError}</span>
+                <span>{translateMessage(t, detailsError)}</span>
               </p>
             )}
           </div>
@@ -417,7 +422,7 @@ function ReportListingDialogContent({
           {submitError && (
             <Alert variant="destructive">
               <AlertCircle aria-hidden="true" />
-              <AlertDescription>{submitError}</AlertDescription>
+              <AlertDescription>{translateMessage(t, submitError)}</AlertDescription>
             </Alert>
           )}
 

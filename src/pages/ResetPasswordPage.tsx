@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/hooks/useAuth';
-import { mapAuthErrorToKey } from '@/lib/auth-errors';
+import { mapAuthErrorToKey, type AuthErrorKey } from '@/lib/auth-errors';
 
 interface ResetFieldErrors {
   newPassword?: string;
@@ -28,7 +28,7 @@ export function ResetPasswordPage() {
   const [newPassword, setNewPassword] = React.useState('');
   const [confirmPassword, setConfirmPassword] = React.useState('');
   const [fieldErrors, setFieldErrors] = React.useState<ResetFieldErrors>({});
-  const [formError, setFormError] = React.useState<string | null>(null);
+  const [formError, setFormError] = React.useState<AuthErrorKey | null>(null);
   const [submitting, setSubmitting] = React.useState(false);
   const [updated, setUpdated] = React.useState(false);
 
@@ -38,15 +38,15 @@ export function ResetPasswordPage() {
     const nextErrors: ResetFieldErrors = {};
 
     if (!newPassword) {
-      nextErrors.newPassword = t('validation.passwordRequired');
+      nextErrors.newPassword = 'validation.passwordRequired';
     } else if (newPassword.length < 8) {
-      nextErrors.newPassword = t('validation.passwordMinLength');
+      nextErrors.newPassword = 'validation.passwordMinLength';
     }
 
     if (!confirmPassword) {
-      nextErrors.confirmPassword = t('validation.confirmPasswordRequired');
+      nextErrors.confirmPassword = 'validation.confirmPasswordRequired';
     } else if (newPassword !== confirmPassword) {
-      nextErrors.confirmPassword = t('validation.passwordsMismatch');
+      nextErrors.confirmPassword = 'validation.passwordsMismatch';
     }
 
     setFieldErrors(nextErrors);
@@ -65,7 +65,7 @@ export function ResetPasswordPage() {
     try {
       const { error } = await updatePassword(newPassword);
       if (error) {
-        setFormError(t(`errors.${mapAuthErrorToKey(error)}`));
+        setFormError(mapAuthErrorToKey(error));
         return;
       }
       setUpdated(true);
@@ -76,7 +76,7 @@ export function ResetPasswordPage() {
 
   if (loading) {
     return (
-      <AuthLayout maxWidth="md">
+      <AuthLayout maxWidth="2xl">
         <div
           role="status"
           aria-live="polite"
@@ -91,7 +91,7 @@ export function ResetPasswordPage() {
 
   if (updated) {
     return (
-      <AuthLayout maxWidth="md">
+      <AuthLayout maxWidth="2xl">
         <Card>
           <CardHeader className="items-center text-center">
             <span className="mb-2 flex size-12 items-center justify-center rounded-full bg-offer-bg text-offer">
@@ -120,7 +120,7 @@ export function ResetPasswordPage() {
 
   if (!canReset) {
     return (
-      <AuthLayout maxWidth="md">
+      <AuthLayout maxWidth="2xl">
         <Card>
           <CardHeader className="items-center text-center">
             <span className="mb-2 flex size-12 items-center justify-center rounded-full bg-need-bg text-need">
@@ -148,7 +148,7 @@ export function ResetPasswordPage() {
   }
 
   return (
-    <AuthLayout maxWidth="md">
+    <AuthLayout maxWidth="2xl">
       <Card>
         <CardHeader>
           <h1 className="text-2xl leading-tight font-bold tracking-tight text-foreground">
@@ -161,7 +161,7 @@ export function ResetPasswordPage() {
           {formError && (
             <Alert variant="destructive">
               <AlertCircle aria-hidden="true" />
-              <AlertDescription>{formError}</AlertDescription>
+              <AlertDescription>{t(`errors.${formError}`)}</AlertDescription>
             </Alert>
           )}
 
@@ -187,7 +187,7 @@ export function ResetPasswordPage() {
               />
               {fieldErrors.newPassword ? (
                 <p id="reset-new-password-error" role="alert" className="text-xs text-destructive">
-                  {fieldErrors.newPassword}
+                  {t(fieldErrors.newPassword)}
                 </p>
               ) : (
                 <p id="reset-password-hint" className="text-xs text-muted-foreground">
@@ -223,7 +223,7 @@ export function ResetPasswordPage() {
                   role="alert"
                   className="text-xs text-destructive"
                 >
-                  {fieldErrors.confirmPassword}
+                  {t(fieldErrors.confirmPassword)}
                 </p>
               )}
             </div>

@@ -7,13 +7,16 @@ import {
   CheckCircle2,
   Info,
   Loader2,
+  Mail,
   MapPin,
+  Phone,
   ShieldCheck,
   Trash2,
-  User,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { AccountTypeSelector } from '@/components/auth/AccountTypeSelector';
+import { DeleteAccountDialog } from '@/components/dashboard/DeleteAccountDialog';
+import { ViberIcon, WhatsAppIcon } from '@/components/icons/SocialContactIcons';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import {
@@ -25,6 +28,7 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { ProfileAvatar } from '@/components/ui/profile-avatar';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import {
@@ -33,6 +37,7 @@ import {
   isValidBihRegion,
 } from '@/data/bih-locations';
 import { useAuth } from '@/hooks/useAuth';
+import { normalizePhoneInput } from '@/lib/contact-links';
 import {
   ACCEPTED_IMAGE_MIME_TYPES,
   AVATAR_IMAGE_COMPRESSION_OPTIONS,
@@ -138,16 +143,17 @@ export function ProfileSettingsTab() {
   >(null);
   const [avatarFeedback, setAvatarFeedback] = React.useState<{
     variant: 'success' | 'destructive';
-    message: string;
+    messageKey: string;
   } | null>(null);
 
   // Form state
   const [fieldErrors, setFieldErrors] = React.useState<SettingsFieldErrors>({});
   const [saveFeedback, setSaveFeedback] = React.useState<{
     variant: 'success' | 'destructive';
-    message: string;
+    messageKey: string;
   } | null>(null);
   const [saving, setSaving] = React.useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = React.useState(false);
 
   const hydratedProfileIdRef = React.useRef<string | null>(null);
   const hydratedContactsIdRef = React.useRef<string | null>(null);
@@ -242,7 +248,7 @@ export function ProfileSettingsTab() {
         await removeAvatarPaths([uploaded.path]);
         setAvatarFeedback({
           variant: 'destructive',
-          message: t('profile:dashboard.settings.avatar.uploadError'),
+          messageKey: 'profile:dashboard.settings.avatar.uploadError',
         });
         return;
       }
@@ -258,7 +264,7 @@ export function ProfileSettingsTab() {
 
       setAvatarFeedback({
         variant: 'success',
-        message: t('profile:dashboard.settings.avatar.uploadSuccess'),
+        messageKey: 'profile:dashboard.settings.avatar.uploadSuccess',
       });
     } catch (error) {
       if (uploadedPath) {
@@ -267,12 +273,12 @@ export function ProfileSettingsTab() {
       if (error instanceof ImageCompressionError) {
         setAvatarFeedback({
           variant: 'destructive',
-          message: t(`listings:photos.errors.${error.code}`),
+          messageKey: `listings:photos.errors.${error.code}`,
         });
       } else {
         setAvatarFeedback({
           variant: 'destructive',
-          message: t('profile:dashboard.settings.avatar.uploadError'),
+          messageKey: 'profile:dashboard.settings.avatar.uploadError',
         });
       }
     } finally {
@@ -302,7 +308,7 @@ export function ProfileSettingsTab() {
       if (error) {
         setAvatarFeedback({
           variant: 'destructive',
-          message: t('profile:dashboard.settings.avatar.removeError'),
+          messageKey: 'profile:dashboard.settings.avatar.removeError',
         });
         return;
       }
@@ -312,12 +318,12 @@ export function ProfileSettingsTab() {
 
       setAvatarFeedback({
         variant: 'success',
-        message: t('profile:dashboard.settings.avatar.removeSuccess'),
+        messageKey: 'profile:dashboard.settings.avatar.removeSuccess',
       });
     } catch {
       setAvatarFeedback({
         variant: 'destructive',
-        message: t('profile:dashboard.settings.avatar.removeError'),
+        messageKey: 'profile:dashboard.settings.avatar.removeError',
       });
     } finally {
       setAvatarBusy(null);
@@ -331,23 +337,23 @@ export function ProfileSettingsTab() {
     const trimmedContactEmail = contactEmail.trim();
 
     if (!trimmedName) {
-      nextErrors.displayName = t('auth:validation.displayNameRequired');
+      nextErrors.displayName = 'auth:validation.displayNameRequired';
     } else if (trimmedName.length < 2) {
-      nextErrors.displayName = t('auth:validation.displayNameMinLength');
+      nextErrors.displayName = 'auth:validation.displayNameMinLength';
     } else if (trimmedName.length > 100) {
-      nextErrors.displayName = t('auth:validation.displayNameMaxLength');
+      nextErrors.displayName = 'auth:validation.displayNameMaxLength';
     }
 
     if (bio.length > BIO_MAX_LENGTH) {
-      nextErrors.bio = t('auth:validation.bioMaxLength');
+      nextErrors.bio = 'auth:validation.bioMaxLength';
     }
 
     if (isOrganization && trimmedWebsite && !isValidHttpUrl(trimmedWebsite)) {
-      nextErrors.websiteUrl = t('auth:validation.websiteInvalid');
+      nextErrors.websiteUrl = 'auth:validation.websiteInvalid';
     }
 
     if (trimmedContactEmail && !EMAIL_PATTERN.test(trimmedContactEmail)) {
-      nextErrors.contactEmail = t('auth:validation.contactEmailInvalid');
+      nextErrors.contactEmail = 'auth:validation.contactEmailInvalid';
     }
 
     setFieldErrors(nextErrors);
@@ -365,7 +371,7 @@ export function ProfileSettingsTab() {
     if (!isSupabaseConfigured || !user) {
       setSaveFeedback({
         variant: 'destructive',
-        message: t('auth:errors.notConfigured'),
+        messageKey: 'auth:errors.notConfigured',
       });
       return;
     }
@@ -401,16 +407,23 @@ export function ProfileSettingsTab() {
       if (updateError) {
         setSaveFeedback({
           variant: 'destructive',
-          message: t('profile:dashboard.settings.saveError'),
+          messageKey: 'profile:dashboard.settings.saveError',
         });
         return;
       }
 
+      const formattedPhone = normalizePhoneInput(phone);
+      const formattedWhatsapp = normalizePhoneInput(whatsapp);
+      const formattedViber = normalizePhoneInput(viber);
+      setPhone(formattedPhone);
+      setWhatsapp(formattedWhatsapp);
+      setViber(formattedViber);
+
       const normalizedContacts: ProfileContactsInsert = {
         profile_id: user.id,
-        phone: toNullIfEmpty(phone),
-        whatsapp: toNullIfEmpty(whatsapp),
-        viber: toNullIfEmpty(viber),
+        phone: toNullIfEmpty(formattedPhone),
+        whatsapp: toNullIfEmpty(formattedWhatsapp),
+        viber: toNullIfEmpty(formattedViber),
         contact_email: toNullIfEmpty(contactEmail),
       };
 
@@ -429,7 +442,7 @@ export function ProfileSettingsTab() {
         if (contactsError) {
           setSaveFeedback({
             variant: 'destructive',
-            message: t('profile:dashboard.settings.saveError'),
+            messageKey: 'profile:dashboard.settings.saveError',
           });
           return;
         }
@@ -438,12 +451,12 @@ export function ProfileSettingsTab() {
       await refreshProfile();
       setSaveFeedback({
         variant: 'success',
-        message: t('profile:dashboard.settings.saveSuccess'),
+        messageKey: 'profile:dashboard.settings.saveSuccess',
       });
     } catch {
       setSaveFeedback({
         variant: 'destructive',
-        message: t('profile:dashboard.settings.saveError'),
+        messageKey: 'profile:dashboard.settings.saveError',
       });
     } finally {
       setSaving(false);
@@ -474,26 +487,18 @@ export function ProfileSettingsTab() {
               ) : (
                 <AlertCircle aria-hidden="true" />
               )}
-              <AlertDescription>{avatarFeedback.message}</AlertDescription>
+              <AlertDescription>{t(avatarFeedback.messageKey)}</AlertDescription>
             </Alert>
           )}
 
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-            {profile?.avatar_url ? (
-              <img
-                src={profile.avatar_url}
-                alt={profile.display_name}
-                className="size-20 shrink-0 rounded-full border border-border object-cover shadow-xs"
-              />
-            ) : (
-              <span className="flex size-20 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-secondary-foreground">
-                {isOrganization ? (
-                  <Building2 className="size-9" aria-hidden="true" />
-                ) : (
-                  <User className="size-9" aria-hidden="true" />
-                )}
-              </span>
-            )}
+            <ProfileAvatar
+              src={profile?.avatar_url}
+              alt={profile?.display_name ?? ''}
+              isOrganization={isOrganization}
+              className="size-20 border border-border shadow-xs"
+              iconClassName="size-9"
+            />
 
             <div className="flex flex-wrap items-center gap-2.5">
               <input
@@ -564,7 +569,7 @@ export function ProfileSettingsTab() {
             ) : (
               <AlertCircle aria-hidden="true" />
             )}
-            <AlertDescription>{saveFeedback.message}</AlertDescription>
+            <AlertDescription>{t(saveFeedback.messageKey)}</AlertDescription>
           </Alert>
         )}
 
@@ -631,7 +636,7 @@ export function ProfileSettingsTab() {
                   role="alert"
                   className="text-xs text-destructive"
                 >
-                  {fieldErrors.displayName}
+                  {t(fieldErrors.displayName)}
                 </p>
               )}
             </div>
@@ -752,7 +757,7 @@ export function ProfileSettingsTab() {
                 role="alert"
                 className="text-xs text-destructive"
               >
-                {fieldErrors.bio}
+                {t(fieldErrors.bio)}
               </p>
             )}
           </CardContent>
@@ -870,7 +875,7 @@ export function ProfileSettingsTab() {
                     role="alert"
                     className="text-xs text-destructive"
                   >
-                    {fieldErrors.websiteUrl}
+                    {t(fieldErrors.websiteUrl)}
                   </p>
                 )}
               </div>
@@ -916,8 +921,9 @@ export function ProfileSettingsTab() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="settings-phone">
-                  {t('auth:onboarding.fields.phone')}
+                <Label htmlFor="settings-phone" className="inline-flex items-center gap-1.5">
+                  <Phone className="size-3.5 text-muted-foreground" aria-hidden="true" />
+                  <span>{t('auth:onboarding.fields.phone')}</span>
                 </Label>
                 <Input
                   id="settings-phone"
@@ -928,13 +934,15 @@ export function ProfileSettingsTab() {
                   placeholder={t('auth:onboarding.fields.phonePlaceholder')}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
+                  onBlur={() => setPhone((prev) => normalizePhoneInput(prev))}
                   disabled={saving}
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="settings-whatsapp">
-                  {t('auth:onboarding.fields.whatsapp')}
+                <Label htmlFor="settings-whatsapp" className="inline-flex items-center gap-1.5">
+                  <WhatsAppIcon className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <span>{t('auth:onboarding.fields.whatsapp')}</span>
                 </Label>
                 <Input
                   id="settings-whatsapp"
@@ -944,13 +952,15 @@ export function ProfileSettingsTab() {
                   placeholder={t('auth:onboarding.fields.whatsappPlaceholder')}
                   value={whatsapp}
                   onChange={(e) => setWhatsapp(e.target.value)}
+                  onBlur={() => setWhatsapp((prev) => normalizePhoneInput(prev))}
                   disabled={saving}
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="settings-viber">
-                  {t('auth:onboarding.fields.viber')}
+                <Label htmlFor="settings-viber" className="inline-flex items-center gap-1.5">
+                  <ViberIcon className="size-3.5 text-purple-600 dark:text-purple-400" />
+                  <span>{t('auth:onboarding.fields.viber')}</span>
                 </Label>
                 <Input
                   id="settings-viber"
@@ -960,13 +970,15 @@ export function ProfileSettingsTab() {
                   placeholder={t('auth:onboarding.fields.viberPlaceholder')}
                   value={viber}
                   onChange={(e) => setViber(e.target.value)}
+                  onBlur={() => setViber((prev) => normalizePhoneInput(prev))}
                   disabled={saving}
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="settings-contact-email">
-                  {t('auth:onboarding.fields.contactEmail')}
+                <Label htmlFor="settings-contact-email" className="inline-flex items-center gap-1.5">
+                  <Mail className="size-3.5 text-muted-foreground" aria-hidden="true" />
+                  <span>{t('auth:onboarding.fields.contactEmail')}</span>
                 </Label>
                 <Input
                   id="settings-contact-email"
@@ -1001,7 +1013,7 @@ export function ProfileSettingsTab() {
                     role="alert"
                     className="text-xs text-destructive"
                   >
-                    {fieldErrors.contactEmail}
+                    {t(fieldErrors.contactEmail)}
                   </p>
                 )}
               </div>
@@ -1025,6 +1037,38 @@ export function ProfileSettingsTab() {
           </Button>
         </div>
       </form>
+
+      {/* Danger Zone: Permanent Account Deletion */}
+      <Card className="border-destructive/40">
+        <CardHeader>
+          <div className="flex items-center gap-2 text-destructive">
+            <AlertTriangle className="size-4" aria-hidden="true" />
+            <CardTitle className="text-destructive">
+              {t('profile:dashboard.settings.dangerZone.title')}
+            </CardTitle>
+          </div>
+          <CardDescription>
+            {t('profile:dashboard.settings.dangerZone.description')}
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Button
+            type="button"
+            variant="destructive"
+            disabled={!isSupabaseConfigured || saving || avatarBusy !== null}
+            onClick={() => setDeleteDialogOpen(true)}
+            className="min-h-11 w-full sm:min-h-9 sm:w-auto"
+          >
+            <Trash2 aria-hidden="true" />
+            <span>{t('profile:dashboard.settings.dangerZone.deleteButton')}</span>
+          </Button>
+        </CardContent>
+      </Card>
+
+      <DeleteAccountDialog
+        open={deleteDialogOpen}
+        onClose={() => setDeleteDialogOpen(false)}
+      />
     </div>
   );
 }

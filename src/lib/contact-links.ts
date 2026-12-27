@@ -41,6 +41,89 @@ export function normalizeInternationalDigits(raw: string | null | undefined): st
 }
 
 /**
+ * Formats a Bosnia & Herzegovina or international phone number into a clean,
+ * standardized display string (e.g., `061123456` or `+38761123456` -> `+387 61 123 456`,
+ * `0611234567` -> `+387 61 123 4567`, while preserving non-BiH `+...` numbers cleanly).
+ */
+export function formatPhoneNumberDisplay(raw: string | null | undefined): string {
+  if (!raw) {
+    return '';
+  }
+
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return '';
+  }
+
+  const digitsOnly = trimmed.replace(/\D/g, '');
+  if (digitsOnly.length < MIN_PHONE_DIGITS) {
+    return trimmed;
+  }
+
+  let internationalDigits: string | null = null;
+  if (trimmed.startsWith('+')) {
+    internationalDigits = digitsOnly;
+  } else if (digitsOnly.startsWith('00') && digitsOnly.length > 2) {
+    internationalDigits = digitsOnly.slice(2);
+  } else if (digitsOnly.startsWith('0') && digitsOnly.length >= 8 && digitsOnly.length <= 10) {
+    internationalDigits = `387${digitsOnly.slice(1)}`;
+  } else if (digitsOnly.startsWith('387') && digitsOnly.length >= 11 && digitsOnly.length <= 12) {
+    internationalDigits = digitsOnly;
+  }
+
+  if (!internationalDigits) {
+    return trimmed.replace(/\s+/g, ' ');
+  }
+
+  // Bosnia & Herzegovina (+387)
+  if (internationalDigits.startsWith('387')) {
+    const subscriber = internationalDigits.slice(3);
+    if (subscriber.length === 8) {
+      return `+387 ${subscriber.slice(0, 2)} ${subscriber.slice(2, 5)} ${subscriber.slice(5)}`;
+    }
+    if (subscriber.length === 9) {
+      return `+387 ${subscriber.slice(0, 2)} ${subscriber.slice(2, 5)} ${subscriber.slice(5)}`;
+    }
+    if (subscriber.length >= 6) {
+      return `+387 ${subscriber.slice(0, 2)} ${subscriber.slice(2)}`;
+    }
+    return `+387 ${subscriber}`.trim();
+  }
+
+  // Non-BiH international number: preserve leading `+` and clean spacing
+  if (trimmed.startsWith('+') && /[\s-]/.test(trimmed)) {
+    const cleaned = trimmed.replace(/[^\d+\s-]/g, '').replace(/[\s-]+/g, ' ').trim();
+    if (cleaned.startsWith('+')) {
+      return cleaned;
+    }
+  }
+
+  // Group compact non-BiH international digits cleanly
+  if (internationalDigits.length >= 8 && internationalDigits.length <= 15) {
+    const countryLen =
+      internationalDigits.startsWith('1') || internationalDigits.startsWith('7') ? 1 : 2;
+    const country = internationalDigits.slice(0, countryLen);
+    const rest = internationalDigits.slice(countryLen);
+    const groups = rest.match(/.{1,3}/g) ?? [rest];
+    if (groups.length > 1 && groups[groups.length - 1].length === 1) {
+      const last = groups.pop()!;
+      groups[groups.length - 1] += last;
+    }
+    return `+${country} ${groups.join(' ')}`;
+  }
+
+  return `+${internationalDigits}`;
+}
+
+/**
+ * Normalizes a phone input string (e.g., on blur or form submit) into the
+ * standardized display format. Returns an empty string for blank input.
+ */
+export function normalizePhoneInput(raw: string): string {
+  return formatPhoneNumberDisplay(raw);
+}
+
+/**
  * Formats a safe `tel:` href from a raw phone string.
  */
 export function formatTelHref(raw: string | null | undefined): string | null {
@@ -123,7 +206,7 @@ export function buildDirectContactLinks(
       links.push({
         channel: 'phone',
         href,
-        displayValue: contacts.phone.trim(),
+        displayValue: formatPhoneNumberDisplay(contacts.phone),
         isExternalHttp: false,
       });
     }
@@ -135,7 +218,7 @@ export function buildDirectContactLinks(
       links.push({
         channel: 'whatsapp',
         href,
-        displayValue: contacts.whatsapp.trim(),
+        displayValue: formatPhoneNumberDisplay(contacts.whatsapp),
         isExternalHttp: true,
       });
     }
@@ -147,7 +230,7 @@ export function buildDirectContactLinks(
       links.push({
         channel: 'viber',
         href,
-        displayValue: contacts.viber.trim(),
+        displayValue: formatPhoneNumberDisplay(contacts.viber),
         isExternalHttp: false,
       });
     }

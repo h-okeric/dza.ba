@@ -18,6 +18,11 @@ import { MessageComposer } from '@/components/messages/MessageComposer';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { ProfileAvatar } from '@/components/ui/profile-avatar';
+import {
+  getListingStatusBadgeClasses,
+  UNVERIFIED_ORG_BADGE_CLASSES,
+} from '@/lib/badge-styles';
 import { getEffectiveStatus } from '@/lib/listing-detail';
 import {
   isListingOpenForMessaging,
@@ -40,19 +45,6 @@ export interface ChatThreadProps {
   onSendMessage: () => Promise<void> | void;
   isSending: boolean;
   sendError: string | null;
-}
-
-function getStatusBadgeClasses(status: ListingStatus): string {
-  switch (status) {
-    case 'active':
-      return 'border-offer-border bg-offer-bg/70 text-offer-foreground';
-    case 'reserved':
-      return 'border-need-border bg-need-bg/75 text-need-foreground';
-    case 'fulfilled':
-      return 'border-border bg-muted text-muted-foreground';
-    case 'expired':
-      return 'border-destructive/30 bg-destructive/10 text-destructive';
-  }
 }
 
 function formatMessageTimestamp(isoDate: string, language: string): string {
@@ -115,6 +107,7 @@ export function ChatThread({
   const [safetyTipDismissed, setSafetyTipDismissed] = React.useState<boolean>(
     getInitialSafetyTipDismissed,
   );
+  const [failedCoverSrc, setFailedCoverSrc] = React.useState<string | null>(null);
 
   const messagesEndRef = React.useRef<HTMLDivElement | null>(null);
 
@@ -186,10 +179,11 @@ export function ChatThread({
 
           {/* Listing Thumbnail */}
           <div className="size-11 shrink-0 overflow-hidden rounded-lg border border-border bg-muted sm:size-12">
-            {coverImage ? (
+            {coverImage && failedCoverSrc !== coverImage ? (
               <img
                 src={coverImage}
                 alt=""
+                onError={() => setFailedCoverSrc(coverImage)}
                 className="size-full object-cover"
               />
             ) : listing ? (
@@ -211,8 +205,15 @@ export function ChatThread({
           </div>
 
           <div className="min-w-0 flex-1 space-y-1">
-            {/* Other Participant Name + Verification/Account Badge */}
+            {/* Other Participant Avatar + Name + Verification/Account Badge */}
             <div className="flex flex-wrap items-center gap-1.5">
+              <ProfileAvatar
+                src={otherParticipant?.avatar_url}
+                alt=""
+                isOrganization={isOrganization}
+                className="size-6 border border-border"
+                iconClassName="size-3.5"
+              />
               <h2 className="truncate text-sm font-semibold text-foreground sm:text-base">
                 {otherParticipant?.id ? (
                   <Link
@@ -235,7 +236,10 @@ export function ChatThread({
                 ) : (
                   <Badge
                     variant="outline"
-                    className="border-border bg-muted/60 px-1.5 py-0 text-[10px] text-muted-foreground"
+                    className={cn(
+                      'px-1.5 py-0 text-[10px]',
+                      UNVERIFIED_ORG_BADGE_CLASSES,
+                    )}
                   >
                     <Info className="size-3" aria-hidden="true" />
                     <span>{t('common:listings.unverifiedOrg')}</span>
@@ -269,7 +273,7 @@ export function ChatThread({
                     variant="outline"
                     className={cn(
                       'px-1.5 py-0 text-[10px]',
-                      getStatusBadgeClasses(effectiveStatus),
+                      getListingStatusBadgeClasses(effectiveStatus),
                     )}
                   >
                     <Clock className="size-2.5" aria-hidden="true" />

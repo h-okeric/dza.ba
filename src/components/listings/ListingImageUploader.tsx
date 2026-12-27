@@ -12,6 +12,10 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
+  translateMessage,
+  type TranslatableMessage,
+} from '@/lib/i18n-message';
+import {
   ACCEPTED_IMAGE_MIME_TYPES,
   compressImageFile,
   formatFileSize,
@@ -70,7 +74,7 @@ export function ListingImageUploader<T extends ListingPhotoItem = UploadedImageI
 
   const [isDragging, setIsDragging] = React.useState(false);
   const [compressing, setCompressing] = React.useState(false);
-  const [errors, setErrors] = React.useState<string[]>([]);
+  const [errors, setErrors] = React.useState<TranslatableMessage[]>([]);
 
   // Track mount status and revoke any object URLs still owned by this component on unmount
   React.useEffect(() => {
@@ -98,15 +102,15 @@ export function ListingImageUploader<T extends ListingPhotoItem = UploadedImageI
         return;
       }
 
-      const nextErrors: string[] = [];
+      const nextErrors: TranslatableMessage[] = [];
       if (remainingSlots <= 0) {
-        setErrors([t('photos.errors.maxExceeded', { max: maxImages })]);
+        setErrors([{ key: 'photos.errors.maxExceeded', params: { max: maxImages } }]);
         return;
       }
 
       const filesToProcess = incoming.slice(0, remainingSlots);
       if (incoming.length > remainingSlots) {
-        nextErrors.push(t('photos.errors.maxExceeded', { max: maxImages }));
+        nextErrors.push({ key: 'photos.errors.maxExceeded', params: { max: maxImages } });
       }
 
       setCompressing(true);
@@ -141,9 +145,9 @@ export function ListingImageUploader<T extends ListingPhotoItem = UploadedImageI
               return;
             }
             if (error instanceof ImageCompressionError) {
-              nextErrors.push(t(`photos.errors.${error.code}`));
+              nextErrors.push({ key: `photos.errors.${error.code}` });
             } else {
-              nextErrors.push(t('photos.errors.encode_failed'));
+              nextErrors.push({ key: 'photos.errors.encode_failed' });
             }
           }
         }
@@ -157,8 +161,16 @@ export function ListingImageUploader<T extends ListingPhotoItem = UploadedImageI
             [...prev, ...(newlyCompressed as unknown as T[])].slice(0, maxImages),
           );
         }
-        // Deduplicate identical error messages when user drops multiple invalid files
-        setErrors(Array.from(new Set(nextErrors)));
+        // Deduplicate identical error keys when user drops multiple invalid files
+        const seen = new Set<string>();
+        const uniqueErrors = nextErrors.filter((item) => {
+          if (seen.has(item.key)) {
+            return false;
+          }
+          seen.add(item.key);
+          return true;
+        });
+        setErrors(uniqueErrors);
       } finally {
         if (isMountedRef.current) {
           setCompressing(false);
@@ -169,7 +181,7 @@ export function ListingImageUploader<T extends ListingPhotoItem = UploadedImageI
         onCompressingChangeRef.current?.(false);
       }
     },
-    [disabled, maxImages, onChange, remainingSlots, t],
+    [disabled, maxImages, onChange, remainingSlots],
   );
 
   const handleFileInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -316,8 +328,8 @@ export function ListingImageUploader<T extends ListingPhotoItem = UploadedImageI
           <AlertCircle aria-hidden="true" />
           <AlertDescription>
             <ul className="list-disc space-y-1 pl-4">
-              {errors.map((message) => (
-                <li key={message}>{message}</li>
+              {errors.map((err) => (
+                <li key={err.key}>{translateMessage(t, err)}</li>
               ))}
             </ul>
           </AlertDescription>

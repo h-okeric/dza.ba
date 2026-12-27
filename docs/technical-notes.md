@@ -303,4 +303,19 @@
 
 ---
 
-*(Tasks 14–18 will be appended here automatically as each milestone is completed.)*
+## Task 14 & Task 15 — Live Functional Testing, Bug Fixes & Post-Test Enhancements
+- **Functionalities Added / Refined:**
+  - Conducted a 9-phase live end-to-end functional test on the deployed Vercel + Supabase Frankfurt stack (`docs/qa-functional-testing.md`), switched from the Supabase ↔ Vercel Marketplace integration to clean manual `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` Config variables and manual Auth URL allowlists.
+  - Added **key-based live i18n error/warning re-translation** (`src/lib/i18n-message.ts`), `email_address_invalid` (`400`) auth error mapping, wider `max-w-2xl` `AuthLayout`, removal of `"(optional)"` suffixes, `ProfileAvatar` with `onError` fallback + `MessagesPage` participant refresh, WCAG AA high-contrast Unverified Org & Status badges (`src/lib/badge-styles.ts`), WhatsApp/Viber SVG icons + automatic BiH/international phone formatting (`src/lib/contact-links.ts`).
+  - Simplified Goods condition to mandatory **`New` / `Used`** (migrating legacy rows), added optional **`quantity` (`1–999`) + `"No fixed limit"` (`is_unlimited`)** with DB mutual-exclusivity constraints, and added **self-service permanent Account Deletion** (`DeleteAccountDialog` + `public.delete_my_account()` RPC + Storage cleanup).
+- **Technologies & Methods:**
+  - PostgreSQL idempotent schema migration (`202612270001_task15_schema_updates.sql`), `SECURITY DEFINER` RPC with `set search_path = public, auth` and `auth.uid()` guard, `ON DELETE CASCADE` integrity across all 7 public tables, and React Router public-route navigation prior to local `signOut` to avoid `<ProtectedRoute>` redirect races.
+- **Likely Defense Q&A:**
+  - *Q: How do you let a user permanently delete their Supabase Auth account from a static SPA without exposing the `service_role` key?*
+    - **A:** We created a `SECURITY DEFINER` PostgreSQL function `public.delete_my_account()` that checks `auth.uid() is not null`, deletes only `auth.users where id = auth.uid()` (relying on `ON DELETE CASCADE` across all 7 tables), revokes execute from `public`/`anon`, and grants execute only to `authenticated`. The browser first performs best-effort Storage cleanup (`avatars` & `listing-images`) via the Storage API while still authenticated, calls the RPC, navigates to `/`, and clears the local session.
+  - *Q: Why did active error messages stay in the old language when switching EN ↔ BS, and how did you fix it?*
+    - **A:** Previously some form states stored the already-translated string (`t(...)`). We introduced a lightweight `TranslatableMessage` (`{ key, params }`) pattern so state holds translation keys and `t()` runs during render, making every alert re-translate live.
+
+---
+
+*(Tasks 16–18 will be appended here automatically as each milestone is completed.)*

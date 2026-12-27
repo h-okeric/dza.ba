@@ -49,11 +49,9 @@ export type ServiceCategory =
 
 export type ListingCategory = GoodsCategory | ServiceCategory;
 
-export type GoodsCondition =
-  | 'new'
-  | 'like_new'
-  | 'used'
-  | 'needs_minor_repair';
+export type GoodsCondition = 'new' | 'used';
+
+export type ListingCondition = GoodsCondition;
 
 export type ListingStatus = 'active' | 'reserved' | 'fulfilled' | 'expired';
 
@@ -154,6 +152,8 @@ export type Listing = {
   description: string | null;
   category: ListingCategory;
   condition: GoodsCondition | null;
+  quantity: number | null;
+  is_unlimited: boolean;
   is_remote: boolean;
   region: BihRegion | null;
   city: string | null;
@@ -177,6 +177,8 @@ export type ListingInsert = {
   description?: string | null;
   category: ListingCategory;
   condition?: GoodsCondition | null;
+  quantity?: number | null;
+  is_unlimited?: boolean;
   is_remote?: boolean;
   region?: BihRegion | null;
   city?: string | null;
@@ -200,6 +202,8 @@ export type ListingUpdate = {
   description?: string | null;
   category?: ListingCategory;
   condition?: GoodsCondition | null;
+  quantity?: number | null;
+  is_unlimited?: boolean;
   is_remote?: boolean;
   region?: BihRegion | null;
   city?: string | null;
@@ -457,6 +461,10 @@ export type Database = {
           p_conversation_id: string;
         };
         Returns: number;
+      };
+      delete_my_account: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
       };
     };
     Enums: Record<string, never>;

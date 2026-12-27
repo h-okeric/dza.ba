@@ -252,5 +252,39 @@
 
 ---
 
+### 2026-12-27 — Task 14: Step-by-Step Live Functional Testing (User-Conducted)
+- **Status:** Complete (`[x]` in `docs/roadmap.md`)
+- **Summary:** Created the 9-phase live functional testing playbook (`docs/qa-functional-testing.md`). User disconnected the Supabase ↔ Vercel Marketplace integration in favor of clean manual `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` Config env vars and manual Auth URL allowlists, tested the live deployment end-to-end, and logged 12 findings (bugs, UX polish, and product enhancements) for Task 15 plus a post-Task 15 UI recoloring discussion.
+- **Key Findings Logged for Task 15:**
+  - **Bugs / Fixes:** Auth `email_address_invalid` (`400`) mapped to generic error; active warnings/errors don't re-translate on live EN ↔ BS switch; deleted profile avatar persisted in open conversations (investigate caching/rendering).
+  - **UX Polish:** Widen `AuthLayout` card to match `/onboarding` width; remove `"(optional)"` suffixes (keep red `*` for mandatory fields); boost contrast/visibility of Unverified Org badge (amber/orange) and `Active`/`Reserved`/`Fulfilled` status badges; add WhatsApp & Viber icons + automatic standardized phone formatting.
+  - **Product Enhancements (Pending Quick Sign-Off):** Optional quantity/count + ongoing/no-limit toggle for services; simplify Goods condition to mandatory `New` / `Used`; EN/BS tabbed drafting for bilingual text fields.
+- **Key Files:**
+  - `docs/qa-functional-testing.md`, `docs/roadmap.md`, `docs/project-history.md`
+
+---
+
+### 2026-12-27 — Task 15: Live Functional Test Bug Fixes & Approved Enhancements
+- **Status:** Complete (`[x]` in `docs/roadmap.md`, ready to commit)
+- **Summary:** Resolved all bugs, UX friction points, and approved enhancements from Task 14 live functional testing, plus self-service permanent account deletion. Passed `qa-reviewer` audit (`typecheck`, `lint`, `build`, 100% EN/BS parity, SQL/RLS/RPC security) after fixing 1 Medium `<ProtectedRoute>` redirect race on account deletion and 1 Low ternary cleanup.
+- **Key Decisions:**
+  - **Database Migration (`202612270001_task15_schema_updates.sql`):** Migrated legacy Goods `condition` values (`like_new`, `needs_minor_repair`, `null`) to `'used'` and enforced mandatory `'new' | 'used'` for Goods (`null` for Services); added mutually exclusive `quantity` (`1..999`) + `is_unlimited` (*"No fixed limit"* / *"Bez fiksnog broja"*); added `SECURITY DEFINER` `public.delete_my_account()` RPC (`auth.uid()` guard, `REVOKE` from `public, anon`, `GRANT` to `authenticated`, verified `ON DELETE CASCADE` across all 7 public tables).
+  - **Key-Based Live Warning Re-Translation:** Introduced `src/lib/i18n-message.ts` (`TranslatableMessage`) and refactored error/feedback state across auth, listing forms, dialogs, dashboard, and messaging so switching EN ↔ BS immediately re-translates visible alerts.
+  - **Avatar Fallback & Refresh:** Added reusable `ProfileAvatar` (`onError` fallback to icon) across header, dashboard, profiles, listing detail, and chat, and added silent participant refresh on thread open/focus in `MessagesPage`.
+  - **UX & Accessibility Polish:** Widened `AuthLayout` to `max-w-2xl` (matching `/onboarding`), mapped `email_address_invalid` (`400`) to `invalidEmail`, removed `"(optional)"` suffixes (relying on red `*`), upgraded Unverified Org & Listing Status badges to WCAG AA high-contrast palettes (`src/lib/badge-styles.ts`), and added WhatsApp/Viber SVG icons + automatic BiH/international phone formatting (`src/lib/contact-links.ts`).
+  - **Self-Service Account Deletion:** Added Danger Zone + accessible `DeleteAccountDialog` in `/dashboard?tab=settings` with `DELETE`/`OBRIŠI` confirmation, best-effort Storage cleanup (`avatars` + `listing-images`) prior to `delete_my_account()`, safe navigation to `/` *before* local `signOut`, and dismissible confirmation banner on `HomePage`.
+  - **Deferred Post-v1:** Recorded bilingual EN/BS tabbed drafting for user-generated content in `docs/requirements.md` §8.
+- **Key Files:**
+  - `supabase/migrations/202612270001_task15_schema_updates.sql`, `supabase/README.md`, `src/types/database.ts`
+  - `src/lib/{i18n-message,badge-styles,auth-errors,contact-links,profiles}.ts`
+  - `src/components/ui/profile-avatar.tsx`, `src/components/icons/SocialContactIcons.tsx`, `src/components/dashboard/DeleteAccountDialog.tsx`
+  - `src/components/auth/AuthLayout.tsx`, `src/components/dashboard/{ProfileSettingsTab,MyListingsTab,SavedListingsTab}.tsx`
+  - `src/components/messages/{ConversationList,ChatThread}.tsx`, `src/components/listings/{ListingCard,ListingImageUploader,ReportListingDialog}.tsx`
+  - `src/pages/{HomePage,LoginPage,SignupPage,ForgotPasswordPage,ResetPasswordPage,OnboardingPage,CreateListingPage,EditListingPage,ListingDetailPage,MessagesPage,DashboardPage,PublicProfilePage}.tsx`
+  - `src/locales/{en,bs}/{auth,common,listings,profile}.json`
+
+---
+
 ## Upcoming
-- **Next Task:** Task 14 — Step-by-Step Live Functional Testing (User-Conducted) (`docs/roadmap.md`)
+- **Next Discussion:** Complete UI Recoloring (user-requested before Task 16)
+- **Next Roadmap Task:** Task 16 — Live Chaos & Adversarial Testing (User-Conducted) (`docs/roadmap.md`)

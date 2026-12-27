@@ -10,7 +10,6 @@ import {
   Loader2,
   Mail,
   MapPin,
-  MessageCircle,
   Package,
   Phone,
   RefreshCw,
@@ -20,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ViberIcon, WhatsAppIcon } from '@/components/icons/SocialContactIcons';
 import {
   ListingImageUploader,
   type ListingPhotoItem,
@@ -45,6 +45,7 @@ import {
   isValidGoodsCondition,
 } from '@/data/listing-categories';
 import { useAuth } from '@/hooks/useAuth';
+import { formatPhoneNumberDisplay } from '@/lib/contact-links';
 import { fetchListingDetail, type ListingDetail } from '@/lib/listing-detail';
 import {
   removeListingImagePaths,
@@ -66,11 +67,15 @@ import type {
 const TITLE_MIN_LENGTH = 3;
 const TITLE_MAX_LENGTH = 140;
 const DESCRIPTION_MAX_LENGTH = 3000;
+const QUANTITY_MIN = 1;
+const QUANTITY_MAX = 999;
 const MAX_PHOTOS = 4;
 
 interface EditListingFieldErrors {
   title?: string;
   category?: string;
+  condition?: string;
+  quantity?: string;
   description?: string;
   region?: string;
   city?: string;
@@ -119,6 +124,8 @@ export function EditListingPage() {
   const [title, setTitle] = React.useState('');
   const [category, setCategory] = React.useState<ListingCategory | ''>('');
   const [condition, setCondition] = React.useState<GoodsCondition | ''>('');
+  const [quantityInput, setQuantityInput] = React.useState('');
+  const [isUnlimited, setIsUnlimited] = React.useState(false);
   const [description, setDescription] = React.useState('');
 
   // Location
@@ -198,6 +205,8 @@ export function EditListingPage() {
       setTitle(loaded.title);
       setCategory(loaded.category);
       setCondition(loaded.condition ?? '');
+      setQuantityInput(loaded.quantity !== null ? String(loaded.quantity) : '');
+      setIsUnlimited(Boolean(loaded.is_unlimited));
       setDescription(loaded.description ?? '');
       setIsRemote(loaded.is_remote);
       setRegion(loaded.region ?? '');
@@ -250,7 +259,11 @@ export function EditListingPage() {
     } else {
       setIsRemote(false);
     }
-    setFieldErrors((prev) => ({ ...prev, category: undefined }));
+    setFieldErrors((prev) => ({
+      ...prev,
+      category: undefined,
+      condition: undefined,
+    }));
   };
 
   const handleRegionChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
@@ -284,33 +297,50 @@ export function EditListingPage() {
     const trimmedTitle = title.trim();
 
     if (!trimmedTitle) {
-      nextErrors.title = t('listings:create.validation.titleRequired');
+      nextErrors.title = 'listings:create.validation.titleRequired';
     } else if (trimmedTitle.length < TITLE_MIN_LENGTH) {
-      nextErrors.title = t('listings:create.validation.titleMinLength');
+      nextErrors.title = 'listings:create.validation.titleMinLength';
     } else if (trimmedTitle.length > TITLE_MAX_LENGTH) {
-      nextErrors.title = t('listings:create.validation.titleMaxLength');
+      nextErrors.title = 'listings:create.validation.titleMaxLength';
     }
 
     if (category === '' || !isCategoryForKind(kind, category)) {
-      nextErrors.category = t('listings:create.validation.categoryRequired');
+      nextErrors.category = 'listings:create.validation.categoryRequired';
+    }
+
+    if (kind === 'goods' && !isValidGoodsCondition(condition)) {
+      nextErrors.condition = 'listings:create.validation.conditionRequired';
+    }
+
+    const trimmedQuantity = quantityInput.trim();
+    if (!isUnlimited && trimmedQuantity !== '') {
+      const parsedQuantity = Number(trimmedQuantity);
+      if (
+        !/^\d+$/.test(trimmedQuantity) ||
+        !Number.isInteger(parsedQuantity) ||
+        parsedQuantity < QUANTITY_MIN ||
+        parsedQuantity > QUANTITY_MAX
+      ) {
+        nextErrors.quantity = 'listings:create.validation.quantityRange';
+      }
     }
 
     if (description.length > DESCRIPTION_MAX_LENGTH) {
-      nextErrors.description = t('listings:create.validation.descriptionMaxLength');
+      nextErrors.description = 'listings:create.validation.descriptionMaxLength';
     }
 
     if (isLocationRequired) {
       if (region === '') {
-        nextErrors.region = t('listings:create.validation.regionRequired');
+        nextErrors.region = 'listings:create.validation.regionRequired';
       }
       if (!city.trim()) {
-        nextErrors.city = t('listings:create.validation.cityRequired');
+        nextErrors.city = 'listings:create.validation.cityRequired';
       }
     }
 
     setFieldErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
-      setFormError(t('listings:create.validation.fixErrors'));
+      setFormError('listings:create.validation.fixErrors');
       return false;
     }
 
@@ -330,7 +360,7 @@ export function EditListingPage() {
     }
 
     if (!isSupabaseConfigured) {
-      setFormError(t('listings:create.errors.notConfigured'));
+      setFormError('listings:create.errors.notConfigured');
       return;
     }
 
@@ -373,7 +403,7 @@ export function EditListingPage() {
             finalImageUrls.push(uploaded.publicUrl);
           } catch {
             await removeListingImagePaths(newlyUploadedPaths);
-            setFormError(t('listings:create.errors.uploadFailed'));
+            setFormError('listings:create.errors.uploadFailed');
             return;
           }
         }
@@ -389,6 +419,13 @@ export function EditListingPage() {
         description.trim().length > 0 ? description.trim() : null;
       const normalizedCondition: GoodsCondition | null =
         kind === 'goods' && condition !== '' ? condition : null;
+      const trimmedQuantity = quantityInput.trim();
+      const normalizedQuantity: number | null = isUnlimited
+        ? null
+        : trimmedQuantity !== ''
+          ? Number.parseInt(trimmedQuantity, 10)
+          : null;
+      const normalizedIsUnlimited = Boolean(isUnlimited);
       const effectiveIsRemote = kind === 'service' ? isRemote : false;
 
       const payload: ListingUpdate = {
@@ -398,6 +435,8 @@ export function EditListingPage() {
         description: normalizedDescription,
         category,
         condition: normalizedCondition,
+        quantity: normalizedQuantity,
+        is_unlimited: normalizedIsUnlimited,
         is_remote: effectiveIsRemote,
         region: normalizedRegion,
         city: normalizedCity,
@@ -419,7 +458,7 @@ export function EditListingPage() {
       if (updateError || !updatedRow) {
         // 3. DB update failed (or row was deleted elsewhere) — clean up newly uploaded photos so no orphans remain
         await removeListingImagePaths(newlyUploadedPaths);
-        setFormError(t('listings:edit.errors.updateFailed'));
+        setFormError('listings:edit.errors.updateFailed');
         return;
       }
 
@@ -442,7 +481,7 @@ export function EditListingPage() {
       });
     } catch {
       await removeListingImagePaths(newlyUploadedPaths);
-      setFormError(t('listings:edit.errors.updateFailed'));
+      setFormError('listings:edit.errors.updateFailed');
     } finally {
       setSavePhase('idle');
     }
@@ -545,45 +584,54 @@ export function EditListingPage() {
     key: 'phone' | 'whatsapp' | 'viber' | 'email';
     label: string;
     value: string | null | undefined;
+    displayValue: string | null;
     checked: boolean;
     onChange: (checked: boolean) => void;
-    icon: typeof Phone;
+    renderIcon: () => React.ReactNode;
   }> = [
     {
       id: 'edit-share-phone',
       key: 'phone',
       label: t('listings:create.contacts.channels.phone'),
       value: activeContacts?.phone,
+      displayValue: activeContacts?.phone ? formatPhoneNumberDisplay(activeContacts.phone) : null,
       checked: sharePhone,
       onChange: setSharePhone,
-      icon: Phone,
+      renderIcon: () => <Phone className="size-3.5 text-primary" aria-hidden="true" />,
     },
     {
       id: 'edit-share-whatsapp',
       key: 'whatsapp',
       label: t('listings:create.contacts.channels.whatsapp'),
       value: activeContacts?.whatsapp,
+      displayValue: activeContacts?.whatsapp
+        ? formatPhoneNumberDisplay(activeContacts.whatsapp)
+        : null,
       checked: shareWhatsapp,
       onChange: setShareWhatsapp,
-      icon: MessageCircle,
+      renderIcon: () => (
+        <WhatsAppIcon className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+      ),
     },
     {
       id: 'edit-share-viber',
       key: 'viber',
       label: t('listings:create.contacts.channels.viber'),
       value: activeContacts?.viber,
+      displayValue: activeContacts?.viber ? formatPhoneNumberDisplay(activeContacts.viber) : null,
       checked: shareViber,
       onChange: setShareViber,
-      icon: MessageCircle,
+      renderIcon: () => <ViberIcon className="size-3.5 text-purple-600 dark:text-purple-400" />,
     },
     {
       id: 'edit-share-email',
       key: 'email',
       label: t('listings:create.contacts.channels.email'),
       value: activeContacts?.contact_email,
+      displayValue: activeContacts?.contact_email?.trim() ?? null,
       checked: shareEmail,
       onChange: setShareEmail,
-      icon: Mail,
+      renderIcon: () => <Mail className="size-3.5 text-primary" aria-hidden="true" />,
     },
   ];
 
@@ -624,7 +672,7 @@ export function EditListingPage() {
         {formError && (
           <Alert variant="destructive">
             <AlertCircle aria-hidden="true" />
-            <AlertDescription>{formError}</AlertDescription>
+            <AlertDescription>{t(formError)}</AlertDescription>
           </Alert>
         )}
 
@@ -866,12 +914,12 @@ export function EditListingPage() {
                     role="alert"
                     className="text-xs text-destructive"
                   >
-                    {fieldErrors.title}
+                    {t(fieldErrors.title)}
                   </p>
                 )}
               </div>
 
-              {/* Category & optional Condition */}
+              {/* Category & mandatory Condition (for goods) */}
               <div
                 className={cn(
                   'grid grid-cols-1 gap-4',
@@ -921,7 +969,7 @@ export function EditListingPage() {
                       role="alert"
                       className="text-xs text-destructive"
                     >
-                      {fieldErrors.category}
+                      {t(fieldErrors.category)}
                     </p>
                   )}
                 </div>
@@ -930,16 +978,27 @@ export function EditListingPage() {
                   <div className="space-y-1.5">
                     <Label htmlFor="edit-listing-condition">
                       {t('listings:create.fields.condition')}
+                      <span className="ml-0.5 text-destructive" aria-hidden="true">
+                        *
+                      </span>
                     </Label>
                     <Select
                       id="edit-listing-condition"
+                      required
                       value={condition}
                       onChange={(e) => {
                         const val = e.target.value;
                         if (val === '' || isValidGoodsCondition(val)) {
                           setCondition(val);
                         }
+                        if (fieldErrors.condition) {
+                          setFieldErrors((prev) => ({ ...prev, condition: undefined }));
+                        }
                       }}
+                      aria-invalid={Boolean(fieldErrors.condition)}
+                      aria-describedby={
+                        fieldErrors.condition ? 'edit-listing-condition-error' : undefined
+                      }
                       disabled={isSubmitting}
                     >
                       <option value="">
@@ -951,7 +1010,97 @@ export function EditListingPage() {
                         </option>
                       ))}
                     </Select>
+                    {fieldErrors.condition && (
+                      <p
+                        id="edit-listing-condition-error"
+                        role="alert"
+                        className="text-xs text-destructive"
+                      >
+                        {t(fieldErrors.condition)}
+                      </p>
+                    )}
                   </div>
+                )}
+              </div>
+
+              {/* Quantity & No fixed limit */}
+              <div className="space-y-1.5">
+                <Label htmlFor="edit-listing-quantity">
+                  {t('listings:create.fields.quantity')}
+                </Label>
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <Input
+                    id="edit-listing-quantity"
+                    type="number"
+                    inputMode="numeric"
+                    min={QUANTITY_MIN}
+                    max={QUANTITY_MAX}
+                    step={1}
+                    placeholder={t('listings:create.fields.quantityPlaceholder')}
+                    value={quantityInput}
+                    onChange={(e) => {
+                      const nextVal = e.target.value;
+                      setQuantityInput(nextVal);
+                      if (nextVal.trim() !== '' && isUnlimited) {
+                        setIsUnlimited(false);
+                      }
+                      if (fieldErrors.quantity) {
+                        setFieldErrors((prev) => ({ ...prev, quantity: undefined }));
+                      }
+                    }}
+                    disabled={isSubmitting || isUnlimited}
+                    aria-invalid={Boolean(fieldErrors.quantity)}
+                    aria-describedby={
+                      fieldErrors.quantity
+                        ? 'edit-listing-quantity-error'
+                        : 'edit-listing-quantity-hint'
+                    }
+                    className="sm:w-44"
+                  />
+
+                  <label
+                    htmlFor="edit-listing-quantity-unlimited"
+                    className={cn(
+                      'inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border px-3.5 py-2 text-sm transition-colors sm:min-h-10',
+                      'focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background',
+                      isUnlimited
+                        ? 'border-primary bg-accent/50 font-medium text-foreground'
+                        : 'border-border bg-card text-foreground hover:bg-muted/50',
+                      isSubmitting && 'cursor-not-allowed opacity-60',
+                    )}
+                  >
+                    <input
+                      id="edit-listing-quantity-unlimited"
+                      type="checkbox"
+                      checked={isUnlimited}
+                      disabled={isSubmitting}
+                      onChange={(e) => {
+                        const checked = e.target.checked;
+                        setIsUnlimited(checked);
+                        if (checked) {
+                          setQuantityInput('');
+                          if (fieldErrors.quantity) {
+                            setFieldErrors((prev) => ({ ...prev, quantity: undefined }));
+                          }
+                        }
+                      }}
+                      className="size-4 shrink-0 rounded border-input accent-primary"
+                    />
+                    <span>{t('listings:create.fields.quantityUnlimitedLabel')}</span>
+                  </label>
+                </div>
+                {fieldErrors.quantity ? (
+                  <p
+                    id="edit-listing-quantity-error"
+                    role="alert"
+                    className="text-xs text-destructive"
+                  >
+                    {t(fieldErrors.quantity)}
+                  </p>
+                ) : (
+                  <p id="edit-listing-quantity-hint" className="text-xs text-muted-foreground">
+                    {t('listings:create.fields.quantityHint')}
+                  </p>
                 )}
               </div>
 
@@ -992,7 +1141,7 @@ export function EditListingPage() {
                     role="alert"
                     className="text-xs text-destructive"
                   >
-                    {fieldErrors.description}
+                    {t(fieldErrors.description)}
                   </p>
                 )}
               </div>
@@ -1083,7 +1232,7 @@ export function EditListingPage() {
                       role="alert"
                       className="text-xs text-destructive"
                     >
-                      {fieldErrors.region}
+                      {t(fieldErrors.region)}
                     </p>
                   )}
                 </div>
@@ -1127,7 +1276,7 @@ export function EditListingPage() {
                       role="alert"
                       className="text-xs text-destructive"
                     >
-                      {fieldErrors.city}
+                      {t(fieldErrors.city)}
                     </p>
                   )}
                 </div>
@@ -1209,7 +1358,6 @@ export function EditListingPage() {
                 <div className="space-y-3">
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {contactOptions.map((option) => {
-                      const Icon = option.icon;
                       const isConfigured = Boolean(option.value?.trim());
                       const isChecked = isConfigured && option.checked;
 
@@ -1237,12 +1385,12 @@ export function EditListingPage() {
                           />
                           <div className="min-w-0 flex-1 space-y-0.5">
                             <div className="flex items-center gap-1.5 text-sm font-medium text-foreground">
-                              <Icon className="size-3.5 text-primary" aria-hidden="true" />
+                              {option.renderIcon()}
                               <span>{option.label}</span>
                             </div>
                             <p className="truncate text-xs text-muted-foreground">
                               {isConfigured
-                                ? option.value
+                                ? option.displayValue
                                 : t('listings:create.contacts.notConfigured')}
                             </p>
                           </div>

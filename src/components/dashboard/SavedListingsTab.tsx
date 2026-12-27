@@ -83,7 +83,7 @@ export function SavedListingsTab() {
           prev.filter((item) => item.listing_id !== listingId),
         );
       } else {
-        setRemoveError(t('profile:dashboard.savedListings.removeError'));
+        setRemoveError('profile:dashboard.savedListings.removeError');
       }
     } finally {
       setRemovingId(null);
@@ -165,7 +165,7 @@ export function SavedListingsTab() {
       {removeError && (
         <Alert variant="destructive">
           <AlertCircle aria-hidden="true" />
-          <AlertDescription>{removeError}</AlertDescription>
+          <AlertDescription>{t(removeError)}</AlertDescription>
         </Alert>
       )}
 

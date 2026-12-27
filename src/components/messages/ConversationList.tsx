@@ -1,3 +1,4 @@
+import * as React from 'react';
 import {
   AlertCircle,
   BadgeCheck,
@@ -15,6 +16,7 @@ import { ListingCategoryIcon } from '@/components/listings/ListingCategoryIcon';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { ProfileAvatar } from '@/components/ui/profile-avatar';
 import { formatRelativeTime } from '@/lib/format-relative-time';
 import type { ConversationListItem } from '@/lib/messages';
 import { cn } from '@/lib/utils';
@@ -57,6 +59,7 @@ export function ConversationList({
   onRetry,
 }: ConversationListProps) {
   const { t, i18n } = useTranslation(['messages', 'listings', 'common']);
+  const [failedThumbnails, setFailedThumbnails] = React.useState<Record<string, boolean>>({});
 
   if (isLoading) {
     return <ConversationListSkeleton />;
@@ -157,11 +160,14 @@ export function ConversationList({
           >
             {/* Listing Thumbnail or Category Icon */}
             <div className="relative size-12 shrink-0 overflow-hidden rounded-lg border border-border bg-muted">
-              {coverImage ? (
+              {coverImage && !failedThumbnails[coverImage] ? (
                 <img
                   src={coverImage}
                   alt=""
                   loading="lazy"
+                  onError={() =>
+                    setFailedThumbnails((prev) => ({ ...prev, [coverImage]: true }))
+                  }
                   className="size-full object-cover"
                 />
               ) : listing ? (
@@ -186,6 +192,13 @@ export function ConversationList({
             <div className="min-w-0 flex-1 space-y-1">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-1.5">
+                  <ProfileAvatar
+                    src={otherParticipant?.avatar_url}
+                    alt=""
+                    isOrganization={isOrganization}
+                    className="size-5 border border-border"
+                    iconClassName="size-3"
+                  />
                   <span
                     className={cn(
                       'truncate text-sm text-foreground',
@@ -201,8 +214,8 @@ export function ConversationList({
                     />
                   ) : isOrganization ? (
                     <Building2
-                      className="size-3.5 shrink-0 text-muted-foreground"
-                      aria-label={t('common:listings.accountTypes.organization')}
+                      className="size-3.5 shrink-0 text-amber-600 dark:text-amber-400"
+                      aria-label={t('common:listings.unverifiedOrg')}
                     />
                   ) : (
                     <User

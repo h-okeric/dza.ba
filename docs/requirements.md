@@ -71,14 +71,15 @@ Categories are scoped by `kind` (`goods` vs. `service`) and stored as canonical 
 | `sports_hobby` | Sports & Hobby | Sport i hobi |
 | `other_goods` | Other Goods | Ostale stvari |
 
-### 4.2 Optional Condition Field (Goods Only)
-For `kind = 'goods'`, listings support an **optional** `condition` field:
+### 4.2 Mandatory Condition Field (Goods Only)
+For `kind = 'goods'`, listings require a **mandatory** `condition` field simplified to 2 options (exact wear or details can be described in the listing description):
 | Key | English (`en`) | Bosnian (`bs`) |
 | :--- | :--- | :--- |
 | `new` | New | Novo |
-| `like_new` | Like New | Kao novo |
 | `used` | Used | Korišteno |
-| `needs_minor_repair` | Needs Minor Repair | Potrebna manja popravka |
+
+### 4.2.1 Optional Quantity & "No fixed limit"
+Listings (both Goods and Services) support an optional **Quantity** (`1–999`, e.g., *"10 tutors needed"* or *"3 winter coats"*) paired with a **"No fixed limit"** (*Bez fiksnog broja*) checkbox for ongoing or non-countable offers/needs (mutually exclusive with a specific number).
 
 ### 4.3 Services Categories (`kind = 'service'`)
 | Key | English (`en`) | Bosnian (`bs`) |
@@ -96,7 +97,7 @@ For `kind = 'goods'`, listings support an **optional** `condition` field:
 ---
 
 ## 5. Accounts & Profiles (Individuals & Organizations)
-- **Authentication:** Supabase Auth (email + password, password reset, email verification support).
+- **Authentication:** Supabase Auth (email + password, password reset, email verification support, and self-service permanent account deletion from Profile Settings with Storage cleanup).
 - **Changeable Account Type:** Users select `individual` (*Pojedinac*) or `organization` (*Organizacija*) during onboarding and **can change their account type later** in profile settings.
 
 ### 5.1 Shared Profile Fields
@@ -156,3 +157,9 @@ For `kind = 'goods'`, listings support an **optional** `condition` field:
 - **Security & Privacy:** RLS enabled on every table (`profiles`, `profile_contacts`, `listings`, `conversations`, `messages`, `listing_reports`, etc.); zero secrets in frontend code or Git.
 - **Performance:** Client-side WebP compression, paginated feeds, indexed queries (`status`, `type`, `kind`, `category`, `region`, `city`, `expires_at`).
 - **Hosting:** Static SPA hosted on Vercel (`vercel.json` SPA rewrites) with Supabase hosted in **EU Central (Frankfurt)**.
+
+---
+
+## 8. Potential Future Features (Post-v1 Backlog)
+- **Bilingual User-Generated Content Drafting (EN | BS Tabs):** Allow posters and profile owners to draft listing titles/descriptions and/or profile bios in both English and Bosnian via a tabbed editor, displaying the viewer's active language with automatic fallback when only one language is provided.
+- **Complete UI Recoloring:** Planned post-Task 15 design discussion to revisit the app's color palette.

@@ -3,7 +3,6 @@ import {
   AlertCircle,
   ArrowLeft,
   BadgeCheck,
-  Building2,
   Calendar,
   CheckCircle2,
   Clock,
@@ -12,6 +11,7 @@ import {
   Gift,
   Globe,
   HandHeart,
+  Hash,
   HeartHandshake,
   Info,
   Loader2,
@@ -19,7 +19,6 @@ import {
   LogIn,
   Mail,
   MapPin,
-  MessageCircle,
   MessageSquare,
   Package,
   Pencil,
@@ -33,6 +32,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { ViberIcon, WhatsAppIcon } from '@/components/icons/SocialContactIcons';
 import { DeleteListingDialog } from '@/components/listings/DeleteListingDialog';
 import { ListingCategoryIcon } from '@/components/listings/ListingCategoryIcon';
 import { ListingPhotoGallery } from '@/components/listings/ListingPhotoGallery';
@@ -48,7 +48,12 @@ import {
   CardDescription,
   CardHeader,
 } from '@/components/ui/card';
+import { ProfileAvatar } from '@/components/ui/profile-avatar';
 import { useAuth } from '@/hooks/useAuth';
+import {
+  getListingStatusBadgeClasses,
+  UNVERIFIED_ORG_BADGE_CLASSES,
+} from '@/lib/badge-styles';
 import {
   buildDirectContactLinks,
   type DirectContactChannel,
@@ -72,7 +77,7 @@ import {
 } from '@/lib/messages';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
-import type { ListingStatus, ProfileContacts } from '@/types/database';
+import type { ProfileContacts } from '@/types/database';
 
 interface ListingDetailLocationState {
   listingUpdated?: boolean;
@@ -104,26 +109,14 @@ function formatCalendarDate(isoDate: string, language: string): string {
   }
 }
 
-function getStatusBadgeClasses(status: ListingStatus): string {
-  switch (status) {
-    case 'active':
-      return 'border-offer-border bg-offer-bg/70 text-offer-foreground';
-    case 'reserved':
-      return 'border-need-border bg-need-bg/75 text-need-foreground';
-    case 'fulfilled':
-      return 'border-border bg-muted text-muted-foreground';
-    case 'expired':
-      return 'border-destructive/30 bg-destructive/10 text-destructive';
-  }
-}
-
 function getContactChannelIcon(channel: DirectContactChannel) {
   switch (channel) {
     case 'phone':
       return <Phone className="size-4 shrink-0" aria-hidden="true" />;
     case 'whatsapp':
+      return <WhatsAppIcon className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />;
     case 'viber':
-      return <MessageCircle className="size-4 shrink-0" aria-hidden="true" />;
+      return <ViberIcon className="size-4 shrink-0 text-purple-600 dark:text-purple-400" />;
     case 'email':
       return <Mail className="size-4 shrink-0" aria-hidden="true" />;
   }
@@ -189,13 +182,14 @@ export function ListingDetailPage() {
   const [isRenewing, setIsRenewing] = React.useState(false);
   const [ownerFeedback, setOwnerFeedback] = React.useState<{
     variant: 'success' | 'destructive';
-    message: string;
+    key: string;
+    statusValue?: ManageableStatus;
   } | null>(null);
 
   // Delete dialog state
   const [deleteDialogOpen, setDeleteDialogOpen] = React.useState(false);
   const [isDeleting, setIsDeleting] = React.useState(false);
-  const [deleteError, setDeleteError] = React.useState<string | null>(null);
+  const [deleteErrorKey, setDeleteErrorKey] = React.useState<string | null>(null);
 
   // Logged-in non-owner communication & report state
   const [connectState, setConnectState] = React.useState<{
@@ -215,7 +209,7 @@ export function ListingDetailPage() {
   const [reportFeedback, setReportFeedback] = React.useState<{
     key: string;
     variant: 'success' | 'info';
-    message: string;
+    messageKey: string;
   } | null>(null);
 
   React.useEffect(() => {
@@ -314,7 +308,7 @@ export function ListingDetailPage() {
       if (error || !data) {
         setOwnerFeedback({
           variant: 'destructive',
-          message: t('listings:detail.owner.statusError'),
+          key: 'listings:detail.owner.statusError',
         });
         return;
       }
@@ -329,14 +323,13 @@ export function ListingDetailPage() {
       );
       setOwnerFeedback({
         variant: 'success',
-        message: t('listings:detail.owner.statusUpdated', {
-          status: t(`common:listings.statuses.${nextStatus}`),
-        }),
+        key: 'listings:detail.owner.statusUpdated',
+        statusValue: nextStatus,
       });
     } catch {
       setOwnerFeedback({
         variant: 'destructive',
-        message: t('listings:detail.owner.statusError'),
+        key: 'listings:detail.owner.statusError',
       });
     } finally {
       setUpdatingStatus(null);
@@ -359,7 +352,7 @@ export function ListingDetailPage() {
       if (error || !data) {
         setOwnerFeedback({
           variant: 'destructive',
-          message: t('listings:detail.owner.renewError'),
+          key: 'listings:detail.owner.renewError',
         });
         return;
       }
@@ -374,12 +367,12 @@ export function ListingDetailPage() {
       );
       setOwnerFeedback({
         variant: 'success',
-        message: t('listings:detail.owner.renewSuccess'),
+        key: 'listings:detail.owner.renewSuccess',
       });
     } catch {
       setOwnerFeedback({
         variant: 'destructive',
-        message: t('listings:detail.owner.renewError'),
+        key: 'listings:detail.owner.renewError',
       });
     } finally {
       setIsRenewing(false);
@@ -391,7 +384,7 @@ export function ListingDetailPage() {
       return;
     }
 
-    setDeleteError(null);
+    setDeleteErrorKey(null);
     setIsDeleting(true);
 
     try {
@@ -402,7 +395,7 @@ export function ListingDetailPage() {
         .eq('user_id', user.id);
 
       if (error) {
-        setDeleteError(t('listings:deleteDialog.error'));
+        setDeleteErrorKey('listings:deleteDialog.error');
         return;
       }
 
@@ -416,7 +409,7 @@ export function ListingDetailPage() {
         state: { listingDeleted: true },
       });
     } catch {
-      setDeleteError(t('listings:deleteDialog.error'));
+      setDeleteErrorKey('listings:deleteDialog.error');
     } finally {
       setIsDeleting(false);
     }
@@ -553,6 +546,11 @@ export function ListingDetailPage() {
   const conditionLabel = listing.condition
     ? t(`listings:conditions.${listing.condition}`)
     : null;
+  const quantityValue = listing.is_unlimited
+    ? t('listings:quantity.unlimited')
+    : listing.quantity !== null
+      ? String(listing.quantity)
+      : null;
 
   const regionLabel = listing.region ? t(`common:regions.${listing.region}`) : null;
   const locationText =
@@ -632,7 +630,7 @@ export function ListingDetailPage() {
 
               <Badge
                 variant="outline"
-                className={getStatusBadgeClasses(effectiveStatus)}
+                className={getListingStatusBadgeClasses(effectiveStatus)}
               >
                 <Clock aria-hidden="true" />
                 <span>{t(`common:listings.statuses.${effectiveStatus}`)}</span>
@@ -686,6 +684,22 @@ export function ListingDetailPage() {
                     </dt>
                     <dd className="mt-0.5 text-sm font-medium text-foreground">
                       {conditionLabel}
+                    </dd>
+                  </div>
+                </div>
+              )}
+
+              {quantityValue && (
+                <div className="flex items-start gap-3 rounded-lg border border-border bg-card p-3.5">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
+                    <Hash className="size-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <dt className="text-xs font-medium text-muted-foreground">
+                      {t('listings:detail.meta.quantity')}
+                    </dt>
+                    <dd className="mt-0.5 text-sm font-medium text-foreground">
+                      {quantityValue}
                     </dd>
                   </div>
                 </div>
@@ -791,21 +805,13 @@ export function ListingDetailPage() {
                   aria-label={`${posterName} — ${t('listings:detail.poster.viewProfile')}`}
                   className="shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
                 >
-                  {poster?.avatar_url ? (
-                    <img
-                      src={poster.avatar_url}
-                      alt={posterName}
-                      className="size-12 rounded-full border border-border object-cover transition-opacity hover:opacity-90"
-                    />
-                  ) : (
-                    <span className="flex size-12 items-center justify-center rounded-full border border-border bg-secondary text-secondary-foreground transition-colors hover:bg-secondary/80">
-                      {isOrganization ? (
-                        <Building2 className="size-5" aria-hidden="true" />
-                      ) : (
-                        <User className="size-5" aria-hidden="true" />
-                      )}
-                    </span>
-                  )}
+                  <ProfileAvatar
+                    src={poster?.avatar_url}
+                    alt={posterName}
+                    isOrganization={isOrganization}
+                    className="size-12 border border-border transition-opacity hover:opacity-90"
+                    iconClassName="size-5"
+                  />
                 </Link>
 
                 <div className="min-w-0 flex-1 space-y-1">
@@ -827,7 +833,7 @@ export function ListingDetailPage() {
                     ) : (
                       <Badge
                         variant="outline"
-                        className="border-border bg-muted/60 px-2 py-0.5 text-muted-foreground"
+                        className={cn('px-2 py-0.5', UNVERIFIED_ORG_BADGE_CLASSES)}
                       >
                         <Info aria-hidden="true" />
                         <span>{t('common:listings.unverifiedOrg')}</span>
@@ -931,7 +937,13 @@ export function ListingDetailPage() {
                     ) : (
                       <AlertCircle aria-hidden="true" />
                     )}
-                    <AlertDescription>{ownerFeedback.message}</AlertDescription>
+                    <AlertDescription>
+                      {ownerFeedback.statusValue
+                        ? t(ownerFeedback.key, {
+                            status: t(`common:listings.statuses.${ownerFeedback.statusValue}`),
+                          })
+                        : t(ownerFeedback.key)}
+                    </AlertDescription>
                   </Alert>
                 )}
 
@@ -1027,7 +1039,7 @@ export function ListingDetailPage() {
                     type="button"
                     variant="destructive"
                     onClick={() => {
-                      setDeleteError(null);
+                      setDeleteErrorKey(null);
                       setDeleteDialogOpen(true);
                     }}
                     disabled={isOwnerBusy}
@@ -1174,7 +1186,7 @@ export function ListingDetailPage() {
               ) : (
                 <Info aria-hidden="true" />
               )}
-              <AlertDescription>{activeReportFeedback.message}</AlertDescription>
+              <AlertDescription>{t(activeReportFeedback.messageKey)}</AlertDescription>
             </Alert>
           )}
 
@@ -1232,7 +1244,7 @@ export function ListingDetailPage() {
         onConfirm={() => void handleConfirmDelete()}
         listingTitle={listing.title}
         isDeleting={isDeleting}
-        error={deleteError}
+        error={deleteErrorKey ? t(deleteErrorKey) : null}
       />
 
       {/* Report Listing Modal */}
@@ -1250,9 +1262,9 @@ export function ListingDetailPage() {
               setReportFeedback({
                 key: connectTargetKey,
                 variant: options?.alreadyReported ? 'info' : 'success',
-                message: options?.alreadyReported
-                  ? t('listings:report.duplicateFeedback')
-                  : t('listings:report.submittedFeedback'),
+                messageKey: options?.alreadyReported
+                  ? 'listings:report.duplicateFeedback'
+                  : 'listings:report.submittedFeedback',
               });
             }
           }}

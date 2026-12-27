@@ -21,9 +21,13 @@
   },
   "conditions": {
     "new": "Novo",
-    "like_new": "Kao novo",
-    "used": "Korišteno",
-    "needs_minor_repair": "Potrebna manja popravka"
+    "used": "Korišteno"
+  },
+  "quantity": {
+    "label": "Količina",
+    "unlimited": "Bez fiksnog broja",
+    "shortCount": "Kol: {{count}}",
+    "fullCount": "Količina: {{count}}"
   },
   "create": {
     "badge": "100% besplatno (Džaba)",
@@ -51,7 +55,7 @@
         "description": "Odaberi regiju i grad u Bosni i Hercegovini, ili označi da je usluga dostupna online."
       },
       "photos": {
-        "title": "Fotografije (opcionalno)",
+        "title": "Fotografije",
         "description": "Dodaj do 4 fotografije. Slike se automatski smanjuju i kompresuju u tvom pregledniku radi bržeg učitavanja."
       },
       "contacts": {
@@ -91,18 +95,22 @@
       },
       "category": "Kategorija",
       "categoryPlaceholder": "Odaberi kategoriju",
-      "condition": "Stanje (opcionalno)",
-      "conditionPlaceholder": "Nije navedeno",
-      "description": "Opis (opcionalno)",
+      "condition": "Stanje",
+      "conditionPlaceholder": "Odaberi stanje",
+      "quantity": "Količina",
+      "quantityPlaceholder": "npr. 1",
+      "quantityUnlimitedLabel": "Bez fiksnog broja",
+      "quantityHint": "Unesi cijeli broj između 1 i 999 ili označi \"Bez fiksnog broja\".",
+      "description": "Opis",
       "descriptionPlaceholder": "Dodaj korisne informacije poput dimenzija, načina preuzimanja, termina dostupnosti ili napomena.",
       "counter": "{{count}} / {{max}}",
       "isRemoteLabel": "Online / Usluga na daljinu",
       "isRemoteDescription": "Dostupno širom BiH putem interneta ili telefona. Fizička regija i grad postaju opcionalni.",
       "region": "Regija / Kanton",
-      "regionOptional": "Regija / Kanton (opcionalno)",
+      "regionOptional": "Regija / Kanton",
       "regionPlaceholder": "Odaberi regiju",
       "city": "Grad / Općina",
-      "cityOptional": "Grad / Općina (opcionalno)",
+      "cityOptional": "Grad / Općina",
       "cityPlaceholder": "Odaberi grad ili općinu",
       "citySelectRegionFirst": "Prvo odaberi regiju",
       "remoteLocationHint": "Regiju i grad možeš ostaviti praznim za potpuno online usluge, ili ih navesti ako je moguć i susret uživo."
@@ -132,6 +140,8 @@
       "titleMinLength": "Naslov mora imati najmanje 3 znaka.",
       "titleMaxLength": "Naslov može imati najviše 140 znakova.",
       "categoryRequired": "Molimo odaberi kategoriju.",
+      "conditionRequired": "Molimo odaberi stanje predmeta.",
+      "quantityRange": "Količina mora biti cijeli broj između 1 i 999.",
       "descriptionMaxLength": "Opis može imati najviše 3.000 znakova.",
       "regionRequired": "Molimo odaberi regiju u Bosni i Hercegovini.",
       "cityRequired": "Molimo odaberi grad ili općinu.",
@@ -149,6 +159,7 @@
       "summaryLabels": {
         "category": "Kategorija",
         "condition": "Stanje",
+        "quantity": "Količina",
         "location": "Lokacija",
         "photos": "Fotografije",
         "directContacts": "Direktni kontakti"
@@ -338,6 +349,7 @@
     "meta": {
       "category": "Kategorija",
       "condition": "Stanje",
+      "quantity": "Količina",
       "location": "Lokacija",
       "posted": "Objavljeno",
       "expiresOn": "Aktivno do {{date}}",
@@ -427,8 +439,8 @@
       "already_fulfilled": "Već ispunjeno / neaktivno",
       "other": "Ostalo"
     },
-    "detailsLabelOptional": "Dodatni detalji (opcionalno)",
-    "detailsLabelRequired": "Dodatni detalji (obavezno)",
+    "detailsLabelOptional": "Dodatni detalji",
+    "detailsLabelRequired": "Dodatni detalji",
     "detailsPlaceholderOptional": "Navedi korisne informacije koje nam mogu pomoći pri pregledu...",
     "detailsPlaceholderOther": "Molimo opiši problem (najmanje {{min}} znakova)...",
     "detailsOtherHint": "Molimo unesi najmanje {{min}} znakova kako bismo razumjeli problem.",

@@ -69,15 +69,15 @@
   - **Scope:** Provision the Supabase project in EU Central (Frankfurt), apply all SQL migrations in order, configure Auth redirect URLs & Storage buckets, connect environment variables, configure Vercel SPA deployment (`vercel.json`) and remove legacy Cloudflare Wrangler config, and verify initial live build & SPA routing.
   - **Suggested commit:** `chore(deploy): wire up Supabase Frankfurt and Vercel hosting`
 
-- [ ] **Task 14: Step-by-Step Live Functional Testing (User-Conducted)**
+- [x] **Task 14: Step-by-Step Live Functional Testing (User-Conducted)**
   - **Owners:** User (guided by `project-manager` & `qa-reviewer`)
-  - **Scope:** Prepare a structured end-to-end live test checklist covering every user flow (Auth, Onboarding, Post/Edit/Delete/Renew Listing, Image Compression & Storage cleanup, Feed Search & Filters, Realtime Chat & Unread Badges, Direct Contacts, Public Profiles, Saved Listings, Reporting, EN/BS switching, Light/Dark mode, Mobile & Desktop). User executes the live test and logs all findings.
+  - **Scope:** Prepare a structured end-to-end live test checklist covering every user flow (Auth, Onboarding, Post/Edit/Delete/Renew Listing, Image Compression & Storage cleanup, Feed Search & Filters, Realtime Chat & Unread Badges, Direct Contacts, Public Profiles, Saved Listings, Reporting, EN/BS switching, Light/Dark mode, Mobile & Desktop). User executes the live test and logs all findings in `docs/qa-functional-testing.md`.
   - **Suggested commit:** `docs(qa): record live functional testing checklist and findings` *(or combine with Task 15 if no code changes)*
 
-- [ ] **Task 15: Live Functional Test Bug Fixes**
+- [x] **Task 15: Live Functional Test Bug Fixes**
   - **Owners:** `frontend-dev`, `backend-dev`, `qa-reviewer`
-  - **Scope:** Resolve all bugs, UX friction points, and edge cases discovered during Task 14 live functional testing, and re-verify builds and checks.
-  - **Suggested commit:** `fix(qa): resolve bugs found during live functional testing`
+  - **Scope:** Resolve all bugs, UX friction points, and approved enhancements discovered during Task 14 live functional testing (wider auth card, `email_address_invalid` mapping, live EN/BS warning re-translation, removing `"(optional)"` suffixes, `ProfileAvatar` fallback & chat refresh, high-contrast badges, WhatsApp/Viber icons + auto phone formatting, mandatory `New`/`Used` Goods condition, optional `quantity` + `"No fixed limit"`, and self-service Account Deletion), and re-verify builds and checks.
+  - **Suggested commit:** `fix(qa): resolve live functional test findings and add account deletion`
 
 - [ ] **Task 16: Live Chaos & Adversarial Testing (User-Conducted)**
   - **Owners:** User (guided by `project-manager` & `qa-reviewer`)

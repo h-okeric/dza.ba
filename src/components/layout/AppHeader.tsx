@@ -1,10 +1,11 @@
 import * as React from 'react';
-import { Building2, HeartHandshake, LogOut, Plus, User } from 'lucide-react';
+import { HeartHandshake, LogOut, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
+import { ProfileAvatar } from '@/components/ui/profile-avatar';
 import { useAuth } from '@/hooks/useAuth';
 import { useUnreadMessages } from '@/hooks/useUnreadMessages';
 import { cn } from '@/lib/utils';
@@ -123,17 +124,14 @@ export function AppHeader() {
                 className="min-h-9 max-w-28 px-2.5 lg:max-w-44 lg:px-3"
               >
                 <Link to="/dashboard" title={displayName}>
-                  {profile?.avatar_url ? (
-                    <img
-                      src={profile.avatar_url}
-                      alt=""
-                      className="size-5 shrink-0 rounded-full object-cover"
-                    />
-                  ) : isOrganization ? (
-                    <Building2 className="size-4 shrink-0" aria-hidden="true" />
-                  ) : (
-                    <User className="size-4 shrink-0" aria-hidden="true" />
-                  )}
+                  <ProfileAvatar
+                    src={profile?.avatar_url}
+                    alt=""
+                    isOrganization={isOrganization}
+                    className="size-5"
+                    iconClassName="size-4"
+                    bareFallback
+                  />
                   <span className="truncate">{displayName}</span>
                 </Link>
               </Button>

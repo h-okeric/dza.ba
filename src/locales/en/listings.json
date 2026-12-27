@@ -21,9 +21,13 @@
   },
   "conditions": {
     "new": "New",
-    "like_new": "Like New",
-    "used": "Used",
-    "needs_minor_repair": "Needs Minor Repair"
+    "used": "Used"
+  },
+  "quantity": {
+    "label": "Quantity",
+    "unlimited": "No fixed limit",
+    "shortCount": "Qty: {{count}}",
+    "fullCount": "Quantity: {{count}}"
   },
   "create": {
     "badge": "100% Free (Džaba)",
@@ -51,7 +55,7 @@
         "description": "Select a region and city in Bosnia & Herzegovina, or mark a service as available online."
       },
       "photos": {
-        "title": "Photos (optional)",
+        "title": "Photos",
         "description": "Add up to 4 photos. Images are automatically resized and compressed in your browser for fast loading."
       },
       "contacts": {
@@ -91,18 +95,22 @@
       },
       "category": "Category",
       "categoryPlaceholder": "Select a category",
-      "condition": "Condition (optional)",
-      "conditionPlaceholder": "Not specified",
-      "description": "Description (optional)",
+      "condition": "Condition",
+      "conditionPlaceholder": "Select condition",
+      "quantity": "Quantity",
+      "quantityPlaceholder": "e.g., 1",
+      "quantityUnlimitedLabel": "No fixed limit",
+      "quantityHint": "Enter a number between 1 and 999, or check \"No fixed limit\".",
+      "description": "Description",
       "descriptionPlaceholder": "Share helpful details like dimensions, pickup preferences, availability, or any special notes.",
       "counter": "{{count}} / {{max}}",
       "isRemoteLabel": "Online / Remote service",
       "isRemoteDescription": "Available anywhere in BiH online or by phone. Physical region and city become optional.",
       "region": "Region / Canton",
-      "regionOptional": "Region / Canton (optional)",
+      "regionOptional": "Region / Canton",
       "regionPlaceholder": "Select a region",
       "city": "City / Municipality",
-      "cityOptional": "City / Municipality (optional)",
+      "cityOptional": "City / Municipality",
       "cityPlaceholder": "Select a city",
       "citySelectRegionFirst": "Select a region first",
       "remoteLocationHint": "You can leave region and city blank for purely online services, or still include your location if you also meet in person."
@@ -132,6 +140,8 @@
       "titleMinLength": "Title must be at least 3 characters long.",
       "titleMaxLength": "Title must be 140 characters or fewer.",
       "categoryRequired": "Please select a category.",
+      "conditionRequired": "Please select the item condition.",
+      "quantityRange": "Quantity must be a whole number between 1 and 999.",
       "descriptionMaxLength": "Description must be 3,000 characters or fewer.",
       "regionRequired": "Please select a region in Bosnia & Herzegovina.",
       "cityRequired": "Please select a city or municipality.",
@@ -149,6 +159,7 @@
       "summaryLabels": {
         "category": "Category",
         "condition": "Condition",
+        "quantity": "Quantity",
         "location": "Location",
         "photos": "Photos",
         "directContacts": "Direct contacts"
@@ -327,6 +338,7 @@
     "meta": {
       "category": "Category",
       "condition": "Condition",
+      "quantity": "Quantity",
       "location": "Location",
       "posted": "Posted",
       "expiresOn": "Active until {{date}}",
@@ -416,8 +428,8 @@
       "already_fulfilled": "Already fulfilled / inactive",
       "other": "Other"
     },
-    "detailsLabelOptional": "Additional details (optional)",
-    "detailsLabelRequired": "Additional details (required)",
+    "detailsLabelOptional": "Additional details",
+    "detailsLabelRequired": "Additional details",
     "detailsPlaceholderOptional": "Share any helpful context for our review...",
     "detailsPlaceholderOther": "Please describe the issue (at least {{min}} characters)...",
     "detailsOtherHint": "Please include at least {{min}} characters so we can understand the issue.",
