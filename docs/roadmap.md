@@ -64,7 +64,7 @@
   - **Scope:** Perform a comprehensive static & code audit across the entire codebase: EN/BS key & interpolation parity across all namespaces, Bosnian diacritics/grammar check, hardcoded string scan, WCAG accessibility & mobile/desktop responsiveness sweep, TypeScript strictness, and full SQL/RLS/Storage security review. Fix all discovered issues.
   - **Suggested commit:** `fix(qa): complete full code, accessibility, RLS, and EN/BS audit`
 
-- [ ] **Task 13: Supabase & Vercel Hosting Setup**
+- [x] **Task 13: Supabase & Vercel Hosting Setup**
   - **Owners:** `backend-dev`, `frontend-dev`, `project-manager`
   - **Scope:** Provision the Supabase project in EU Central (Frankfurt), apply all SQL migrations in order, configure Auth redirect URLs & Storage buckets, connect environment variables, configure Vercel SPA deployment (`vercel.json`) and remove legacy Cloudflare Wrangler config, and verify initial live build & SPA routing.
   - **Suggested commit:** `chore(deploy): wire up Supabase Frankfurt and Vercel hosting`

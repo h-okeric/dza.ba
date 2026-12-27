@@ -238,5 +238,19 @@
 
 ---
 
+### 2026-12-27 — Task 13: Supabase & Vercel Hosting Setup
+- **Status:** Complete (`[x]` in `docs/roadmap.md`, ready to commit)
+- **Summary:** Switched frontend hosting from Cloudflare Workers (Wrangler) to **Vercel**, provisioned the production Supabase project in **EU Central (Frankfurt)**, applied all 6 ordered PostgreSQL migrations (`profiles`, `profile_contacts`, `listings`, Storage buckets, auth trigger, `conversations`/`messages` + Realtime, `saved_listings`, `listing_reports`), configured Supabase Auth URL allowlists (`Site URL` + `/onboarding` & `/reset-password` redirect URLs for both production and `localhost:5173`), wired `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Vercel, and verified the live deployment and SPA deep-link routing (`/browse` refresh). Passed `qa-reviewer` verification (`PASS` — `typecheck`, `lint`, `build`, valid `vercel.json`, zero stray Cloudflare/Wrangler references).
+- **Key Decisions:**
+  - **Vercel over Cloudflare Workers:** Adopted Vercel for zero-config Vite detection, GitHub auto-deploys + PR preview URLs, clean `*.vercel.app` production URL, and declarative SPA rewrites + baseline security headers (`X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`) in `vercel.json`. Removed `wrangler.jsonc`, uninstalled `wrangler` (39 packages), and updated `eslint.config.js`/`.gitignore` to `.vercel/`.
+  - **Hybrid BaaS + Static Hosting Architecture:** Retained Supabase (EU Central – Frankfurt) alongside Vercel rather than building custom auth, API, and WebSocket infrastructure from scratch, keeping the full stack 100% free with no credit card required.
+  - **Strict `VITE_*` Client Env & Auth Allowlist:** Verified `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (never `service_role`) are explicitly set in Vercel for Vite build-time bundling, and whitelisted production + local `/onboarding` and `/reset-password` URLs in Supabase Auth.
+- **Key Files:**
+  - `vercel.json`, `package.json`, `package-lock.json`, `eslint.config.js`, `.gitignore`
+  - Deleted: `wrangler.jsonc`
+  - Updated docs & rules: `docs/{architecture,requirements,roadmap,project-history,technical-notes}.md`, `.agents/rules/project-context.md`, `.agents/agents/{project-manager,backend-dev}/agent.md`
+
+---
+
 ## Upcoming
-- **Next Task:** Task 13 — Supabase & Vercel Hosting Setup (`docs/roadmap.md`)
+- **Next Task:** Task 14 — Step-by-Step Live Functional Testing (User-Conducted) (`docs/roadmap.md`)

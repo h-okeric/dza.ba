@@ -284,4 +284,23 @@
 
 ---
 
-*(Tasks 13–18 will be appended here automatically as each milestone is completed.)*
+### Task 13: Supabase & Vercel Hosting Setup
+- **Functionalities & Infrastructure Delivered:**
+  - **Vercel SPA Configuration (`vercel.json`):** Configured SPA fallback rewrites (`/(.*)` → `/index.html`) so direct navigation and browser refreshes on client-side routes (`/browse`, `/listings/:id`, `/dashboard`, `/messages`) always resolve cleanly, alongside baseline HTTP security headers (`X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`).
+  - **Cloudflare Wrangler Cleanup:** Deleted `wrangler.jsonc`, uninstalled `wrangler` (and its 39 transitive packages), removed the legacy `deploy` script, and aligned `eslint.config.js` and `.gitignore` to `.vercel/`.
+  - **Live Supabase Provisioning (EU Central – Frankfurt):** Provisioned the production PostgreSQL database with Data API and automatic RLS enabled on the `public` schema, executed all 6 ordered SQL migrations (7 tables, strict RLS policies, triggers, RPCs, 2 Storage buckets, and `supabase_realtime` publication), and configured Auth `Site URL` + `/onboarding` and `/reset-password` redirect allowlists for both production (`*.vercel.app`) and local dev (`http://localhost:5173`).
+  - **Live Verification:** Confirmed production build on Vercel with `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`, verified SPA deep-link refresh on `/browse`, and confirmed live Supabase connectivity with zero configuration warnings.
+- **Technologies & Engineering Methods:**
+  - **Build-Time `VITE_*` Environment Injection:** Vite only bundles environment variables prefixed with `VITE_` into client code (`import.meta.env.VITE_SUPABASE_URL`, `import.meta.env.VITE_SUPABASE_ANON_KEY`), preventing accidental leakage of server-side secrets (such as `SUPABASE_SERVICE_ROLE_KEY` injected by platform integrations) into browser bundles.
+  - **Auth Redirect Allowlisting:** Explicitly whitelisting `/onboarding` and `/reset-password` in Supabase Authentication prevents open-redirect phishing attacks while ensuring email confirmation and password-recovery links land on the intended SPA routes.
+- **Likely Technical Questions & Answers:**
+  - *Q: Why did you choose Vercel + Supabase instead of hosting both frontend and backend on a single provider (e.g., all-Cloudflare)?*
+    - **A:** Cloudflare provides low-level primitives (Workers, D1 SQLite without RLS, R2 requiring a payment method, Durable Objects for custom WebSockets), which would require building custom authentication, a full REST API layer, and WebSocket chat servers from scratch. Pairing **Vercel** (zero-config Vite CDN + instant GitHub deploys) with **Supabase** (turnkey PostgreSQL + RLS + Auth + Storage + Realtime in EU Central – Frankfurt) keeps the architecture secure, maintainable, and 100% free with no credit card required.
+  - *Q: How does client-side routing work in production on Vercel without returning 404 errors?*
+    - **A:** Vercel serves built static files from `dist/` first, and `vercel.json` defines a catch-all rewrite (`/(.*)` → `/index.html`) so any deep link or page refresh (such as `/browse` or `/listings/<uuid>`) returns `index.html`, allowing `react-router-dom` to mount the matching route client-side.
+  - *Q: Why is it safe to expose `VITE_SUPABASE_ANON_KEY` in the frontend bundle?*
+    - **A:** The Supabase `anon` key is designed to be public and only grants the `anon` PostgreSQL role. Every table in `dza.ba` has Row Level Security (RLS) enabled and explicit least-privilege `REVOKE`/`GRANT` rules—so unauthenticated clients can only read public profile/listing metadata and can never access `profile_contacts`, `conversations`, `messages`, `saved_listings`, or `listing_reports`, nor mutate other users' data.
+
+---
+
+*(Tasks 14–18 will be appended here automatically as each milestone is completed.)*
