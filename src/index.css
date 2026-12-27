@@ -39,6 +39,7 @@
 
   --color-need: var(--need);
   --color-need-foreground: var(--need-foreground);
+  --color-need-solid-foreground: var(--need-solid-foreground);
   --color-need-bg: var(--need-bg);
   --color-need-border: var(--need-border);
 }
@@ -85,6 +86,7 @@
   /* Need (Potražnja): Warm amber */
   --need: oklch(0.56 0.16 65);
   --need-foreground: oklch(0.35 0.11 55);
+  --need-solid-foreground: oklch(0.99 0.005 65);
   --need-bg: oklch(0.96 0.05 80);
   --need-border: oklch(0.84 0.1 75);
 }
@@ -129,6 +131,7 @@
   /* Need (Potražnja) in dark mode */
   --need: oklch(0.76 0.15 72);
   --need-foreground: oklch(0.92 0.09 78);
+  --need-solid-foreground: oklch(0.15 0.02 65);
   --need-bg: oklch(0.26 0.06 65);
   --need-border: oklch(0.42 0.1 68);
 }

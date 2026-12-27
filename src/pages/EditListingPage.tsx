@@ -696,7 +696,7 @@ export function EditListingPage() {
                             isSelected
                               ? isOffer
                                 ? 'border-offer bg-offer text-primary-foreground'
-                                : 'border-need bg-need text-white dark:text-background'
+                                : 'border-need bg-need text-need-solid-foreground'
                               : 'border-border bg-muted text-muted-foreground',
                           )}
                         >
@@ -719,7 +719,7 @@ export function EditListingPage() {
                               'absolute top-3 right-3 flex size-5 items-center justify-center rounded-full',
                               isOffer
                                 ? 'bg-offer text-primary-foreground'
-                                : 'bg-need text-white dark:text-background',
+                                : 'bg-need text-need-solid-foreground',
                             )}
                           >
                             <Check className="size-3" />

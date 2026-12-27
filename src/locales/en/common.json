@@ -4,6 +4,9 @@
     "tagline": "Give what you can. Ask when you need. Always 100% free.",
     "ethosBadge": "100% Free Community Exchange across BiH"
   },
+  "status": {
+    "loading": "Loading..."
+  },
   "nav": {
     "skipToContent": "Skip to main content",
     "primaryNavLabel": "Main navigation",

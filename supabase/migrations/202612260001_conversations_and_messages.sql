@@ -86,6 +86,11 @@ create index if not exists idx_conversations_inquirer_last_msg
 create index if not exists idx_conversations_listing_id
   on public.conversations (listing_id);
 
+-- Defense-in-depth table privileges (anon denied; authenticated SELECT & INSERT only;
+-- last_message_at updates happen exclusively via SECURITY DEFINER trigger)
+revoke all on public.conversations from public, anon, authenticated;
+grant select, insert on public.conversations to authenticated;
+
 -- RLS for public.conversations
 alter table public.conversations enable row level security;
 
@@ -182,6 +187,11 @@ create index if not exists idx_messages_conversation_created
 create index if not exists idx_messages_conversation_unread
   on public.messages (conversation_id, sender_id)
   where read_at is null;
+
+-- Defense-in-depth table privileges (anon denied; authenticated SELECT, INSERT & UPDATE
+-- for read_at only; no DELETE)
+revoke all on public.messages from public, anon, authenticated;
+grant select, insert, update on public.messages to authenticated;
 
 -- RLS for public.messages
 alter table public.messages enable row level security;

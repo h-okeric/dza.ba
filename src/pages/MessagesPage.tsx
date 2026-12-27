@@ -146,6 +146,14 @@ export function MessagesPage({ isDraftRoute = false }: MessagesPageProps) {
     }));
   };
 
+  const conversationIdRef = React.useRef(conversationId);
+  const isDraftRouteRef = React.useRef(isDraftRoute);
+
+  React.useEffect(() => {
+    conversationIdRef.current = conversationId;
+    isDraftRouteRef.current = isDraftRoute;
+  }, [conversationId, isDraftRoute]);
+
   const refreshInboxSilently = React.useCallback(async () => {
     if (!user || !isSupabaseConfigured || !inboxTargetKey) {
       return;
@@ -156,7 +164,9 @@ export function MessagesPage({ isDraftRoute = false }: MessagesPageProps) {
       return;
     }
 
-    const activeId = !isDraftRoute ? conversationId : undefined;
+    const activeId = !isDraftRouteRef.current
+      ? conversationIdRef.current
+      : undefined;
     const normalizedConversations = activeId
       ? result.conversations.map((item) =>
           item.id === activeId ? { ...item, unreadCount: 0 } : item,
@@ -168,7 +178,7 @@ export function MessagesPage({ isDraftRoute = false }: MessagesPageProps) {
       conversations: normalizedConversations,
       error: null,
     });
-  }, [user, inboxTargetKey, isDraftRoute, conversationId]);
+  }, [user, inboxTargetKey]);
 
   // Load inbox on mount & manual retry
   React.useEffect(() => {

@@ -154,7 +154,7 @@ export function DeleteListingDialog({
             onClick={onClose}
             disabled={isDeleting}
             aria-label={t('deleteDialog.closeLabel')}
-            className="-mt-1 -mr-2"
+            className="-mt-1 -mr-2 min-h-11 min-w-11 sm:min-h-9 sm:min-w-9"
           >
             <X aria-hidden="true" />
           </Button>
@@ -181,7 +181,7 @@ export function DeleteListingDialog({
             variant="outline"
             onClick={onClose}
             disabled={isDeleting}
-            className="w-full sm:w-auto"
+            className="min-h-11 w-full sm:min-h-9 sm:w-auto"
           >
             {t('deleteDialog.cancel')}
           </Button>
@@ -190,7 +190,7 @@ export function DeleteListingDialog({
             variant="destructive"
             onClick={onConfirm}
             disabled={isDeleting}
-            className="w-full sm:w-auto"
+            className="min-h-11 w-full sm:min-h-9 sm:w-auto"
           >
             {isDeleting ? (
               <Loader2 className="animate-spin" aria-hidden="true" />

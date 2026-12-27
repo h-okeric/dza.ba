@@ -162,6 +162,7 @@ export function ListingsFilterSheet({
             size="icon"
             onClick={onClose}
             aria-label={t('listings:filters.closeSheet')}
+            className="min-h-11 min-w-11 sm:min-h-9 sm:min-w-9"
           >
             <X aria-hidden="true" />
           </Button>
@@ -180,18 +181,22 @@ export function ListingsFilterSheet({
         </div>
 
         {/* Sticky bottom action bar */}
-        <div className="flex items-center gap-3 border-t border-border bg-background px-4 py-3.5">
+        <div className="flex items-center gap-3 border-t border-border bg-background px-4 pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))]">
           <Button
             type="button"
             variant="outline"
             onClick={onClearAll}
             disabled={!hasActiveFilters}
-            className="shrink-0"
+            className="min-h-11 shrink-0 sm:min-h-9"
           >
             <RotateCcw aria-hidden="true" />
             <span>{t('listings:filters.clearAll')}</span>
           </Button>
-          <Button type="button" onClick={onClose} className="flex-1">
+          <Button
+            type="button"
+            onClick={onClose}
+            className="min-h-11 flex-1 sm:min-h-9"
+          >
             {isLoading
               ? t('listings:filters.loadingResults')
               : t('listings:filters.showResults', { count: totalCount })}

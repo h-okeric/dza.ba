@@ -158,6 +158,11 @@ create trigger on_auth_user_created
   for each row
   execute function public.handle_new_user();
 
+-- Defense-in-depth table privileges (anon read-only; no direct DELETE for authenticated/anon)
+revoke all on public.profiles from public, anon, authenticated;
+grant select on public.profiles to anon;
+grant select, insert, update on public.profiles to authenticated;
+
 -- RLS for public.profiles
 alter table public.profiles enable row level security;
 
@@ -211,6 +216,10 @@ create trigger trg_profile_contacts_set_updated_at
   before update on public.profile_contacts
   for each row
   execute function public.set_updated_at();
+
+-- Defense-in-depth table privileges (strictly authenticated users only; anon denied)
+revoke all on public.profile_contacts from public, anon, authenticated;
+grant select, insert, update, delete on public.profile_contacts to authenticated;
 
 -- RLS for public.profile_contacts (strictly authenticated users only; anon denied)
 alter table public.profile_contacts enable row level security;
@@ -341,6 +350,37 @@ create trigger trg_listings_set_updated_at
   for each row
   execute function public.set_updated_at();
 
+-- Guard listings.expires_at against client spoofing:
+-- 1) On INSERT by authenticated/anon callers, force expires_at = now() + 30 days.
+-- 2) On UPDATE by authenticated/anon callers, block direct changes to expires_at
+--    (must go through SECURITY DEFINER public.renew_listing).
+create or replace function public.guard_listing_expires_at()
+returns trigger
+language plpgsql
+set search_path = public
+as $$
+begin
+  if current_user in ('authenticated', 'anon') then
+    if tg_op = 'INSERT' then
+      new.expires_at := now() + interval '30 days';
+    elsif tg_op = 'UPDATE' and new.expires_at is distinct from old.expires_at then
+      raise exception 'expires_at can only be extended via renew_listing'
+        using errcode = 'insufficient_privilege';
+    end if;
+  end if;
+
+  return new;
+end;
+$$;
+
+revoke all on function public.guard_listing_expires_at() from public, anon, authenticated;
+
+drop trigger if exists trg_listings_guard_expires_at on public.listings;
+create trigger trg_listings_guard_expires_at
+  before insert or update on public.listings
+  for each row
+  execute function public.guard_listing_expires_at();
+
 -- Indexes for feed queries, filtering, and owner dashboard
 create index if not exists idx_listings_feed_status_expiry
   on public.listings (status, expires_at desc, created_at desc);
@@ -357,6 +397,11 @@ create index if not exists idx_listings_is_remote
 
 create index if not exists idx_listings_user_created
   on public.listings (user_id, created_at desc);
+
+-- Defense-in-depth table privileges (anon read-only; authenticated CRUD under RLS)
+revoke all on public.listings from public, anon, authenticated;
+grant select on public.listings to anon;
+grant select, insert, update, delete on public.listings to authenticated;
 
 -- RLS for public.listings
 alter table public.listings enable row level security;
@@ -390,23 +435,32 @@ create policy "listings_delete_own"
   using (auth.uid() = user_id);
 
 -- ----------------------------------------------------------------------------
--- 5. One-click listing renewal RPC (security invoker — respects RLS)
+-- 5. One-click listing renewal RPC (security definer — explicitly scoped to
+--    auth.uid() so it can extend expires_at past guard_listing_expires_at)
 -- ----------------------------------------------------------------------------
 create or replace function public.renew_listing(target_listing_id uuid)
 returns public.listings
 language plpgsql
-security invoker
+security definer
 set search_path = public
 as $$
 declare
+  v_uid uuid;
   v_listing public.listings;
 begin
+  v_uid := auth.uid();
+
+  if v_uid is null then
+    raise exception 'Authentication required'
+      using errcode = 'insufficient_privilege';
+  end if;
+
   update public.listings
   set
     status = 'active',
     expires_at = now() + interval '30 days'
   where id = target_listing_id
-    and user_id = auth.uid()
+    and user_id = v_uid
   returning * into v_listing;
 
   if not found then

@@ -404,7 +404,7 @@ export type Database = {
       saved_listings: {
         Row: SavedListing;
         Insert: SavedListingInsert;
-        Update: SavedListingUpdate;
+        Update: never;
         Relationships: [
           {
             foreignKeyName: 'saved_listings_user_id_fkey';

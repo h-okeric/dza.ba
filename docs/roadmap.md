@@ -59,7 +59,7 @@
   - **Scope:** Implement `listing_reports` table + strict RLS (one report per user per listing, no self-reporting, immutable audit log, `SELECT` own reports), accessible bilingual **"Report listing"** dialog on `ListingDetailPage` (5 predefined reasons + optional 500-char details, required for `other`, guest sign-in prompt), and bilingual **Community Safety Tips** UI (accessible dialog/section reinforcing 100% free ethos, safe public meetups, and org verification badges).
   - **Suggested commit:** `feat(safety): add listing reporting flow and community safety tips`
 
-- [ ] **Task 12: Full Code, Accessibility, RLS & EN/BS Translation Audit**
+- [x] **Task 12: Full Code, Accessibility, RLS & EN/BS Translation Audit**
   - **Owners:** `qa-reviewer`, `frontend-dev`, `backend-dev`
   - **Scope:** Perform a comprehensive static & code audit across the entire codebase: EN/BS key & interpolation parity across all namespaces, Bosnian diacritics/grammar check, hardcoded string scan, WCAG accessibility & mobile/desktop responsiveness sweep, TypeScript strictness, and full SQL/RLS/Storage security review. Fix all discovered issues.
   - **Suggested commit:** `fix(qa): complete full code, accessibility, RLS, and EN/BS audit`

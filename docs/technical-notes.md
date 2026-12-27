@@ -260,4 +260,28 @@
 
 ---
 
-*(Tasks 12–18 will be appended here automatically as each milestone is completed.)*
+---
+
+### Task 12: Full Code, Accessibility, RLS & EN/BS Translation Audit
+- **Functionalities & Hardening Delivered:**
+  - **Full-Codebase Static Audit:** Verified 100% EN/BS key and `{{interpolation}}` parity across all 5 namespaces (764 keys, 14 valid Bosnian `_few` plural keys, 0 missing diacritics, 0 hardcoded JSX/ARIA strings), single-`<main>` / heading hierarchy across all pages, modal focus-trap & keyboard accessibility across all 5 dialogs/sheets, and zero `any` / `dangerouslySetInnerHTML` / `service_role` usage.
+  - **Listing Expiration Guard (`guard_listing_expires_at` + `SECURITY DEFINER` `renew_listing`):** Closed a direct-API bypass where an authenticated user could write an arbitrary future `expires_at` on `listings`. Client `INSERT`s now always normalize `expires_at` to `now() + interval '30 days'`, direct client `UPDATE`s to `expires_at` raise `insufficient_privilege`, and `public.renew_listing(uuid)` executes as `SECURITY DEFINER` (`SET search_path = public`) with an explicit `auth.uid()` ownership check.
+  - **Defense-in-Depth SQL Grants & Strict DB Types:** Aligned earlier migrations (`profiles`, `profile_contacts`, `listings`, `conversations`, `messages`) with explicit `REVOKE ALL ... FROM public, anon, authenticated` followed by least-privilege per-verb `GRANT`s, and tightened `saved_listings.Update` to `never` in `src/types/database.ts`.
+  - **Realtime Subscription Stability & Route Code Splitting:** Prevented `MessagesPage` from tearing down and recreating the `inbox-updates:${user.id}` Supabase Realtime channel on every thread switch by storing `conversationId` and `isDraftRoute` in refs read by `refreshInboxSilently`. Split all 14 route pages in `src/App.tsx` with `React.lazy` + `<Suspense>` (backed by bilingual `common:status.loading` in an accessible `role="status"` fallback), reducing the initial JS bundle from `859.07 kB` to `692.41 kB` (`205.49 kB` gzip).
+  - **Mobile Accessibility & Design Token Consistency:** Standardized mobile touch targets (`min-h-11` / `>= 44px`) in `AppFooter`, `DeleteListingDialog`, and `ListingsFilterSheet`, updated `AppFooter`'s signed-in account link to `/dashboard`, added `env(safe-area-inset-bottom)` clearance to `ListingsFilterSheet`'s sticky footer, and added `--need-solid-foreground` (`text-need-solid-foreground`) in `src/index.css` to replace raw `text-white` on solid Need buttons.
+  - **Dead-Code Inventory (Documented & Deferred):** Cataloged unused scaffold items (`src/pages/ComingSoonPage.tsx`, `src/features/.gitkeep`, `common:nav.themeLabel`, `common:comingSoon.*`) for removal in a dedicated cleanup step.
+- **Technologies & Engineering Methods:**
+  - **PostgreSQL `current_user` vs. `SECURITY DEFINER` Pattern:** Inside `guard_listing_expires_at()`, checking `current_user in ('authenticated', 'anon')` reliably distinguishes direct PostgREST client writes from trusted `SECURITY DEFINER` RPCs (`renew_listing`) and admin/service-role operations—without trusting client-supplied parameters.
+  - **React Ref-Stabilized Realtime Subscriptions:** Decoupling active-route state (`conversationIdRef`, `isDraftRouteRef`) from the `useEffect` dependency array keeps a single persistent WebSocket channel open while users browse multiple conversations.
+  - **Nested `<SuspenseOutlet />` Route Splitting:** Placing `<Suspense>` on a nested layout route inside `<AppShell />` keeps the header, bottom navigation, and theme/language controls mounted without layout shift during lazy chunk fetches.
+- **Likely Technical Questions & Answers:**
+  - *Q: Why did you convert `renew_listing` to `SECURITY DEFINER` when adding `guard_listing_expires_at()`?*
+    - **A:** Because if `renew_listing` stayed `SECURITY INVOKER`, it would execute as `current_user = 'authenticated'`, and the trigger blocking direct client updates to `expires_at` would block `renew_listing` too. Making `renew_listing` `SECURITY DEFINER` with `SET search_path = public` and an explicit `WHERE id = target_listing_id AND user_id = auth.uid()` check lets the trigger block arbitrary PostgREST `UPDATE`s on `expires_at` while allowing owners to safely renew for 30 days through the RPC.
+  - *Q: Why add explicit `REVOKE` statements if Row Level Security (RLS) already denies unauthorized actions?*
+    - **A:** Defense in depth. Supabase grants broad default table privileges (`ALL`) to `anon` and `authenticated` and relies on RLS to filter rows. Explicitly revoking unused verbs (e.g., `DELETE` on `profiles`/`messages`, `UPDATE`/`DELETE` on `conversations`, all verbs for `anon` on `profile_contacts`/`conversations`/`messages`) guarantees that even a future misconfigured RLS policy cannot accidentally expose disallowed operations.
+  - *Q: How did you prevent the Realtime inbox channel from re-subscribing every time a user clicks a different chat thread?*
+    - **A:** Previously `refreshInboxSilently` closed over `conversationId` and `isDraftRoute` in its `useCallback` dependencies, which caused the subscription `useEffect` to clean up and reconnect on every navigation. Storing those values in React refs synced via `useEffect` lets the callback always read the latest active thread while keeping the WebSocket subscription stable for the user's session.
+
+---
+
+*(Tasks 13–18 will be appended here automatically as each milestone is completed.)*

@@ -221,5 +221,22 @@
 
 ---
 
+### 2026-12-27 — Task 12: Full Code, Accessibility, RLS & EN/BS Translation Audit
+- **Status:** Complete (`[x]` in `docs/roadmap.md`, ready to commit)
+- **Summary:** Conducted a comprehensive, report-first full-codebase audit via `qa-reviewer` across all 6 SQL migrations, TypeScript strictness, all 5 EN/BS i18n namespaces (764 keys, 0 missing diacritics, 0 hardcoded strings), accessibility, and bundle performance (0 Critical, 0 High findings). Applied all approved Medium and Low/Polish fixes via `backend-dev` and `frontend-dev`, then re-verified with `qa-reviewer` (`PASS` — `typecheck`, `lint`, and `build` all passed with 0 errors/warnings).
+- **Key Decisions:**
+  - **Database Lifecycle Hardening (`guard_listing_expires_at` & `renew_listing`):** Added a `BEFORE INSERT OR UPDATE` trigger on `public.listings` blocking client `expires_at` spoofing (`now() + 30 days` enforced on insert; direct updates rejected with `insufficient_privilege`) and converted `public.renew_listing(uuid)` to `SECURITY DEFINER` with explicit `auth.uid()` ownership enforcement so renewals remain the sole path to extending expiration.
+  - **Defense-in-Depth Table `REVOKE`/`GRANT` Alignment:** Added explicit `REVOKE ALL ... FROM public, anon, authenticated` followed by minimal per-verb `GRANT`s on `profiles`, `profile_contacts`, `listings`, `conversations`, and `messages` to match the strict pattern established in `saved_listings` and `listing_reports`, and tightened `saved_listings.Update` to `never` in `src/types/database.ts`.
+  - **Realtime & Bundle Performance:** Stabilized the `inbox-updates:${user.id}` Realtime channel in `MessagesPage.tsx` via `conversationIdRef`/`isDraftRouteRef` so switching threads no longer tears down and re-subscribes the channel. Converted all 14 route pages in `src/App.tsx` to `React.lazy` + `<Suspense>` (with bilingual `common:status.loading` fallback), cutting the main entry chunk from `859.07 kB` to `692.41 kB` (`205.49 kB` gzip).
+  - **Mobile Accessibility & Token Polish:** Upgraded `AppFooter`, `DeleteListingDialog`, and `ListingsFilterSheet` mobile controls to `>= 44px` (`min-h-11`), pointed signed-in `AppFooter` account link to `/dashboard`, added iOS safe-area bottom clearance to `ListingsFilterSheet`, and introduced semantic `--need-solid-foreground` (`text-need-solid-foreground`) for WCAG AA contrast on solid Need toggle buttons.
+  - **Deferred Dead-Code Cleanup (Per User Request):** Reported unused items (`src/pages/ComingSoonPage.tsx`, `src/features/.gitkeep`, `common:nav.themeLabel`, `common:comingSoon.*`) without deleting them; cleanup is deferred to a later task.
+- **Key Files:**
+  - `supabase/migrations/202612230001_initial_schema.sql`, `supabase/migrations/202612260001_conversations_and_messages.sql`, `src/types/database.ts`
+  - `src/pages/{MessagesPage,CreateListingPage,EditListingPage}.tsx`, `src/App.tsx`, `src/index.css`
+  - `src/components/layout/AppFooter.tsx`, `src/components/listings/{DeleteListingDialog,ListingsFilterSheet}.tsx`
+  - `src/locales/{en,bs}/common.json`
+
+---
+
 ## Upcoming
-- **Next Task:** Task 12 — Full Code, Accessibility, RLS & EN/BS Translation Audit (`docs/roadmap.md`)
+- **Next Task:** Task 13 — Supabase & Cloudflare Workers Hosting Setup (`docs/roadmap.md`)

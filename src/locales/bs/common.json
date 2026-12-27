@@ -4,6 +4,9 @@
     "tagline": "Pokloni kad možeš. Zatraži kad zatreba. Uvijek 100% džaba.",
     "ethosBadge": "100% besplatna razmjena u zajednici širom BiH"
   },
+  "status": {
+    "loading": "Učitavanje..."
+  },
   "nav": {
     "skipToContent": "Preskoči na glavni sadržaj",
     "primaryNavLabel": "Glavna navigacija",

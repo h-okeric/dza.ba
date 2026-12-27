@@ -58,7 +58,7 @@ export function AppFooter() {
                 <li>
                   <Link
                     to="/"
-                    className="inline-flex min-h-8 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-8"
                   >
                     {t('nav.home')}
                   </Link>
@@ -66,7 +66,7 @@ export function AppFooter() {
                 <li>
                   <Link
                     to="/browse"
-                    className="inline-flex min-h-8 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-8"
                   >
                     {t('nav.browse')}
                   </Link>
@@ -74,7 +74,7 @@ export function AppFooter() {
                 <li>
                   <Link
                     to="/post"
-                    className="inline-flex min-h-8 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-8"
                   >
                     {t('nav.postListing')}
                   </Link>
@@ -82,7 +82,7 @@ export function AppFooter() {
                 <li>
                   <Link
                     to="/messages"
-                    className="inline-flex min-h-8 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-8"
                   >
                     {t('nav.messages')}
                   </Link>
@@ -105,10 +105,10 @@ export function AppFooter() {
                   <>
                     <li>
                       <Link
-                        to="/onboarding"
-                        className="inline-flex min-h-8 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        to="/dashboard"
+                        className="inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-8"
                       >
-                        {t('nav.profileSetup')}
+                        {t('nav.dashboard')}
                       </Link>
                     </li>
                     <li>
@@ -116,7 +116,7 @@ export function AppFooter() {
                         type="button"
                         onClick={handleSignOut}
                         disabled={signingOut}
-                        className="inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                        className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 sm:min-h-8"
                       >
                         <LogOut className="size-3.5" aria-hidden="true" />
                         <span>{t('nav.signOut')}</span>
@@ -128,7 +128,7 @@ export function AppFooter() {
                     <li>
                       <Link
                         to="/login"
-                        className="inline-flex min-h-8 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-8"
                       >
                         {t('nav.login')}
                       </Link>
@@ -136,7 +136,7 @@ export function AppFooter() {
                     <li>
                       <Link
                         to="/signup"
-                        className="inline-flex min-h-8 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-8"
                       >
                         {t('nav.signup')}
                       </Link>
