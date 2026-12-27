@@ -293,8 +293,10 @@
   - **Palette & Typography:** Adopted Warm Limestone (`#FAF7F2`) / Deep Charcoal (`#1A1714`) surfaces, Burnt Copper (`#B84A27` / `#E06B46`) primary CTAs & ink-stamp border, River Slate-Teal (`#1E5B63` / `#7AC4CD`) for Offers, Harvest Ochre (`#986315` / `#E8BA6B`) for Needs, and `Newsreader` (editorial serif with full Bosnian `č, ć, đ, š, ž` Latin Extended support) paired with `Public Sans`.
   - **Brand Copy Cleanup:** Removed all `džaba` pun explanations from `index.html` and `src/locales/{en,bs}/*.json`, keeping `dza.ba` strictly as the brand name with dignified *"Always free"* / *"Uvijek besplatno"* copy.
   - **Use-First Home Page + Full Mission Modal:** Kept the landing hero compact with an inline *"Read our full mission →"* trigger (`MissionDialog`, also reachable from `AppFooter`), placing quick search, BiH region filter, Offer/Need switch, category chips, and a live 6-card *"Latest on the Board"* feed immediately accessible.
+  - **Heart-with-Clasped-Hands Brand Logo Integration:** Updated `public/favicon.svg` to the Burnt Copper (`#B84A27`) & Warm Limestone (`#FAF7F2`) heart-handshake archival stamp, added reusable theme-aware `src/components/icons/BrandMark.tsx`, and integrated it into the `AppHeader` ink-stamp lockup and `AppFooter` brand link (verified by `qa-reviewer` `PASS`).
 - **Key Files:**
-  - `index.html`, `src/index.css`, `src/lib/badge-styles.ts`, `.gitignore`
+  - `index.html`, `public/favicon.svg`, `src/index.css`, `src/lib/badge-styles.ts`, `.gitignore`
+  - `src/components/icons/BrandMark.tsx`
   - `src/components/ui/{button,card,badge,input,select,textarea}.tsx`
   - `src/components/safety/{MissionDialog,SafetyTipsDialog}.tsx`
   - `src/components/layout/{AppHeader,MobileBottomNav,AppFooter}.tsx`, `src/components/{language-switcher,theme-toggle}.tsx`

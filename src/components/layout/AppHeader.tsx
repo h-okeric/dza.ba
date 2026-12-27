@@ -2,6 +2,7 @@ import * as React from 'react';
 import { LogOut, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { BrandMark } from '@/components/icons/BrandMark';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
@@ -52,9 +53,10 @@ export function AppHeader() {
         <Link
           to="/"
           aria-label={t('app.name')}
-          className="inline-flex shrink-0 items-center rounded-[4px] border-[1.5px] border-primary bg-card px-2.5 py-1 font-heading text-xl font-bold leading-none tracking-tight text-foreground transition-colors duration-150 ease-out hover:bg-secondary outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-[4px] border-[1.5px] border-primary bg-card py-1 pl-1.5 pr-2.5 font-heading text-xl font-bold leading-none tracking-tight text-foreground transition-colors duration-150 ease-out hover:bg-secondary outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-9"
         >
-          {t('app.name')}
+          <BrandMark className="size-6 rounded-[3px]" iconClassName="size-4" />
+          <span>{t('app.name')}</span>
         </Link>
 
         {/* Right-Aligned Navigation & Utility Controls */}

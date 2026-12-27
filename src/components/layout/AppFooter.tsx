@@ -1,4 +1,6 @@
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
+import { BrandMark } from '@/components/icons/BrandMark';
 import { MissionTrigger } from '@/components/safety/MissionDialog';
 import { SafetyTipsTrigger } from '@/components/safety/SafetyTipsDialog';
 import type { SupportedLanguage } from '@/lib/i18n';
@@ -18,9 +20,14 @@ export function AppFooter() {
     <footer className="mt-auto border-t border-border bg-background">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="font-heading font-semibold text-foreground">
-            {t('app.name')}
-          </span>
+          <Link
+            to="/"
+            aria-label={t('app.name')}
+            className="inline-flex min-h-11 items-center gap-2 rounded-[4px] font-heading font-semibold text-foreground transition-colors duration-150 ease-out hover:text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-9"
+          >
+            <BrandMark className="size-5 rounded-[4px]" iconClassName="size-3.5" />
+            <span>{t('app.name')}</span>
+          </Link>
           <span aria-hidden="true">·</span>
           <span>{t('footer.countryLabel')}</span>
           <span aria-hidden="true">·</span>
