@@ -49,5 +49,8 @@ coverage/
 # Local UI design template exports (Google Stitch)
 ui_template/
 
+# Local one-off demo seed script
+scripts/seed-demo.mjs
+
 # Note: .agents/ and docs/ are intentionally tracked in git
 # so all team members share the same agents, rules, and documentation.
